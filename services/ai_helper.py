@@ -1,0 +1,145 @@
+import json
+import re
+from typing import Any
+
+
+def _call_gemini(api_key: str, prompt: str, model: str = "gemini-2.5-flash") -> str:
+    from google import genai
+
+    client = genai.Client(api_key=api_key)
+    response = client.models.generate_content(
+        model=model,
+        contents=prompt,
+    )
+    return (response.text or "").strip()
+
+
+def answer_question_offline(question: str, regulations: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    q = question.lower()
+    scored = []
+    for reg in regulations:
+        score = 0
+        if reg["code"].lower() in q:
+            score += 10
+        for kw in reg.get("keywords", []):
+            if kw.lower() in q:
+                score += 3
+        for word in re.findall(r"\w+", q):
+            if len(word) >= 3 and word in reg["title"].lower():
+                score += 1
+            if len(word) >= 4 and word in reg["summary"].lower():
+                score += 1
+        if score > 0:
+            scored.append((score, reg))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    if scored:
+        top_regs = [r for _, r in scored[:2]]
+        lines = []
+        for reg in top_regs:
+            lines.append(
+                f"**{reg['code']}** ({reg['categoryLabel']} — Hiệu lực: **{reg['effectiveDate']}**)\n\n"
+                f"{reg['summary']}\n"
+            )
+            if reg.get("highlights"):
+                lines.append("\n".join(f"- {h}" for h in reg["highlights"][:3]))
+            lines.append("")
+        return "\n".join(lines).strip(), [r["id"] for r in top_regs]
+
+    return (
+        "Không tìm thấy điều khoản khớp trực tiếp trong kho văn bản hiện hành. "
+        "Vui lòng nhập từ khóa cụ thể hơn (ví dụ: `99/2025`, `181/2025`, `67/2025`, `20/2025`, `41/2024`, `117/2025`) "
+        "hoặc cấu hình khóa API trong mục Thiết lập để phân tích tình huống chuyên sâu.",
+        [],
+    )
+
+
+def answer_question_with_ai(
+    question: str,
+    regulations: list[dict[str, Any]],
+    api_key: str | None = None,
+) -> tuple[str, list[str], str]:
+    """Returns (answer_markdown, cited_ids, mode_label)."""
+    if not api_key or not api_key.strip():
+        ans, cits = answer_question_offline(question, regulations)
+        return ans, cits, "Tra cứu kho nội bộ"
+
+    context_blocks = []
+    for r in regulations:
+        bullets = "; ".join(r.get("highlights", [])[:4])
+        context_blocks.append(
+            f"[{r['id']}] {r['code']} | {r['title']} | Hiệu lực: {r['effectiveDate']} | "
+            f"Tóm tắt: {r['summary']} | Điểm mới: {bullets}"
+        )
+    context_text = "\n".join(context_blocks)
+
+    prompt = f"""Bạn là chuyên viên tư vấn pháp chế kế toán – thuế tại hệ thống Kế toán Gil.
+Trả lời ngắn gọn, chuẩn mực, khách quan bằng tiếng Việt dựa trên kho văn bản pháp luật dưới đây.
+
+KHO VĂN BẢN:
+{context_text}
+
+CÂU HỎI:
+{question}
+
+Yêu cầu:
+- Trình bày trực diện: căn cứ pháp lý (số hiệu, điều, khoản, ngày hiệu lực) và kết luận áp dụng thực tế.
+- Không dùng lời mở đầu xã giao.
+- Nếu trích dẫn văn bản trong kho, thêm dòng cuối cùng: CITATIONS: id1, id2"""
+
+    try:
+        raw = _call_gemini(api_key.strip(), prompt)
+        cited_ids = []
+        match = re.search(r"CITATIONS:\s*([^\n]+)", raw, re.IGNORECASE)
+        if match:
+            raw_ids = [x.strip(" []") for x in match.group(1).split(",")]
+            valid_ids = {r["id"] for r in regulations}
+            cited_ids = [i for i in raw_ids if i in valid_ids]
+            raw = raw[: match.start()].strip()
+        return raw, cited_ids, "Phân tích chuyên sâu"
+    except Exception as exc:
+        ans, cits = answer_question_offline(question, regulations)
+        return (
+            f"*(Không kết nối được dịch vụ phân tích: {exc}. Chuyển sang chế độ tra cứu kho nội bộ.)*\n\n" + ans,
+            cits,
+            "Tra cứu kho nội bộ",
+        )
+
+
+def summarize_text_to_regulation(
+    raw_text: str,
+    api_key: str,
+    source_hint: str = "",
+) -> dict[str, Any]:
+    trimmed = raw_text[:18000]
+    prompt = f"""Bạn là chuyên viên pháp chế kế toán – thuế Việt Nam.
+Đọc văn bản dưới đây và trích xuất thành ĐÚNG 1 JSON object hợp lệ (không bọc ```json, không giải thích) gồm các trường:
+{{
+  "code": "Số hiệu văn bản",
+  "title": "Tên đầy đủ của văn bản",
+  "issuer": "Cơ quan ban hành",
+  "category": "Một trong: ke-toan, hoa-don, thue-gtgt, thue-tndn, thue-tncn, quan-ly-thue, xu-phat, tmdt-nha-thau, lao-dong-bhxh",
+  "issueDate": "DD/MM/YYYY hoặc Đang cập nhật",
+  "effectiveDate": "DD/MM/YYYY hoặc Đang cập nhật",
+  "impactLevel": "Rất cao hoặc Cao hoặc Trung bình",
+  "replaces": "Văn bản bị thay thế/sửa đổi",
+  "summary": "Tóm tắt súc tích 2-3 câu cho kế toán",
+  "highlights": ["Điểm mới 1", "Điểm mới 2", "Điểm mới 3"],
+  "accountingTip": "Lưu ý hạch toán và tuân thủ thực tế",
+  "diffs": [
+    {{"topic": "Nội dung thay đổi", "citation": "Điều/Khoản", "oldRule": "Quy định cũ", "newRule": "Quy định mới"}}
+  ],
+  "checklist": [
+    {{"text": "Đầu việc cần thực hiện 1"}},
+    {{"text": "Đầu việc cần thực hiện 2"}}
+  ],
+  "keywords": ["từ khóa 1", "từ khóa 2"]
+}}
+
+NGUỒN: {source_hint}
+NỘI DUNG:
+{trimmed}
+"""
+    raw = _call_gemini(api_key.strip(), prompt)
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE)
+    return json.loads(cleaned)

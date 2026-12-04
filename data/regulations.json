@@ -1,0 +1,568 @@
+[
+  {
+    "id": "tt99",
+    "code": "99/2025/TT-BTC",
+    "title": "Thông tư 99/2025/TT-BTC hướng dẫn Chế độ kế toán doanh nghiệp",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "27/10/2025",
+    "effectiveDate": "01/01/2026",
+    "impactLevel": "Rất cao",
+    "replaces": "Thông tư 200/2014/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99"],
+    "summary": "Thay thế toàn bộ Thông tư 200/2014/TT-BTC, áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày 01/01/2026. Tăng tính tự chủ thiết kế hệ thống kế toán gắn với trách nhiệm ban hành Quy chế hạch toán và kiểm soát nội bộ.",
+    "highlights": [
+      "Khoản 2 Điều 3: Doanh nghiệp tự xây dựng Quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ nhằm phân định quyền, nghĩa vụ và trách nhiệm của các bộ phận.",
+      "Bắt buộc ban hành Quy chế hạch toán kế toán khi doanh nghiệp sửa đổi, bổ sung chứng từ, tài khoản hoặc chỉ tiêu Báo cáo tài chính.",
+      "Bổ sung TK 215 (Tài sản sinh học), TK chi tiết 82112 và điều chỉnh tên một số tài khoản.",
+      "Cập nhật Báo cáo tình hình tài chính: bổ sung mã số 124, 125, 126; sửa đổi chỉ tiêu 134 (Tài sản ngắn hạn phát sinh từ hợp đồng).",
+      "Khoản 3 Điều 6: Quy định rõ phương pháp chuyển đổi BCTC lập bằng ngoại tệ sang VND khi công bố và kiểm toán."
+    ],
+    "accountingTip": "Rà soát danh mục tài khoản trên phần mềm kế toán cho kỳ 2026 và ban hành Quy chế hạch toán nội bộ nếu có tùy biến hệ thống tài khoản/chứng từ.",
+    "diffs": [
+      {
+        "topic": "Quy chế quản trị & kiểm soát nội bộ",
+        "citation": "Khoản 2 Điều 3 TT 99/2025/TT-BTC",
+        "oldRule": "Thông tư 200/2014/TT-BTC chưa quy định bắt buộc doanh nghiệp tự xây dựng quy chế quản trị nội bộ và kiểm soát nội bộ.",
+        "newRule": "Yêu cầu doanh nghiệp tự xây dựng quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ để phân định trách nhiệm giao dịch kinh tế."
+      },
+      {
+        "topic": "Hệ thống tài khoản & BCTC",
+        "citation": "Phụ lục TT 99/2025/TT-BTC",
+        "oldRule": "Chưa có TK 215 cho Tài sản sinh học và chưa có các mã số 124, 125, 126 trên Bảng cân đối kế toán.",
+        "newRule": "Bổ sung TK 215 (Tài sản sinh học), TK 82112; bổ sung mã số 124, 125, 126 và sửa đổi chỉ tiêu 134 trên Báo cáo tình hình tài chính."
+      }
+    ],
+    "checklist": [
+      {"id": "tt99-1", "text": "Ban hành Quy chế quản trị nội bộ & Kiểm soát nội bộ theo Khoản 2 Điều 3"},
+      {"id": "tt99-2", "text": "Ban hành Quy chế hạch toán kế toán nếu công ty tùy biến tài khoản/chứng từ"},
+      {"id": "tt99-3", "text": "Cập nhật danh mục tài khoản (TK 215, 82112) và mẫu BCTC mới trên phần mềm"}
+    ],
+    "keywords": ["tt99", "99/2025", "tt200", "chế độ kế toán", "215", "tài sản sinh học", "quy chế hạch toán"]
+  },
+  {
+    "id": "tt133",
+    "code": "133/2016/TT-BTC",
+    "title": "Thông tư 133/2016/TT-BTC hướng dẫn Chế độ kế toán doanh nghiệp nhỏ và vừa",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "26/08/2016",
+    "effectiveDate": "01/01/2017",
+    "impactLevel": "Cao",
+    "replaces": "Quyết định 48/2006/QĐ-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt133"],
+    "summary": "Khung chế độ kế toán rút gọn áp dụng cho doanh nghiệp nhỏ và vừa (bao gồm cả doanh nghiệp siêu nhỏ), tách bạch kế toán và thuế, cho phép linh hoạt lựa chọn biểu mẫu chứng từ và sổ kế toán.",
+    "highlights": [
+      "Áp dụng hệ thống tài khoản tinh gọn (không phân tách TK 621/622/627 mà tập hợp qua TK 154; chi phí quản lý và bán hàng dùng TK 642).",
+      "Cho phép doanh nghiệp nhỏ và vừa được lựa chọn áp dụng chế độ kế toán doanh nghiệp lớn nếu thông báo cho cơ quan thuế và thực hiện nhất quán trong năm tài chính.",
+      "Đơn giản hóa mẫu biểu Báo cáo tài chính cho doanh nghiệp đáp ứng giả định hoạt động liên tục và doanh nghiệp siêu nhỏ."
+    ],
+    "accountingTip": "Kiểm tra điều kiện quy mô SME hàng năm; nếu muốn chuyển sang Thông tư 99/2025/TT-BTC phải thực hiện từ đầu năm tài chính và thông báo cơ quan thuế.",
+    "diffs": [
+      {
+        "topic": "Tập hợp chi phí sản xuất",
+        "citation": "TT 133/2016/TT-BTC",
+        "oldRule": "Chế độ DN lớn tách riêng TK 621, 622, 627 trước khi kết chuyển sang TK 154.",
+        "newRule": "Hạch toán thẳng chi phí sản xuất kinh doanh dở dang vào TK 154 (chi tiết theo yếu tố chi phí)."
+      }
+    ],
+    "checklist": [
+      {"id": "tt133-1", "text": "Đối chiếu điều kiện quy mô SME để xác nhận tiếp tục áp dụng TT 133 hay chuyển đổi sang TT 99/2025"}
+    ],
+    "keywords": ["tt133", "133/2016", "nhỏ và vừa", "sme", "154", "642"]
+  },
+  {
+    "id": "tt88",
+    "code": "88/2021/TT-BTC",
+    "title": "Thông tư 88/2021/TT-BTC hướng dẫn Chế độ kế toán cho hộ kinh doanh, cá nhân kinh doanh",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "11/10/2021",
+    "effectiveDate": "01/01/2022",
+    "impactLevel": "Cao",
+    "replaces": "Quy định cũ về sổ sách hộ kinh doanh",
+    "affectedTypes": ["tmdt-hkd"],
+    "affectedRegimes": ["hkd"],
+    "summary": "Quy định hệ thống 7 mẫu sổ kế toán đơn giản (S1-HKD đến S7-HKD) dành riêng cho hộ kinh doanh, cá nhân kinh doanh nộp thuế theo phương pháp kê khai.",
+    "highlights": [
+      "Quy định 7 mẫu sổ kế toán: S1-HKD (Doanh thu), S2-HKD (Vật liệu/Hàng hóa), S3-HKD (Chi phí), S4-HKD (Nghĩa vụ thuế), S5-HKD (Tiền lương), S6-HKD (Quỹ tiền mặt), S7-HKD (Tiền gửi ngân hàng).",
+      "Hộ kinh doanh nộp thuế kê khai không bắt buộc lập Báo cáo tài chính như doanh nghiệp nhưng phải lưu trữ đầy đủ chứng từ, hóa đơn và sổ sách theo quy định."
+    ],
+    "accountingTip": "Kết hợp theo dõi sổ S1-HKD cùng quy định HĐĐT máy tính tiền (doanh thu >= 1 tỷ/năm) theo TT 32/2025/TT-BTC và khấu trừ thuế qua sàn theo NĐ 117/2025/NĐ-CP.",
+    "diffs": [
+      {
+        "topic": "Hệ thống sổ kế toán hộ kinh doanh",
+        "citation": "TT 88/2021/TT-BTC",
+        "oldRule": "Hộ kinh doanh chủ yếu nộp thuế khoán, thiếu chuẩn mực thống nhất về bộ sổ kế toán.",
+        "newRule": "Chuẩn hóa 7 mẫu sổ S1-HKD đến S7-HKD phục vụ hộ kinh doanh nộp thuế theo phương pháp kê khai."
+      }
+    ],
+    "checklist": [
+      {"id": "tt88-1", "text": "Thiết lập đủ 7 mẫu sổ S1-HKD đến S7-HKD nếu HKD nộp thuế theo phương pháp kê khai"}
+    ],
+    "keywords": ["tt88", "88/2021", "hộ kinh doanh", "s1-hkd", "sổ kế toán"]
+  },
+  {
+    "id": "tt32",
+    "code": "32/2025/TT-BTC",
+    "title": "Thông tư 32/2025/TT-BTC hướng dẫn về hóa đơn, chứng từ",
+    "issuer": "Bộ Tài chính",
+    "category": "hoa-don",
+    "categoryLabel": "Hóa đơn điện tử",
+    "issueDate": "31/05/2025",
+    "effectiveDate": "01/06/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Thông tư 78/2021/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Thay thế Thông tư 78/2021/TT-BTC, hướng dẫn Nghị định 70/2025/NĐ-CP. Bổ sung ký hiệu mẫu số hóa đơn 7, 8, 9, mở rộng ủy nhiệm lập HĐĐT cho sàn TMĐT và bắt buộc HĐĐT máy tính tiền với HKD doanh thu từ 1 tỷ/năm.",
+    "highlights": [
+      "Khoản 1 Điều 5: Bổ sung ký hiệu mẫu số hóa đơn 7 (HĐ thương mại điện tử), 8 (HĐ GTGT tích hợp biên lai) và 9 (HĐ bán hàng tích hợp biên lai).",
+      "Mở rộng đối tượng nhận ủy nhiệm lập HĐĐT, hỗ trợ hộ/cá nhân kinh doanh ủy nhiệm cho sàn TMĐT xuất hóa đơn.",
+      "Hộ, cá nhân kinh doanh bán trực tiếp đến người tiêu dùng có doanh thu từ 1 tỷ đồng/năm trở lên bắt buộc dùng HĐĐT khởi tạo từ máy tính tiền.",
+      "Cập nhật Mẫu 01/ĐKTĐ-HĐĐT, 01/ĐKTĐ-CTĐT và chứng từ khấu trừ thuế TNCN điện tử."
+    ],
+    "accountingTip": "Cập nhật Mẫu 01/ĐKTĐ-HĐĐT và mẫu chứng từ khấu trừ thuế TNCN mới trên phần mềm hóa đơn điện tử.",
+    "diffs": [
+      {
+        "topic": "Ký hiệu mẫu số hóa đơn điện tử",
+        "citation": "Khoản 1 Điều 5 TT 32/2025/TT-BTC",
+        "oldRule": "Thông tư 78/2021/TT-BTC chỉ có ký hiệu mẫu số từ 1 đến 6.",
+        "newRule": "Bổ sung mẫu số 7 (TMĐT), 8 (HĐ GTGT tích hợp biên lai) và 9 (HĐ bán hàng tích hợp biên lai)."
+      },
+      {
+        "topic": "HĐĐT máy tính tiền cho hộ kinh doanh",
+        "citation": "TT 32/2025/TT-BTC & NĐ 70/2025/NĐ-CP",
+        "oldRule": "Chưa ấn định ngưỡng doanh thu bắt buộc thống nhất 1 tỷ đồng/năm cho HKD bán lẻ.",
+        "newRule": "HKD bán trực tiếp đến người tiêu dùng có doanh thu từ 1 tỷ đồng/năm trở lên bắt buộc dùng HĐĐT khởi tạo từ máy tính tiền."
+      }
+    ],
+    "checklist": [
+      {"id": "tt32-1", "text": "Kiểm tra ký hiệu mẫu số hóa đơn (mẫu 7 nếu bán hàng TMĐT)"},
+      {"id": "tt32-2", "text": "Cập nhật Mẫu 01/ĐKTĐ-HĐĐT và chứng từ khấu trừ thuế TNCN theo TT 32/2025"}
+    ],
+    "keywords": ["tt32", "32/2025", "tt78", "hóa đơn", "máy tính tiền", "mẫu số 7", "1 tỷ"]
+  },
+  {
+    "id": "nd70",
+    "code": "70/2025/NĐ-CP",
+    "title": "Nghị định 70/2025/NĐ-CP sửa đổi, bổ sung Nghị định 123/2020 về hóa đơn, chứng từ",
+    "issuer": "Chính phủ",
+    "category": "hoa-don",
+    "categoryLabel": "Hóa đơn điện tử",
+    "issueDate": "20/03/2025",
+    "effectiveDate": "01/06/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Sửa đổi 40/61 điều của NĐ 123/2020/NĐ-CP",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Sửa đổi, bổ sung 40/61 điều của Nghị định 123/2020/NĐ-CP về đối tượng áp dụng HĐĐT, thời điểm lập hóa đơn hoạt động đặc thù, trường thông tin bắt buộc và xử lý hóa đơn sai sót.",
+    "highlights": [
+      "Điều 2 & Khoản 1 Điều 8: Bổ sung nhà cung cấp nước ngoài kinh doanh TMĐT/nền tảng số đăng ký tự nguyện dùng HĐ GTGT điện tử.",
+      "Khoản 4 Điều 9: Bổ sung thời điểm lập hóa đơn cho hoạt động đặc thù (dịch vụ số lượng lớn cần đối soát, dầu thô, cho vay, đổi ngoại tệ, taxi).",
+      "Điều 10 & Điều 19: Cập nhật trường thông tin bắt buộc trên HĐĐT và quy trình xử lý hóa đơn sai sót."
+    ],
+    "accountingTip": "Rà soát lại quy trình xử lý hóa đơn sai sót theo Điều 19 sửa đổi để tránh lập sai biên bản điều chỉnh/thay thế.",
+    "diffs": [
+      {
+        "topic": "Thời điểm lập hóa đơn dịch vụ đặc thù",
+        "citation": "Khoản 4 Điều 9 NĐ 70/2025/NĐ-CP",
+        "oldRule": "Một số dịch vụ cần đối soát số liệu lớn, cho vay, đổi ngoại tệ, taxi phát sinh vướng mắc thời điểm xuất hóa đơn.",
+        "newRule": "Quy định chi tiết thời điểm lập hóa đơn cho từng nhóm hoạt động đặc thù tại điểm a, e, l Khoản 4 Điều 9."
+      }
+    ],
+    "checklist": [
+      {"id": "nd70-1", "text": "Cập nhật quy trình nội bộ xử lý hóa đơn sai sót theo Điều 19 NĐ 70/2025/NĐ-CP"}
+    ],
+    "keywords": ["nd70", "70/2025", "123/2020", "sai sót", "thời điểm lập hóa đơn"]
+  },
+  {
+    "id": "gtgt2025",
+    "code": "48/2024/QH15 & NĐ 181/2025",
+    "title": "Luật Thuế GTGT 2024, Nghị định 181/2025/NĐ-CP & Thông tư 69/2025/TT-BTC",
+    "issuer": "Quốc hội / Chính phủ / BTC",
+    "category": "thue-gtgt",
+    "categoryLabel": "Thuế GTGT",
+    "issueDate": "01/07/2025",
+    "effectiveDate": "01/07/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Thuế GTGT cũ & văn bản hướng dẫn trước 01/07/2025",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Thay đổi lớn về khấu trừ thuế GTGT đầu vào: mọi hóa đơn mua hàng hóa, dịch vụ từ 5 triệu đồng trở lên (đã gồm GTGT) phải có chứng từ thanh toán không dùng tiền mặt.",
+    "highlights": [
+      "Điều 26 Nghị định 181/2025/NĐ-CP: Hóa đơn từ 5 triệu đồng trở lên (đã gồm thuế GTGT) phải thanh toán không dùng tiền mặt mới được khấu trừ thuế.",
+      "Chứng từ bên mua nộp tiền mặt vào tài khoản ngân hàng của bên bán KHÔNG được coi là thanh toán không dùng tiền mặt.",
+      "Điều 9 Luật 48/2024/QH15: Điều chỉnh một số nhóm hàng hóa dịch vụ từ không chịu thuế sang 5% và từ 5% sang 10%.",
+      "Điều 15 & Phụ lục III TT 69/2025: Bổ sung cơ chế hoàn thuế cho cơ sở sản xuất/cung cấp HHDV chịu thuế suất 5% và xuất khẩu có thuế chưa khấu trừ >= 300 triệu."
+    ],
+    "accountingTip": "Yêu cầu bộ phận mua hàng chuyển khoản từ tài khoản công ty/thẻ/ví điện tử hợp lệ cho mọi hóa đơn từ 5 triệu đồng trở lên (gồm VAT).",
+    "diffs": [
+      {
+        "topic": "Ngưỡng thanh toán không dùng tiền mặt",
+        "citation": "Điều 26 Nghị định 181/2025/NĐ-CP",
+        "oldRule": "Hóa đơn từ 20 triệu đồng trở lên mới bắt buộc thanh toán không dùng tiền mặt.",
+        "newRule": "Hạ xuống từ 5 triệu đồng trở lên (đã bao gồm thuế GTGT) bắt buộc thanh toán không dùng tiền mặt."
+      },
+      {
+        "topic": "Hoàn thuế GTGT nhóm thuế suất 5%",
+        "citation": "Điều 15 Luật 48/2024 & Phụ lục III TT 69/2025",
+        "oldRule": "Doanh nghiệp kinh doanh hàng chịu thuế 5% thường bị đọng thuế đầu vào 10% khó hoàn.",
+        "newRule": "Bổ sung cơ chế hoàn thuế GTGT đối với hoạt động sản xuất/cung cấp HHDV chịu thuế suất 5%."
+      }
+    ],
+    "checklist": [
+      {"id": "gtgt-1", "text": "Thông báo nội bộ bắt buộc chuyển khoản với mọi hóa đơn mua vào >= 5 triệu đồng (gồm VAT)"},
+      {"id": "gtgt-2", "text": "Rà soát lại thuế suất GTGT (0%, 5%, 10%) của danh mục hàng hóa dịch vụ"}
+    ],
+    "keywords": ["gtgt", "vat", "5 triệu", "20 triệu", "không dùng tiền mặt", "181/2025", "69/2025", "48/2024"]
+  },
+  {
+    "id": "tndn2025",
+    "code": "67/2025/QH15",
+    "title": "Luật Thuế thu nhập doanh nghiệp 2025 (Luật số 67/2025/QH15)",
+    "issuer": "Quốc hội",
+    "category": "thue-tndn",
+    "categoryLabel": "Thuế TNDN",
+    "issueDate": "14/06/2025",
+    "effectiveDate": "01/10/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Thuế TNDN cũ",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Thiết lập bậc thuế suất TNDN ưu đãi 15% và 17% cho doanh nghiệp nhỏ và vừa; cho phép tính thuế GTGT chưa khấu trừ hết (không được hoàn) vào chi phí được trừ; bổ sung ưu đãi chuyển đổi số & giảm phát thải.",
+    "highlights": [
+      "Bậc thuế suất SME mới: 15% (doanh thu năm <= 3 tỷ đồng), 17% (doanh thu > 3 đến 50 tỷ đồng), 20% (doanh nghiệp thông thường).",
+      "Thuế GTGT đầu vào chưa khấu trừ hết nhưng không được hoàn thuế được tính vào chi phí được trừ.",
+      "Bổ sung chi phí được trừ cho giảm phát thải, trung hòa carbon, R&D, chuyển đổi số; miễn thuế tối đa 3 năm với thu nhập từ R&D/chuyển đổi số.",
+      "Mở rộng khái niệm cơ sở thường trú với nền tảng số nước ngoài và bổ sung thuế tối thiểu toàn cầu (IIR)."
+    ],
+    "accountingTip": "Xác định doanh thu năm để áp dụng đúng bậc thuế suất tạm tính/quyết toán (15%, 17%, 20%) và tập hợp chứng từ chi phí chuyển đổi số, R&D.",
+    "diffs": [
+      {
+        "topic": "Thuế suất TNDN theo quy mô doanh thu",
+        "citation": "Luật Thuế TNDN 67/2025/QH15",
+        "oldRule": "Áp dụng phổ thông mức 20% cho hầu hết doanh nghiệp không thuộc diện ưu đãi ngành/địa bàn.",
+        "newRule": "Áp dụng 15% (doanh thu <= 3 tỷ), 17% (doanh thu > 3–50 tỷ) và 20% cho doanh nghiệp thông thường."
+      }
+    ],
+    "checklist": [
+      {"id": "tndn-1", "text": "Xác định bậc doanh thu năm để áp dụng thuế suất TNDN 15%, 17% hay 20%"},
+      {"id": "tndn-2", "text": "Tách riêng chứng từ chi phí chuyển đổi số, R&D và thuế GTGT không được hoàn"}
+    ],
+    "keywords": ["tndn", "67/2025", "15%", "17%", "20%", "3 tỷ", "50 tỷ", "chuyển đổi số"]
+  },
+  {
+    "id": "nd20",
+    "code": "20/2025/NĐ-CP",
+    "title": "Nghị định 20/2025/NĐ-CP sửa đổi Nghị định 132/2020 về giao dịch liên kết",
+    "issuer": "Chính phủ",
+    "category": "thue-tndn",
+    "categoryLabel": "Thuế TNDN",
+    "issueDate": "10/02/2025",
+    "effectiveDate": "27/03/2025",
+    "impactLevel": "Cao",
+    "replaces": "Sửa đổi, bổ sung NĐ 132/2020/NĐ-CP (áp dụng từ kỳ TNDN 2024)",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Tháo gỡ vướng mắc lớn về quan hệ liên kết khi vay ngân hàng thương mại: loại trừ trường hợp tổ chức tín dụng cho vay/bảo lãnh không tham gia điều hành, kiểm soát hay góp vốn; cập nhật quy định với chi nhánh hạch toán độc lập.",
+    "highlights": [
+      "Sửa điểm d Khoản 2 Điều 5 NĐ 132: Loại trừ quan hệ liên kết khi bên cho vay/bảo lãnh là tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn vào doanh nghiệp đi vay.",
+      "Sửa điểm k Khoản 2 Điều 5: Bổ sung chi nhánh hạch toán độc lập thực hiện kê khai, nộp thuế TNDN vào diện xác định quan hệ liên kết.",
+      "Bổ sung điểm m Khoản 2 Điều 5 về quan hệ liên kết giữa tổ chức tín dụng với công ty con, công ty kiểm soát, công ty liên kết.",
+      "Hiệu lực từ 27/03/2025 và áp dụng ngay từ kỳ tính thuế TNDN năm 2024."
+    ],
+    "accountingTip": "Doanh nghiệp chỉ vay vốn ngân hàng thương mại thông thường nay không còn bị vướng trần khống chế chi phí lãi vay 30% EBITDA nếu không có quan hệ liên kết khác; rà soát lại phần chi phí lãi vay chưa chuyển từ kỳ trước.",
+    "diffs": [
+      {
+        "topic": "Vay ngân hàng có tạo thành quan hệ liên kết?",
+        "citation": "Điểm d Khoản 2 Điều 5 NĐ 132 (sửa bởi NĐ 20/2025)",
+        "oldRule": "Vay hoặc bảo lãnh từ ngân hàng >= 25% vốn góp và > 50% tổng nợ trung dài hạn dễ bị xác định là giao dịch liên kết, bị khống chế lãi vay 30% EBITDA.",
+        "newRule": "Loại trừ quan hệ liên kết nếu bên cho vay/bảo lãnh là tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn vào bên vay."
+      }
+    ],
+    "checklist": [
+      {"id": "nd20-1", "text": "Rà soát lại hồ sơ giao dịch liên kết và chi phí lãi vay được trừ nếu công ty chỉ phát sinh vay ngân hàng thương mại"}
+    ],
+    "keywords": ["nd20", "20/2025", "132/2020", "giao dịch liên kết", "lãi vay", "ebitda", "vay ngân hàng"]
+  },
+  {
+    "id": "luat56",
+    "code": "56/2024/QH15",
+    "title": "Luật số 56/2024/QH15 sửa đổi 9 Luật (Quản lý thuế, Kế toán, Kiểm toán, Thuế TNCN...)",
+    "issuer": "Quốc hội",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "29/11/2024",
+    "effectiveDate": "01/01/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Sửa đổi Luật QLT 38/2019, Luật Kế toán 88/2015 và 7 luật khác",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Sửa đổi đồng loạt 9 đạo luật tài chính cốt lõi: bỏ một số nội dung bắt buộc trên chứng từ kế toán, quy định trách nhiệm sàn TMĐT khai nộp thuế thay, sửa cách tính thời gian tiền chậm nộp và hồ sơ khai bổ sung.",
+    "highlights": [
+      "Khoản 9 Điều 2: Bãi bỏ nội dung bắt buộc 'tên, địa chỉ của cơ quan, tổ chức, cá nhân nhận chứng từ kế toán' trên chứng từ kế toán.",
+      "Sửa đổi nghĩa vụ khai, nộp thuế thay của các tổ chức quản lý sàn thương mại điện tử có chức năng thanh toán.",
+      "Bổ sung trách nhiệm pháp lý của người nộp thuế về tính chính xác, trung thực của hồ sơ thuế và tài liệu giải trình.",
+      "Sửa đổi cách tính thời gian tính tiền chậm nộp thuế liên tục từ ngày tiếp theo ngày hết hạn nộp."
+    ],
+    "accountingTip": "Cập nhật quy định mới về các trường hợp được khai bổ sung hồ sơ khai thuế và trách nhiệm lưu trữ giải trình hồ sơ.",
+    "diffs": [
+      {
+        "topic": "Nội dung bắt buộc trên chứng từ kế toán",
+        "citation": "Khoản 9 Điều 2 Luật 56/2024/QH15",
+        "oldRule": "Chứng từ kế toán bắt buộc phải ghi tên, địa chỉ của bên nhận chứng từ.",
+        "newRule": "Bãi bỏ yêu cầu bắt buộc ghi tên, địa chỉ của cơ quan, tổ chức, cá nhân nhận chứng từ kế toán."
+      }
+    ],
+    "checklist": [
+      {"id": "luat56-1", "text": "Rà soát lại quy trình khai bổ sung tờ khai thuế và theo dõi hạn nộp để tránh tiền chậm nộp"}
+    ],
+    "keywords": ["56/2024", "sửa 9 luật", "quản lý thuế", "chứng từ kế toán", "tiền chậm nộp", "khai bổ sung"]
+  },
+  {
+    "id": "tt86",
+    "code": "86/2024/TT-BTC",
+    "title": "Thông tư 86/2024/TT-BTC quy định về đăng ký thuế",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "23/12/2024",
+    "effectiveDate": "06/02/2025",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 105/2020/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Thay thế Thông tư 105/2020/TT-BTC. Chuyển sang sử dụng số định danh cá nhân (12 số trên CCCD) thay cho mã số thuế cá nhân từ ngày 01/07/2025.",
+    "highlights": [
+      "Từ 01/07/2025, cá nhân cư trú có thu nhập chịu thuế, người phụ thuộc và đại diện hộ kinh doanh dùng số định danh cá nhân (12 số) thay mã số thuế.",
+      "Mã số thuế cá nhân cũ chỉ dùng đến hết ngày 30/06/2025.",
+      "Bổ sung 13 trường hợp tổ chức đăng ký thuế trực tiếp với cơ quan thuế và cập nhật toàn bộ biểu mẫu đăng ký thuế."
+    ],
+    "accountingTip": "Đồng bộ CCCD 12 số cho toàn bộ nhân viên và người phụ thuộc trên phần mềm nhân sự/kế toán trước kỳ quyết toán TNCN.",
+    "diffs": [
+      {
+        "topic": "Mã số thuế cá nhân & Người phụ thuộc",
+        "citation": "TT 86/2024/TT-BTC",
+        "oldRule": "Sử dụng mã số thuế riêng 10 số do cơ quan thuế cấp.",
+        "newRule": "Từ 01/07/2025 dùng số định danh cá nhân 12 số thay thế hoàn toàn mã số thuế cá nhân."
+      }
+    ],
+    "checklist": [
+      {"id": "tt86-1", "text": "Chuẩn hóa số định danh cá nhân (CCCD 12 số) cho 100% nhân viên và người phụ thuộc"}
+    ],
+    "keywords": ["tt86", "86/2024", "105/2020", "số định danh", "cccd", "mã số thuế", "đăng ký thuế"]
+  },
+  {
+    "id": "tt80",
+    "code": "80/2021/TT-BTC",
+    "title": "Thông tư 80/2021/TT-BTC hướng dẫn Luật Quản lý thuế và Nghị định 126/2020",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "29/09/2021",
+    "effectiveDate": "01/01/2022",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 156/2013/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Văn bản xương sống về toàn bộ hệ thống mẫu biểu tờ khai thuế (GTGT, TNDN, TNCN, quyết toán), phân bổ nghĩa vụ thuế cho đơn vị phụ thuộc khác tỉnh và thủ tục hoàn thuế, gia hạn nộp thuế.",
+    "highlights": [
+      "Ban hành hệ thống phụ lục mẫu biểu tờ khai thuế đang tích hợp trực tiếp trên phần mềm HTKK.",
+      "Quy định chi tiết phương pháp phân bổ thuế GTGT, TNDN, TNCN đối với cơ sở sản xuất, chi nhánh, địa điểm kinh doanh khác tỉnh.",
+      "Hướng dẫn trình tự xử lý số tiền thuế nộp thừa, bù trừ và hoàn thuế điện tử."
+    ],
+    "accountingTip": "Luôn đối chiếu đúng mã mẫu biểu (01/GTGT, 03/TNDN, 05/QTT-TNCN) theo Phụ lục II TT 80/2021 và các bản nâng cấp HTKK mới nhất.",
+    "diffs": [
+      {
+        "topic": "Phân bổ thuế khác tỉnh",
+        "citation": "TT 80/2021/TT-BTC",
+        "oldRule": "Khai riêng từng địa phương dễ gây chồng chéo hồ sơ.",
+        "newRule": "Khai tập trung tại trụ sở chính kèm bảng phân bổ phụ lục gửi các tỉnh nơi có đơn vị phụ thuộc/dự án."
+      }
+    ],
+    "checklist": [
+      {"id": "tt80-1", "text": "Kiểm tra nghĩa vụ lập phụ lục phân bổ thuế nếu công ty có chi nhánh/nhà máy khác tỉnh"}
+    ],
+    "keywords": ["tt80", "80/2021", "htkk", "tờ khai", "phân bổ thuế", "hoàn thuế"]
+  },
+  {
+    "id": "nd125",
+    "code": "125/2020/NĐ-CP",
+    "title": "Nghị định 125/2020/NĐ-CP quy định xử phạt vi phạm hành chính về thuế, hóa đơn",
+    "issuer": "Chính phủ",
+    "category": "xu-phat",
+    "categoryLabel": "Xử phạt thuế & HĐ",
+    "issueDate": "19/10/2020",
+    "effectiveDate": "05/12/2020",
+    "impactLevel": "Rất cao",
+    "replaces": "Nghị định 129/2013/NĐ-CP & Nghị định 109/2013/NĐ-CP",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Khung mức phạt tiền đối với hành vi chậm nộp tờ khai thuế (lên tới 25 triệu đồng), khai sai dẫn đến thiếu thuế (phạt 20%), trốn thuế (1–3 lần số thuế) và xuất hóa đơn sai thời điểm.",
+    "highlights": [
+      "Phạt chậm nộp hồ sơ khai thuế theo từng khung số ngày quá hạn (từ cảnh cáo đến 25 triệu đồng đối với tổ chức).",
+      "Phạt 20% số tiền thuế khai thiếu hoặc số tiền thuế đã được miễn, giảm, hoàn cao hơn quy định.",
+      "Phạt nặng hành vi lập hóa đơn không đúng thời điểm, không lập hóa đơn khi bán hàng hóa/dịch vụ hoặc sử dụng hóa đơn không hợp pháp."
+    ],
+    "accountingTip": "Đặt lịch nhắc nộp tờ khai trước hạn ít nhất 3 ngày; đặc biệt chú ý thời điểm xuất hóa đơn dịch vụ hoàn thành hoặc giao hàng để tránh phạt hành vi xuất hóa đơn sai thời điểm.",
+    "diffs": [
+      {
+        "topic": "Mức phạt chậm nộp hồ sơ khai thuế",
+        "citation": "Điều 13 NĐ 125/2020/NĐ-CP",
+        "oldRule": "Khung phạt cũ thấp hơn và ít bậc chi tiết.",
+        "newRule": "Tăng mạnh khung phạt đối với tổ chức chậm nộp quá 90 ngày có phát sinh thuế (15–25 triệu đồng)."
+      }
+    ],
+    "checklist": [
+      {"id": "nd125-1", "text": "Thiết lập quy trình kiểm soát thời điểm xuất hóa đơn và hạn nộp tờ khai định kỳ"}
+    ],
+    "keywords": ["nd125", "125/2020", "xử phạt", "chậm nộp", "sai thời điểm", "trốn thuế", "phạt 20%"]
+  },
+  {
+    "id": "nd117",
+    "code": "117/2025/NĐ-CP",
+    "title": "Nghị định 117/2025/NĐ-CP quản lý thuế đối với kinh doanh trên nền tảng thương mại điện tử",
+    "issuer": "Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "09/06/2025",
+    "effectiveDate": "01/07/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Quy định mới triển khai Luật 56/2024/QH15",
+    "affectedTypes": ["tmdt-hkd", "thuong-mai"],
+    "affectedRegimes": ["hkd", "tt133", "tt99"],
+    "summary": "Quy định tổ chức quản lý sàn thương mại điện tử (trong và ngoài nước) có chức năng thanh toán thực hiện khấu trừ và nộp thuế GTGT, thuế TNCN thay cho hộ, cá nhân kinh doanh trên sàn từ 01/07/2025.",
+    "highlights": [
+      "Điều 4: Tổ chức quản lý nền tảng TMĐT có chức năng thanh toán khấu trừ, nộp thay thuế GTGT cho từng giao dịch phát sinh doanh thu trong nước của hộ/cá nhân.",
+      "Khấu trừ, nộp thay thuế TNCN đối với cá nhân cư trú cho cả giao dịch phát sinh trong và ngoài nước trên nền tảng TMĐT.",
+      "Quy định rõ hồ sơ, thủ tục khai thuế, nộp thuế và hoàn thuế đối với hộ, cá nhân kinh doanh trên sàn TMĐT."
+    ],
+    "accountingTip": "Hộ/cá nhân bán hàng trên Shopee, Lazada, TikTok Shop cần đối chiếu bảng kê số thuế sàn đã khấu trừ nộp thay hàng tháng để tránh kê khai trùng nghĩa vụ thuế.",
+    "diffs": [
+      {
+        "topic": "Chủ thể kê khai, nộp thuế bán hàng trên sàn TMĐT",
+        "citation": "Điều 4 NĐ 117/2025/NĐ-CP",
+        "oldRule": "Hộ, cá nhân kinh doanh trên sàn tự kê khai, nộp thuế hoặc sàn chỉ cung cấp thông tin định kỳ.",
+        "newRule": "Từ 01/07/2025, sàn TMĐT có chức năng thanh toán trực tiếp khấu trừ và nộp thuế GTGT, TNCN thay cho hộ, cá nhân theo từng giao dịch."
+      }
+    ],
+    "checklist": [
+      {"id": "nd117-1", "text": "Đối chiếu chứng từ khấu trừ thuế từ sàn TMĐT hàng tháng để hạch toán và tránh nộp trùng"}
+    ],
+    "keywords": ["nd117", "117/2025", "thương mại điện tử", "sàn tmđt", "khấu trừ thay", "shopee", "tiktok"]
+  },
+  {
+    "id": "tt103",
+    "code": "103/2014/TT-BTC",
+    "title": "Thông tư 103/2014/TT-BTC hướng dẫn nghĩa vụ thuế áp dụng đối với tổ chức, cá nhân nước ngoài (Thuế nhà thầu)",
+    "issuer": "Bộ Tài chính",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "06/08/2014",
+    "effectiveDate": "01/10/2014",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 60/2012/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Quy định cách tính, khấu trừ và kê khai thuế GTGT & TNDN nhà thầu nước ngoài (FCT) khi doanh nghiệp Việt Nam mua phần mềm, dịch vụ quảng cáo, bản quyền, máy móc kèm dịch vụ từ nhà cung cấp nước ngoài.",
+    "highlights": [
+      "Xác định rõ đối tượng chịu thuế nhà thầu (hàng hóa giao tại VN, dịch vụ tiêu dùng tại VN, bản quyền, lãi vay nước ngoài...).",
+      "Quy định tỷ lệ % tính thuế GTGT và TNDN trên doanh thu theo từng ngành nghề (ví dụ dịch vụ 5% GTGT & 5% TNDN; bản quyền 10% TNDN).",
+      "Phân biệt cách quy đổi doanh thu tính thuế đối với hợp đồng giá Net (bên VN chịu thuế) và giá Gross."
+    ],
+    "accountingTip": "Khi mua phần mềm SaaS, quảng cáo hoặc dịch vụ từ đối tác nước ngoài không tự kê khai tại VN, kế toán phải khấu trừ/nộp thuế nhà thầu (mẫu 01/NTNN) trước khi thanh toán để chi phí được trừ.",
+    "diffs": [
+      {
+        "topic": "Tính thuế nhà thầu theo hợp đồng Net/Gross",
+        "citation": "TT 103/2014/TT-BTC",
+        "oldRule": "Dễ sai sót khi không quy đổi doanh thu Gross nếu hợp đồng quy định giá Net chưa gồm thuế.",
+        "newRule": "Chuẩn hóa công thức quy đổi doanh thu tính thuế TNDN trước, sau đó quy đổi doanh thu tính thuế GTGT."
+      }
+    ],
+    "checklist": [
+      {"id": "tt103-1", "text": "Kiểm tra điều khoản thuế (Net/Gross) trên mọi hợp đồng mua dịch vụ, phần mềm từ nhà cung cấp nước ngoài"}
+    ],
+    "keywords": ["tt103", "103/2014", "nhà thầu", "fct", "nước ngoài", "net", "gross", "01/ntnn"]
+  },
+  {
+    "id": "tt111",
+    "code": "111/2013/TT-BTC",
+    "title": "Thông tư 111/2013/TT-BTC hướng dẫn thực hiện Luật Thuế thu nhập cá nhân",
+    "issuer": "Bộ Tài chính",
+    "category": "thue-tncn",
+    "categoryLabel": "Thuế TNCN",
+    "issueDate": "15/08/2013",
+    "effectiveDate": "01/10/2013",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 84/2008/TT-BTC",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk"],
+    "affectedRegimes": ["tt99", "tt133"],
+    "summary": "Văn bản nền tảng về xác định thu nhập chịu thuế từ tiền lương, tiền công, các khoản phụ cấp miễn thuế (ăn ca, điện thoại, trang phục), điều kiện giảm trừ người phụ thuộc và khấu trừ 10% với lao động vãng lai.",
+    "highlights": [
+      "Quy định danh mục các khoản phụ cấp, trợ cấp không tính vào thu nhập chịu thuế TNCN (ăn giữa ca, điện thoại, công tác phí, trang phục theo định mức).",
+      "Quy định khấu trừ 10% thuế TNCN đối với cá nhân không ký HĐLĐ hoặc HĐLĐ dưới 3 tháng có tổng thu nhập từ 2 triệu đồng/lần trở lên (trừ trường hợp làm cam kết 08/CK-TNCN).",
+      "Hướng dẫn hồ sơ chứng minh người phụ thuộc và ủy quyền quyết toán thuế TNCN cuối năm."
+    ],
+    "accountingTip": "Kết hợp kiểm tra hồ sơ người phụ thuộc với quy định đồng bộ CCCD 12 số tại Thông tư 86/2024/TT-BTC và mẫu chứng từ khấu trừ TNCN mới tại Thông tư 32/2025/TT-BTC.",
+    "diffs": [
+      {
+        "topic": "Khấu trừ 10% lao động thời vụ",
+        "citation": "Điều 25 TT 111/2013/TT-BTC",
+        "oldRule": "Áp dụng khấu trừ cho nhiều mức ngưỡng cũ.",
+        "newRule": "Thống nhất ngưỡng từ 2.000.000 đồng/lần trở lên khấu trừ 10% nếu không có HĐLĐ >= 3 tháng."
+      }
+    ],
+    "checklist": [
+      {"id": "tt111-1", "text": "Rà soát hồ sơ chứng minh người phụ thuộc và cam kết 08/CK-TNCN của lao động thời vụ"}
+    ],
+    "keywords": ["tt111", "111/2013", "tncn", "tiền lương", "phụ cấp", "10%", "người phụ thuộc", "2 triệu"]
+  },
+  {
+    "id": "bhxh2024",
+    "code": "41/2024/QH15",
+    "title": "Luật Bảo hiểm xã hội 2024 (Luật số 41/2024/QH15)",
+    "issuer": "Quốc hội",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "29/06/2024",
+    "effectiveDate": "01/07/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Bảo hiểm xã hội 58/2014/QH13",
+    "affectedTypes": ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"],
+    "affectedRegimes": ["tt99", "tt133", "hkd"],
+    "summary": "Hiệu lực từ 01/07/2025 với nhiều thay đổi trực tiếp đến kế toán tiền lương: mở rộng đối tượng đóng BHXH bắt buộc (gồm người quản lý DN không hưởng lương, chủ hộ KD), nới thời hạn đóng thêm 1 tháng, bỏ nghĩa vụ niêm yết định kỳ và rút ngắn cấp sổ BHXH còn 5 ngày làm việc.",
+    "highlights": [
+      "Khoản 1 Điều 2: Bổ sung nhiều đối tượng đóng BHXH bắt buộc (người quản lý doanh nghiệp không hưởng tiền lương, chủ hộ kinh doanh có ĐKKD, người làm việc không trọn thời gian đạt ngưỡng lương...).",
+      "Khoản 4 Điều 33: Hướng dẫn mức đóng cho người quản lý DN không hưởng lương (3% quỹ ốm đau thai sản, 22% quỹ hưu trí tử tuất).",
+      "Nới thời hạn đóng BHXH bắt buộc cho người sử dụng lao động thêm 1 tháng mà chưa bị coi là chậm đóng.",
+      "Khoản 6 Điều 33: Trong tháng đầu làm việc/trở lại làm việc, nếu NLĐ nghỉ ốm đau từ 14 ngày làm việc trở lên vẫn phải đóng BHXH tháng đó.",
+      "Khoản 4 Điều 28: Rút ngắn thời gian cấp sổ BHXH lần đầu từ 20 ngày xuống còn 5 ngày làm việc; bỏ yêu cầu DN phải niêm yết công khai thông tin đóng BHXH định kỳ."
+    ],
+    "accountingTip": "Kiểm tra ngay danh sách Giám đốc/Thành viên HĐTV không hưởng lương và lao động bán thời gian để đăng ký tham gia BHXH bắt buộc theo Luật 41/2024/QH15.",
+    "diffs": [
+      {
+        "topic": "Đối tượng đóng BHXH bắt buộc",
+        "citation": "Khoản 1 Điều 2 Luật BHXH 41/2024/QH15",
+        "oldRule": "Chưa bắt buộc đóng BHXH với người quản lý doanh nghiệp không hưởng lương, chủ hộ kinh doanh hoặc lao động bán thời gian.",
+        "newRule": "Mở rộng bắt buộc tham gia BHXH với người quản lý doanh nghiệp không hưởng lương, chủ hộ kinh doanh và lao động không trọn thời gian đủ điều kiện."
+      },
+      {
+        "topic": "Thời hạn đóng & Cấp sổ BHXH lần đầu",
+        "citation": "Điều 28 & Điều 33 Luật BHXH 41/2024/QH15",
+        "oldRule": "Thời gian cấp sổ BHXH lần đầu là 20 ngày; doanh nghiệp phải niêm yết công khai thông tin đóng BHXH định kỳ.",
+        "newRule": "Rút ngắn cấp sổ BHXH còn 5 ngày làm việc; nới hạn đóng thêm 1 tháng; bỏ nghĩa vụ niêm yết định kỳ."
+      }
+    ],
+    "checklist": [
+      {"id": "bhxh-1", "text": "Rà soát Giám đốc/người quản lý không hưởng lương và lao động part-time thuộc diện đóng BHXH bắt buộc"},
+      {"id": "bhxh-2", "text": "Cập nhật quy định đóng BHXH khi NLĐ nghỉ ốm >= 14 ngày trong tháng đầu làm việc"}
+    ],
+    "keywords": ["bhxh", "41/2024", "bảo hiểm xã hội", "không hưởng lương", "chủ hộ", "5 ngày", "14 ngày", "mức tham chiếu"]
+  }
+]
