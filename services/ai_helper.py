@@ -2,6 +2,8 @@ import json
 import re
 from typing import Any
 
+from services.search_utils import strip_accents, tokenize_query
+
 
 def _call_gemini(api_key: str, prompt: str, model: str = "gemini-2.5-flash") -> str:
     from google import genai
@@ -15,20 +17,48 @@ def _call_gemini(api_key: str, prompt: str, model: str = "gemini-2.5-flash") -> 
 
 
 def answer_question_offline(question: str, regulations: list[dict[str, Any]]) -> tuple[str, list[str]]:
-    q = question.lower()
-    scored = []
+    """Tra cứu kho nội bộ không dấu, có trọng số theo số hiệu, từ khóa, điểm mới và đối chiếu."""
+    q_norm = strip_accents(question)
+    tokens = tokenize_query(question)
+
+    scored: list[tuple[int, dict[str, Any]]] = []
     for reg in regulations:
         score = 0
-        if reg["code"].lower() in q:
-            score += 10
-        for kw in reg.get("keywords", []):
-            if kw.lower() in q:
+        code_norm = strip_accents(reg.get("code", ""))
+        title_norm = strip_accents(reg.get("title", ""))
+        summary_norm = strip_accents(reg.get("summary", ""))
+        tip_norm = strip_accents(reg.get("accountingTip", ""))
+        highlights_norm = strip_accents(" ".join(reg.get("highlights") or []))
+        diffs_norm = strip_accents(
+            " ".join(
+                f"{d.get('topic', '')} {d.get('citation', '')} {d.get('oldRule', '')} {d.get('newRule', '')}"
+                for d in (reg.get("diffs") or [])
+                if isinstance(d, dict)
+            )
+        )
+
+        if code_norm and code_norm in q_norm:
+            score += 14
+
+        for kw in reg.get("keywords") or []:
+            kw_norm = strip_accents(str(kw))
+            if kw_norm and kw_norm in q_norm:
+                score += 5
+
+        for tok in tokens:
+            if tok in code_norm:
+                score += 6
+            if tok in title_norm:
                 score += 3
-        for word in re.findall(r"\w+", q):
-            if len(word) >= 3 and word in reg["title"].lower():
+            if tok in summary_norm:
+                score += 2
+            if tok in highlights_norm:
+                score += 2
+            if tok in diffs_norm:
+                score += 2
+            if tok in tip_norm:
                 score += 1
-            if len(word) >= 4 and word in reg["summary"].lower():
-                score += 1
+
         if score > 0:
             scored.append((score, reg))
 
@@ -38,18 +68,19 @@ def answer_question_offline(question: str, regulations: list[dict[str, Any]]) ->
         lines = []
         for reg in top_regs:
             lines.append(
-                f"**{reg['code']}** ({reg['categoryLabel']} — Hiệu lực: **{reg['effectiveDate']}**)\n\n"
+                f"**{reg['code']}** ({reg['categoryLabel']} · Hiệu lực: **{reg['effectiveDate']}**)\n\n"
                 f"{reg['summary']}\n"
             )
             if reg.get("highlights"):
                 lines.append("\n".join(f"- {h}" for h in reg["highlights"][:3]))
+            if reg.get("accountingTip"):
+                lines.append(f"\n> **Lưu ý thực hành:** {reg['accountingTip']}")
             lines.append("")
         return "\n".join(lines).strip(), [r["id"] for r in top_regs]
 
     return (
         "Không tìm thấy điều khoản khớp trực tiếp trong kho văn bản hiện hành. "
-        "Vui lòng nhập từ khóa cụ thể hơn (ví dụ: `99/2025`, `181/2025`, `67/2025`, `20/2025`, `41/2024`, `117/2025`) "
-        "hoặc cấu hình khóa API trong mục Thiết lập để phân tích tình huống chuyên sâu.",
+        "Vui lòng nhập từ khóa cụ thể hơn (ví dụ: `99/2025`, `181/2025`, `67/2025`, `20/2025`, `41/2024`, `117/2025`, `hoa don 5 trieu`, `lai vay`).",
         [],
     )
 
@@ -67,9 +98,10 @@ def answer_question_with_ai(
     context_blocks = []
     for r in regulations:
         bullets = "; ".join(r.get("highlights", [])[:4])
+        tip = r.get("accountingTip", "")
         context_blocks.append(
             f"[{r['id']}] {r['code']} | {r['title']} | Hiệu lực: {r['effectiveDate']} | "
-            f"Tóm tắt: {r['summary']} | Điểm mới: {bullets}"
+            f"Tóm tắt: {r['summary']} | Điểm mới: {bullets} | Lưu ý: {tip}"
         )
     context_text = "\n".join(context_blocks)
 
@@ -84,6 +116,7 @@ CÂU HỎI:
 
 Yêu cầu:
 - Trình bày trực diện: căn cứ pháp lý (số hiệu, điều, khoản, ngày hiệu lực) và kết luận áp dụng thực tế.
+- Chỉ trả lời trong phạm vi căn cứ hiện có; nếu thiếu dữ liệu thì nêu rõ.
 - Không dùng lời mở đầu xã giao.
 - Nếu trích dẫn văn bản trong kho, thêm dòng cuối cùng: CITATIONS: id1, id2"""
 
