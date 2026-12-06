@@ -18,11 +18,30 @@ CATEGORY_LABELS = {
 }
 
 DEFAULT_PROFILE = {
+    "id": "co-minh-anh",
     "companyName": "Công ty TNHH Thương mại Minh Anh",
     "businessType": "thuong-mai",
     "revenueTier": "3-50ty",
     "regime": "tt99",
 }
+
+DEFAULT_COMPANIES = [
+    DEFAULT_PROFILE,
+    {
+        "id": "co-viet-hung",
+        "companyName": "Công ty TNHH Sản xuất Việt Hưng",
+        "businessType": "san-xuat",
+        "revenueTier": "duoi-3ty",
+        "regime": "tt133",
+    },
+    {
+        "id": "co-hoang-nam",
+        "companyName": "Hộ kinh doanh Gia dụng Hoàng Nam",
+        "businessType": "tmdt-hkd",
+        "revenueTier": "duoi-3ty",
+        "regime": "hkd",
+    },
+]
 
 
 def normalize_regulation(raw: dict[str, Any]) -> dict[str, Any]:
@@ -238,3 +257,28 @@ class AppStorage:
                 "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                 (key, json.dumps(value, ensure_ascii=False)),
             )
+
+    def load_companies(self) -> list[dict[str, Any]]:
+        companies = self.load_state("companies", None)
+        if isinstance(companies, list) and companies:
+            return companies
+        self.save_state("companies", DEFAULT_COMPANIES)
+        return [dict(c) for c in DEFAULT_COMPANIES]
+
+    def save_companies(self, companies: list[dict[str, Any]]) -> None:
+        self.save_state("companies", companies)
+
+    def load_company_state(self, company_id: str, key: str, default: Any) -> Any:
+        scoped_key = f"{company_id}::{key}"
+        val = self.load_state(scoped_key, None)
+        if val is not None:
+            return val
+        # Tương thích ngược với dữ liệu cũ của công ty mặc định đầu tiên
+        if company_id == DEFAULT_PROFILE["id"]:
+            legacy = self.load_state(key, None)
+            if legacy is not None:
+                return legacy
+        return default
+
+    def save_company_state(self, company_id: str, key: str, value: Any) -> None:
+        self.save_state(f"{company_id}::{key}", value)

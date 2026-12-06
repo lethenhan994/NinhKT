@@ -17,9 +17,15 @@ from services.calculators import (
     check_vat_deduction,
     generate_tax_calendar,
 )
+from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import is_safe_public_url, sanitize_link
 from services.search_utils import get_effective_status, regulation_matches_query, strip_accents
 from services.storage import AppStorage, normalize_regulation
+from services.templates_and_digest import (
+    DOCUMENT_LINEAGES,
+    build_executive_digest_html,
+    generate_internal_template,
+)
 
 SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "regulations.json"
 
@@ -130,6 +136,38 @@ class TestCoreServices(unittest.TestCase):
         self.assertEqual(reg["code"], "38/2025/TT-NHNN")
         self.assertEqual(reg["effectiveDate"], "01/01/2026")
         self.assertTrue(reg["isAutoSynced"])
+
+    def test_invoice_auditor_detects_all_risk_types(self):
+        sample_df = build_sample_invoice_df()
+        res_df, summary = audit_invoice_dataframe(sample_df)
+        self.assertEqual(summary["total"], 12)
+        self.assertGreaterEqual(summary["high_risk"], 6)
+        self.assertGreaterEqual(summary["warning"], 1)
+        reasons_blob = " | ".join(res_df["Chi tiết rủi ro"].tolist())
+        self.assertIn("Nộp tiền mặt vào TK bên bán", reasons_blob)
+        self.assertIn("Gộp 2 hóa đơn cùng ngày cùng NCC", reasons_blob)
+        self.assertIn("Trùng số hóa đơn", reasons_blob)
+        self.assertIn("Định dạng MST chưa chuẩn", reasons_blob)
+
+    def test_templates_lineage_and_multi_company_isolation(self):
+        self.assertGreaterEqual(len(DOCUMENT_LINEAGES), 5)
+        profile = {"id": "co-a", "companyName": "Công ty ABC", "revenueTier": "3-50ty"}
+        fname, text = generate_internal_template("vat_5m_notice", profile)
+        self.assertTrue(fname.endswith(".md"))
+        self.assertIn("Công ty ABC", text)
+
+        digest = build_executive_digest_html(profile, [], [], 3, 10).decode("utf-8")
+        self.assertIn("Công ty ABC", digest)
+        self.assertIn("30%", digest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = AppStorage(db_path=Path(tmp) / "mc.db", seed_json_path=SEED_PATH)
+            companies = store.load_companies()
+            self.assertGreaterEqual(len(companies), 3)
+            store.save_company_state("co-a", "bookmarks", ["tt99"])
+            store.save_company_state("co-b", "bookmarks", ["tt133"])
+            self.assertEqual(store.load_company_state("co-a", "bookmarks", []), ["tt99"])
+            self.assertEqual(store.load_company_state("co-b", "bookmarks", []), ["tt133"])
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:

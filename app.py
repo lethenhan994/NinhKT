@@ -25,357 +25,525 @@ from services.calculators import (
     check_vat_deduction,
     generate_tax_calendar,
 )
+from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
 from services.search_utils import get_effective_status, parse_vn_date, regulation_matches_query, strip_accents
 from services.storage import (
     CATEGORY_LABELS,
-    DEFAULT_PROFILE,
     AppStorage,
     normalize_regulation,
 )
+from services.templates_and_digest import (
+    DOCUMENT_LINEAGES,
+    build_executive_digest_html,
+    generate_internal_template,
+)
 
 st.set_page_config(
-    page_title="Kế toán Gil — Hệ thống Văn bản Pháp luật Kế toán & Thuế",
+    page_title="Kế toán Gil — Cổng Pháp chế Kế toán & Thuế",
     page_icon="G",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # =========================================================================
-# 1. BESPOKE EDITORIAL CSS
+# 1. MODERN EDITORIAL LEGAL-TECH DESIGN SYSTEM (ZERO AI CLICHES)
 # =========================================================================
 st.markdown(
     """
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
 
-      html, body, [class*="css"] {
-        font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #111827;
+      :root {
+        --bg-paper: #FBFBF9;
+        --bg-sidebar: #F4F3EF;
+        --surface: #FFFFFF;
+        --surface-subtle: #F7F6F2;
+        --ink: #111827;
+        --ink-muted: #525B6B;
+        --ink-faint: #7C8594;
+        --border: #E8E6DF;
+        --border-strong: #D5D2C8;
+        --accent: #0F766E;
+        --accent-soft: #ECFDF8;
+        --crimson: #9F1239;
+        --crimson-soft: #FFF1F2;
+        --amber: #92400E;
+        --amber-soft: #FFFBEB;
       }
 
+      html, body, .stApp {
+        background-color: var(--bg-paper);
+        color: var(--ink);
+        font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      /* Strip Streamlit default chrome */
       [data-testid="stDecoration"] { display: none; }
       #MainMenu { visibility: hidden; }
       footer { visibility: hidden; }
       header[data-testid="stHeader"] {
-        background-color: rgba(250, 249, 246, 0.85);
+        background: rgba(251, 251, 249, 0.88);
         backdrop-filter: blur(8px);
-        border-bottom: 1px solid #E5E7EB;
+        border-bottom: 1px solid var(--border);
       }
 
       .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-        max-width: 1180px;
+        padding-top: 1.75rem;
+        padding-bottom: 3.5rem;
+        max-width: 1240px;
       }
 
+      /* Sidebar refined architectural surface */
       section[data-testid="stSidebar"] {
-        background-color: #F3F2EE;
-        border-right: 1px solid #E2E0D8;
+        background-color: var(--bg-sidebar);
+        border-right: 1px solid var(--border);
       }
       section[data-testid="stSidebar"] .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.25rem;
       }
 
+      /* Transform sidebar radio into clean flat web-app nav */
+      section[data-testid="stSidebar"] div[role="radiogroup"] {
+        gap: 2px;
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border-left: 2.5px solid transparent;
+        transition: background-color 0.12s ease, border-color 0.12s ease;
+        margin-bottom: 0 !important;
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background-color: rgba(15, 23, 42, 0.045);
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background-color: #FFFFFF;
+        border-left: 2.5px solid var(--accent);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+        display: none;
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #334155;
+      }
+      section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Brand lockup */
       .gil-brand {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 4px 0 18px 0;
-        border-bottom: 1px solid #DDDAD0;
-        margin-bottom: 16px;
+        gap: 11px;
+        padding: 2px 0 16px 0;
+        border-bottom: 1px solid var(--border-strong);
+        margin-bottom: 14px;
       }
       .gil-mark {
-        width: 38px;
-        height: 38px;
-        background: #0F172A;
-        color: #FAF9F6;
-        font-family: 'IBM Plex Mono', monospace;
-        font-weight: 600;
-        font-size: 13px;
-        letter-spacing: 0.08em;
+        width: 34px;
+        height: 34px;
+        background: #111827;
+        color: #FBFBF9;
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 700;
+        font-size: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 6px;
+        border-radius: 5px;
         flex-shrink: 0;
       }
       .gil-title {
-        font-size: 17px;
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 19px;
         font-weight: 700;
-        color: #0F172A;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
+        color: var(--ink);
+        letter-spacing: -0.015em;
+        line-height: 1.1;
       }
       .gil-sub {
         font-size: 11px;
-        color: #64748B;
-        letter-spacing: 0.02em;
+        color: var(--ink-faint);
+        letter-spacing: 0.01em;
         margin-top: 2px;
       }
-
-      .gil-page-kicker {
-        font-size: 11px;
+      .gil-nav-section {
+        font-size: 10.5px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.09em;
-        color: #0F766E;
-        margin-bottom: 4px;
-      }
-      .gil-page-h1 {
-        font-size: 26px;
-        font-weight: 700;
-        color: #0F172A;
-        letter-spacing: -0.025em;
-        line-height: 1.25;
-        margin: 0 0 6px 0;
-      }
-      .gil-page-lead {
-        font-size: 13.5px;
-        color: #475569;
-        margin: 0 0 22px 0;
+        color: var(--ink-faint);
+        margin: 10px 0 6px 2px;
       }
 
-      .gil-kpi-grid {
+      /* Editorial Page Header */
+      .gil-header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+      }
+      .gil-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 5px;
+      }
+      .gil-h1 {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+        margin: 0 0 6px 0;
+      }
+      .gil-lead {
+        font-size: 13.5px;
+        color: var(--ink-muted);
+        margin: 0;
+      }
+
+      /* Flat Architectural KPI Strip */
+      .gil-kpi-strip {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-        margin-bottom: 22px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 20px;
+        overflow: hidden;
       }
       @media (max-width: 768px) {
-        .gil-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gil-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-      .gil-kpi {
-        background: #FFFFFF;
-        border: 1px solid #E5E4DE;
-        border-radius: 8px;
-        padding: 16px 18px;
+      .gil-kpi-cell {
+        padding: 15px 18px;
+        border-right: 1px solid var(--border);
       }
-      .gil-kpi-label {
+      .gil-kpi-cell:last-child { border-right: none; }
+      .gil-kpi-lbl {
         font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #64748B;
+        color: var(--ink-faint);
       }
-      .gil-kpi-val {
+      .gil-kpi-num {
         font-family: 'IBM Plex Mono', monospace;
         font-size: 24px;
         font-weight: 600;
-        color: #0F172A;
-        margin-top: 6px;
+        color: var(--ink);
+        margin-top: 5px;
         font-variant-numeric: tabular-nums;
       }
-      .gil-kpi-sub {
-        font-size: 12px;
-        color: #64748B;
-        margin-top: 4px;
+      .gil-kpi-meta {
+        font-size: 11.5px;
+        color: var(--ink-muted);
+        margin-top: 3px;
       }
 
-      .gil-card {
-        background: #FFFFFF;
-        border: 1px solid #E5E4DE;
+      /* Unified Reading Pane & Cards */
+      .gil-pane {
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 20px 22px;
+        padding: 24px 26px;
         margin-bottom: 14px;
+      }
+      .gil-card-compact {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
       }
       .gil-meta-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         margin-bottom: 10px;
       }
       .gil-code {
         font-family: 'IBM Plex Mono', monospace;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
-        color: #0F172A;
-        background: #F1F5F9;
-        border: 1px solid #CBD5E1;
+        color: var(--ink);
+        background: #F3F4F6;
+        border: 1px solid #D1D5DB;
         padding: 2px 8px;
         border-radius: 4px;
       }
-      .gil-tag {
-        font-size: 11.5px;
+      .gil-pill {
+        font-size: 11px;
         font-weight: 500;
         color: #475569;
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
         padding: 2px 8px;
         border-radius: 4px;
       }
-      .gil-tag-high {
-        font-size: 11.5px;
+      .gil-pill-high {
+        font-size: 11px;
         font-weight: 600;
-        color: #9F1239;
-        background: #FFF1F2;
+        color: var(--crimson);
+        background: var(--crimson-soft);
         border: 1px solid #FECDD3;
         padding: 2px 8px;
         border-radius: 4px;
       }
-      .gil-tag-match {
-        font-size: 11.5px;
+      .gil-pill-ok {
+        font-size: 11px;
         font-weight: 600;
-        color: #0F766E;
-        background: #F0FDFA;
-        border: 1px solid #99F6E4;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #A7F3D0;
         padding: 2px 8px;
         border-radius: 4px;
       }
-      .gil-tag-upcoming {
-        font-size: 11.5px;
+      .gil-pill-warn {
+        font-size: 11px;
         font-weight: 600;
-        color: #92400E;
-        background: #FFFBEB;
+        color: var(--amber);
+        background: var(--amber-soft);
         border: 1px solid #FDE68A;
         padding: 2px 8px;
         border-radius: 4px;
       }
-      .gil-doc-title {
-        font-size: 16.5px;
-        font-weight: 700;
-        color: #0F172A;
-        line-height: 1.38;
-        margin: 0 0 6px 0;
+      .gil-doc-h2 {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.3;
+        margin: 0 0 8px 0;
+      }
+      .gil-doc-title-sm {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+        margin: 0 0 5px 0;
       }
       .gil-doc-dates {
-        font-size: 12.5px;
-        color: #64748B;
-        margin-bottom: 10px;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-bottom: 14px;
       }
-      .gil-doc-dates strong {
-        color: #0F172A;
-        font-weight: 600;
-      }
-      .gil-doc-summary {
+      .gil-doc-dates strong { color: var(--ink); font-weight: 600; }
+      .gil-doc-body {
         font-size: 14px;
         color: #334155;
+        line-height: 1.68;
+        margin: 0 0 14px 0;
+      }
+      .gil-section-lbl {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-faint);
+        margin: 16px 0 8px 0;
+      }
+      .gil-bullet-list {
+        margin: 0 0 12px 0;
+        padding-left: 18px;
+        color: #1E293B;
+        font-size: 13.5px;
         line-height: 1.65;
-        margin: 0;
+      }
+      .gil-bullet-list li { margin-bottom: 6px; }
+      .gil-note-box {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--ink);
+        border-radius: 5px;
+        padding: 13px 15px;
+        font-size: 13.5px;
+        color: #1E293B;
+        line-height: 1.6;
+        margin-top: 12px;
       }
 
+      /* Diff Panels */
       .gil-diff-wrap {
-        background: #FFFFFF;
-        border: 1px solid #E5E4DE;
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 8px;
         overflow: hidden;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       .gil-diff-head {
-        background: #F8F7F4;
-        border-bottom: 1px solid #E5E4DE;
-        padding: 12px 18px;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--border);
+        padding: 11px 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 8px;
       }
-      .gil-diff-topic {
-        font-size: 14.5px;
-        font-weight: 700;
-        color: #0F172A;
-      }
-      .gil-diff-cite {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 11.5px;
-        color: #475569;
-      }
-      .gil-diff-cols {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-      @media (max-width: 768px) {
-        .gil-diff-cols { grid-template-columns: 1fr; }
-      }
+      .gil-diff-topic { font-size: 14px; font-weight: 700; color: var(--ink); }
+      .gil-diff-cite { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-muted); }
+      .gil-diff-cols { display: grid; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 768px) { .gil-diff-cols { grid-template-columns: 1fr; } }
       .gil-diff-old {
-        padding: 16px 18px;
-        border-right: 1px solid #E5E4DE;
+        padding: 15px 18px;
+        border-right: 1px solid var(--border);
         border-left: 3px solid #BE123C;
         background: #FFFDFD;
       }
       .gil-diff-new {
-        padding: 16px 18px;
-        border-left: 3px solid #0F766E;
+        padding: 15px 18px;
+        border-left: 3px solid var(--accent);
         background: #FAFEFD;
       }
       .gil-diff-lbl {
-        font-size: 11px;
-        font-weight: 700;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.5px;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.08em;
         margin-bottom: 6px;
       }
-      .gil-diff-lbl-old { color: #9F1239; }
-      .gil-diff-lbl-new { color: #0F766E; }
-      .gil-diff-txt {
-        font-size: 13.5px;
-        line-height: 1.6;
-        color: #1E293B;
-        margin: 0;
-      }
+      .gil-diff-lbl-old { color: var(--crimson); }
+      .gil-diff-lbl-new { color: var(--accent); }
+      .gil-diff-txt { font-size: 13.5px; line-height: 1.6; color: #1E293B; margin: 0; }
 
-      .gil-note-box {
-        background: #F8F7F4;
-        border: 1px solid #E2E0D8;
-        border-left: 3px solid #0F172A;
-        border-radius: 6px;
-        padding: 14px 16px;
-        font-size: 13.5px;
-        color: #1E293B;
-        line-height: 1.6;
-        margin-top: 12px;
+      /* Document Lineage Chain */
+      .gil-lineage-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
       }
-      .gil-note-box strong { color: #0F172A; }
-
-      .gil-res-ok {
-        background: #F0FDFA;
-        border: 1px solid #99F6E4;
-        border-left: 3px solid #0F766E;
+      .gil-lineage-title {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 12px;
+      }
+      .gil-chain {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .gil-chain-node {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-top: 2.5px solid var(--accent);
         border-radius: 6px;
         padding: 12px 14px;
-        font-size: 13px;
-        color: #134E4A;
-        line-height: 1.55;
       }
-      .gil-res-err {
-        background: #FFF1F2;
+      .gil-chain-lvl {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .gil-chain-code {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 4px 0;
+      }
+      .gil-chain-note { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+
+      /* Financial Terminal Result Box */
+      .gil-term-ok {
+        background: var(--surface);
+        border: 1px solid #A7F3D0;
+        border-top: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .gil-term-err {
+        background: var(--surface);
         border: 1px solid #FECDD3;
-        border-left: 3px solid #BE123C;
-        border-radius: 6px;
-        padding: 12px 14px;
+        border-top: 3px solid var(--crimson);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .gil-term-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-faint);
+      }
+      .gil-term-big {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 6px 0 10px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .gil-term-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-top: 1px solid var(--border);
         font-size: 13px;
-        color: #881337;
+        color: #334155;
+      }
+      .gil-term-row strong {
+        font-family: 'IBM Plex Mono', monospace;
+        color: var(--ink);
+      }
+      .gil-term-foot {
+        margin-top: 10px;
+        font-size: 12.5px;
+        color: var(--ink-muted);
         line-height: 1.55;
       }
-      .gil-disclaimer {
-        margin-top: 28px;
-        padding-top: 12px;
-        border-top: 1px solid #E5E4DE;
-        font-size: 12px;
-        color: #64748B;
-      }
 
+      /* Buttons & Tabs refinement */
       div.stButton > button {
         border-radius: 6px;
         font-weight: 500;
         font-size: 13px;
-        border: 1px solid #CBD5E1;
+        border: 1px solid var(--border-strong);
+        background-color: var(--surface);
+        color: var(--ink);
+      }
+      div.stButton > button:hover {
+        border-color: var(--ink);
       }
       div.stButton > button[kind="primary"] {
-        background-color: #0F172A;
-        border-color: #0F172A;
+        background-color: #111827;
+        border-color: #111827;
         color: #FFFFFF;
       }
       div.stButton > button[kind="primary"]:hover {
-        background-color: #1E293B;
-        border-color: #1E293B;
+        background-color: #1F2937;
+        border-color: #1F2937;
       }
       div.stDownloadButton > button {
         border-radius: 6px;
         font-weight: 500;
         font-size: 13px;
+      }
+      .gil-disclaimer {
+        margin-top: 32px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 11.5px;
+        color: var(--ink-faint);
       }
     </style>
     """,
@@ -383,7 +551,7 @@ st.markdown(
 )
 
 # =========================================================================
-# 2. CONSTANTS, STORAGE & HELPERS
+# 2. CONSTANTS, STORAGE & MULTI-COMPANY WORKSPACE
 # =========================================================================
 DATA_DIR = Path(__file__).parent / "data"
 SEED_FILE = DATA_DIR / "regulations.json"
@@ -416,27 +584,6 @@ REGIME_LABELS = {
     "hkd": "Hộ kinh doanh (TT 88)",
 }
 
-PROFILE_PRESETS = {
-    "DN Thương mại (TT 99)": {
-        "companyName": "Công ty TNHH Thương mại Minh Anh",
-        "businessType": "thuong-mai",
-        "revenueTier": "3-50ty",
-        "regime": "tt99",
-    },
-    "DN SME Sản xuất (TT 133)": {
-        "companyName": "Công ty TNHH Sản xuất Việt Hưng",
-        "businessType": "san-xuat",
-        "revenueTier": "duoi-3ty",
-        "regime": "tt133",
-    },
-    "Hộ KD sàn TMĐT (TT 88)": {
-        "companyName": "Hộ kinh doanh Gia dụng Hoàng Nam",
-        "businessType": "tmdt-hkd",
-        "revenueTier": "duoi-3ty",
-        "regime": "hkd",
-    },
-}
-
 
 def esc(val: str) -> str:
     return html.escape(str(val or ""))
@@ -455,35 +602,41 @@ def get_api_key() -> str:
 
 
 def is_matching_profile(reg: dict, profile: dict) -> bool:
-    """Khớp đúng cả lĩnh vực kinh doanh VÀ chế độ kế toán của đơn vị."""
     types = reg.get("affectedTypes") or []
     regimes = reg.get("affectedRegimes") or []
     return (profile["businessType"] in types) and (profile["regime"] in regimes)
 
 
+def load_company_scoped_state(company_id: str) -> None:
+    st.session_state.bookmarks = storage.load_company_state(company_id, "bookmarks", [])
+    st.session_state.checked_tasks = storage.load_company_state(company_id, "checked_tasks", {})
+    st.session_state.custom_tasks = storage.load_company_state(company_id, "custom_tasks", [])
+    st.session_state.notes = storage.load_company_state(company_id, "notes", {})
+
+
 # =========================================================================
-# 3. PERSISTENT SESSION STATE (SQLite-backed)
+# 3. INITIALIZE SESSION STATE
 # =========================================================================
 if "regulations" not in st.session_state:
     st.session_state.regulations = storage.load_regulations()
 
-if "profile" not in st.session_state:
-    st.session_state.profile = storage.load_state("profile", DEFAULT_PROFILE)
+if "companies" not in st.session_state:
+    st.session_state.companies = storage.load_companies()
+
+if "active_company_id" not in st.session_state:
+    saved_cid = storage.load_state("active_company_id", st.session_state.companies[0]["id"])
+    valid_ids = [c["id"] for c in st.session_state.companies]
+    st.session_state.active_company_id = saved_cid if saved_cid in valid_ids else valid_ids[0]
+    load_company_scoped_state(st.session_state.active_company_id)
 
 if "bookmarks" not in st.session_state:
-    st.session_state.bookmarks = storage.load_state("bookmarks", [])
-
-if "checked_tasks" not in st.session_state:
-    st.session_state.checked_tasks = storage.load_state("checked_tasks", {})
-
-if "custom_tasks" not in st.session_state:
-    st.session_state.custom_tasks = storage.load_state("custom_tasks", [])
-
-if "notes" not in st.session_state:
-    st.session_state.notes = storage.load_state("notes", {})
+    load_company_scoped_state(st.session_state.active_company_id)
 
 if "rss_cache" not in st.session_state:
     st.session_state.rss_cache = []
+
+if "invoice_audit_df" not in st.session_state:
+    st.session_state.invoice_audit_df = None
 
 if "chat_messages" not in st.session_state:
     total_docs = len(st.session_state.regulations)
@@ -492,13 +645,20 @@ if "chat_messages" not in st.session_state:
         {
             "role": "assistant",
             "text": (
-                f"Hệ thống tra cứu **Kế toán Gil** hiện có **{total_docs} văn bản** thuộc **{total_cats} nhóm sắc luật**. "
-                "Bạn có thể nhập câu hỏi (có dấu hoặc không dấu) hoặc chọn nhanh các tình huống mẫu bên trên để đối chiếu căn cứ pháp lý."
+                f"Kho pháp chế **Kế toán Gil** hiện có **{total_docs} hồ sơ** thuộc **{total_cats} nhóm sắc luật**. "
+                "Nhập tình huống nghiệp vụ (có dấu hoặc không dấu) để đối chiếu căn cứ pháp lý và lưu ý hạch toán."
             ),
             "citations": [],
             "mode": "Hệ thống",
         }
     ]
+
+
+def get_active_profile() -> dict:
+    for c in st.session_state.companies:
+        if c["id"] == st.session_state.active_company_id:
+            return c
+    return st.session_state.companies[0]
 
 
 def persist_regulations() -> None:
@@ -517,12 +677,12 @@ def get_all_tasks() -> list[dict]:
 
 def on_toggle_task(task_id: str, widget_key: str) -> None:
     st.session_state.checked_tasks[task_id] = bool(st.session_state.get(widget_key, False))
-    storage.save_state("checked_tasks", st.session_state.checked_tasks)
+    storage.save_company_state(st.session_state.active_company_id, "checked_tasks", st.session_state.checked_tasks)
 
 
 def on_change_note(reg_id: str, widget_key: str) -> None:
     st.session_state.notes[reg_id] = st.session_state.get(widget_key, "")
-    storage.save_state("notes", st.session_state.notes)
+    storage.save_company_state(st.session_state.active_company_id, "notes", st.session_state.notes)
 
 
 def build_csv_bytes() -> bytes:
@@ -564,30 +724,18 @@ def build_import_template_csv() -> bytes:
 
 
 def parse_sheet_rows_to_regulations(df: pd.DataFrame) -> tuple[list[dict], int]:
-    """Chuyển DataFrame (Excel/CSV) thành danh sách văn bản hợp lệ, bỏ qua dòng thiếu code/title."""
     parsed_regs: list[dict] = []
     skipped = 0
     for _, row in df.iterrows():
         raw_dict: dict[str, object] = {}
         for k, v in row.to_dict().items():
-            key_clean = str(k).strip()
-            raw_dict[key_clean] = "" if pd.isna(v) else v
-
-        code_val = str(raw_dict.get("code", "")).strip()
-        title_val = str(raw_dict.get("title", "")).strip()
-        if not code_val or not title_val:
+            raw_dict[str(k).strip()] = "" if pd.isna(v) else v
+        if not str(raw_dict.get("code", "")).strip() or not str(raw_dict.get("title", "")).strip():
             skipped += 1
             continue
-
-        raw_dict["highlights"] = [
-            x.strip() for x in str(raw_dict.get("highlights", "")).split("|") if x.strip()
-        ]
-        raw_dict["checklist"] = [
-            {"text": x.strip()} for x in str(raw_dict.get("checklist", "")).split("|") if x.strip()
-        ]
-        raw_dict["keywords"] = [
-            x.strip() for x in str(raw_dict.get("keywords", "")).split("|") if x.strip()
-        ]
+        raw_dict["highlights"] = [x.strip() for x in str(raw_dict.get("highlights", "")).split("|") if x.strip()]
+        raw_dict["checklist"] = [{"text": x.strip()} for x in str(raw_dict.get("checklist", "")).split("|") if x.strip()]
+        raw_dict["keywords"] = [x.strip() for x in str(raw_dict.get("keywords", "")).split("|") if x.strip()]
         parsed_regs.append(normalize_regulation(raw_dict))
     return parsed_regs, skipped
 
@@ -595,9 +743,11 @@ def parse_sheet_rows_to_regulations(df: pd.DataFrame) -> tuple[list[dict], int]:
 def render_page_header(kicker: str, title: str, lead: str) -> None:
     st.markdown(
         f"""
-        <div class="gil-page-kicker">{esc(kicker)}</div>
-        <h1 class="gil-page-h1">{esc(title)}</h1>
-        <p class="gil-page-lead">{lead}</p>
+        <div class="gil-header">
+          <div class="gil-kicker">{esc(kicker)}</div>
+          <h1 class="gil-h1">{esc(title)}</h1>
+          <p class="gil-lead">{lead}</p>
+        </div>
         """,
         unsafe_allow_html=True,
     )
@@ -606,159 +756,190 @@ def render_page_header(kicker: str, title: str, lead: str) -> None:
 def render_disclaimer() -> None:
     st.markdown(
         '<div class="gil-disclaimer">'
-        "Lưu ý: Thông tin tổng hợp và công cụ ước tính trên Kế toán Gil phục vụ mục đích tra cứu nhanh và tham khảo nghiệp vụ; "
-        "vui lòng đối chiếu toàn văn bản quy phạm pháp luật gốc khi áp dụng quyết toán hoặc giải trình cơ quan thuế."
+        "Kế toán Gil · Nền tảng tra cứu pháp chế &amp; kiểm soát tuân thủ kế toán – thuế. "
+        "Số liệu ước tính phục vụ tham khảo nghiệp vụ; vui lòng đối chiếu toàn văn bản gốc khi quyết toán thuế."
         "</div>",
         unsafe_allow_html=True,
     )
 
 
 # =========================================================================
-# 4. SIDEBAR
+# 4. SIDEBAR (MULTI-COMPANY SWITCHER + CLEAN NAVIGATION)
 # =========================================================================
 with st.sidebar:
     st.markdown(
         """
         <div class="gil-brand">
-          <div class="gil-mark">GIL</div>
+          <div class="gil-mark">G</div>
           <div>
             <div class="gil-title">Kế toán Gil</div>
-            <div class="gil-sub">Cổng văn bản kế toán &amp; thuế</div>
+            <div class="gil-sub">Pháp chế Kế toán &amp; Thuế</div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
+    st.markdown('<div class="gil-nav-section">Đơn vị đang làm việc</div>', unsafe_allow_html=True)
+    company_map = {c["id"]: c for c in st.session_state.companies}
+    chosen_cid = st.selectbox(
+        "Chọn doanh nghiệp",
+        options=[c["id"] for c in st.session_state.companies],
+        format_func=lambda cid: company_map[cid]["companyName"],
+        index=[c["id"] for c in st.session_state.companies].index(st.session_state.active_company_id),
+        label_visibility="collapsed",
+    )
+    if chosen_cid != st.session_state.active_company_id:
+        st.session_state.active_company_id = chosen_cid
+        storage.save_state("active_company_id", chosen_cid)
+        load_company_scoped_state(chosen_cid)
+        st.rerun()
+
+    active_profile = get_active_profile()
+    st.caption(
+        f"{BUSINESS_TYPE_LABELS[active_profile['businessType']]} · "
+        f"{REVENUE_LABELS[active_profile['revenueTier']]} · "
+        f"{REGIME_LABELS[active_profile['regime']]}"
+    )
+
+    st.markdown('<div class="gil-nav-section">Điều hướng</div>', unsafe_allow_html=True)
     nav_page = st.radio(
         "Danh mục",
         [
             "Văn bản pháp luật",
-            "Đối chiếu Cũ – Mới",
-            "Lịch thuế & Hiệu lực",
-            "Kiểm soát & Công cụ",
+            "Đối chiếu & Liên kết",
+            "Công cụ & Quét hóa đơn",
+            "Lịch thuế & Biểu mẫu",
             "Tra cứu nghiệp vụ",
-            "Nguồn tin tự động",
-            "Quản trị dữ liệu",
-            "Hồ sơ đã lưu",
+            "Nguồn tin & Quản trị",
         ],
         label_visibility="collapsed",
     )
 
     st.divider()
-    st.caption("Chuyển nhanh hồ sơ mẫu")
-    for preset_name, preset_data in PROFILE_PRESETS.items():
-        if st.button(preset_name, key=f"preset_{preset_name}", use_container_width=True):
-            st.session_state.profile = dict(preset_data)
-            storage.save_state("profile", st.session_state.profile)
-            st.rerun()
-
-    with st.expander("Tùy chỉnh hồ sơ đơn vị", expanded=False):
-        with st.form("profile_form"):
-            c_name = st.text_input("Tên đơn vị", value=st.session_state.profile["companyName"])
+    with st.expander("Quản lý hồ sơ doanh nghiệp", expanded=False):
+        with st.form("edit_active_company_form"):
+            c_name = st.text_input("Tên đơn vị", value=active_profile["companyName"])
             b_type = st.selectbox(
-                "Lĩnh vực chính",
+                "Lĩnh vực",
                 options=list(BUSINESS_TYPE_LABELS.keys()),
                 format_func=lambda k: BUSINESS_TYPE_LABELS[k],
-                index=list(BUSINESS_TYPE_LABELS.keys()).index(st.session_state.profile["businessType"]),
+                index=list(BUSINESS_TYPE_LABELS.keys()).index(active_profile["businessType"]),
             )
             r_tier = st.selectbox(
                 "Quy mô doanh thu",
                 options=list(REVENUE_LABELS.keys()),
                 format_func=lambda k: REVENUE_LABELS[k],
-                index=list(REVENUE_LABELS.keys()).index(st.session_state.profile["revenueTier"]),
+                index=list(REVENUE_LABELS.keys()).index(active_profile["revenueTier"]),
             )
             regime = st.selectbox(
                 "Chế độ kế toán",
                 options=list(REGIME_LABELS.keys()),
                 format_func=lambda k: REGIME_LABELS[k],
-                index=list(REGIME_LABELS.keys()).index(st.session_state.profile["regime"]),
+                index=list(REGIME_LABELS.keys()).index(active_profile["regime"]),
             )
-            if st.form_submit_button("Cập nhật hồ sơ", use_container_width=True):
-                st.session_state.profile = {
-                    "companyName": c_name.strip() or "Đơn vị mặc định",
+            c_btn1, c_btn2 = st.columns(2)
+            upd_co = c_btn1.form_submit_button("Lưu sửa", use_container_width=True)
+            add_co = c_btn2.form_submit_button("Thêm mới", use_container_width=True)
+            if upd_co:
+                for idx, co in enumerate(st.session_state.companies):
+                    if co["id"] == active_profile["id"]:
+                        st.session_state.companies[idx] = {
+                            "id": co["id"],
+                            "companyName": c_name.strip() or co["companyName"],
+                            "businessType": b_type,
+                            "revenueTier": r_tier,
+                            "regime": regime,
+                        }
+                        break
+                storage.save_companies(st.session_state.companies)
+                st.rerun()
+            if add_co:
+                new_co = {
+                    "id": f"co-{uuid.uuid4().hex[:8]}",
+                    "companyName": c_name.strip() or "Đơn vị mới",
                     "businessType": b_type,
                     "revenueTier": r_tier,
                     "regime": regime,
                 }
-                storage.save_state("profile", st.session_state.profile)
-                st.success("Đã lưu cấu hình đơn vị.")
+                st.session_state.companies.append(new_co)
+                storage.save_companies(st.session_state.companies)
+                st.session_state.active_company_id = new_co["id"]
+                storage.save_state("active_company_id", new_co["id"])
+                load_company_scoped_state(new_co["id"])
                 st.rerun()
 
-    with st.expander("Thiết lập API mở rộng (Tùy chọn)", expanded=False):
-        st.caption("Không bắt buộc. Nhập Gemini API Key nếu muốn bật phân tích sâu và bóc tách PDF tự động.")
+        if len(st.session_state.companies) > 1 and st.button("Xóa đơn vị đang chọn", use_container_width=True):
+            st.session_state.companies = [c for c in st.session_state.companies if c["id"] != active_profile["id"]]
+            storage.save_companies(st.session_state.companies)
+            st.session_state.active_company_id = st.session_state.companies[0]["id"]
+            storage.save_state("active_company_id", st.session_state.active_company_id)
+            load_company_scoped_state(st.session_state.active_company_id)
+            st.rerun()
+
+    with st.expander("Tùy chọn API mở rộng", expanded=False):
+        st.caption("Không bắt buộc. Ứng dụng vận hành đầy đủ ở chế độ nội bộ.")
         key_val = st.text_input(
-            "API Key",
+            "Gemini API Key",
             value=st.session_state.get("gemini_api_key", ""),
             type="password",
             placeholder="AIza...",
         )
         st.session_state["gemini_api_key"] = key_val
-        if get_api_key():
-            st.caption("Chế độ: Đã nhập khóa API.")
-        else:
-            st.caption("Chế độ: Vận hành nội bộ (không cần API).")
-
-    st.divider()
-    st.download_button(
-        label="Xuất danh mục kiểm soát (CSV)",
-        data=build_csv_bytes(),
-        file_name="KeToanGil_KiemSoatTuanThu.csv",
-        mime="text/csv",
-        use_container_width=True,
-    )
 
 
 # =========================================================================
-# 5. VIEWS
+# 5. MAIN VIEWS
 # =========================================================================
 regs = st.session_state.regulations
-profile = st.session_state.profile
+profile = get_active_profile()
 all_tasks = get_all_tasks()
 done_tasks = sum(1 for t in all_tasks if st.session_state.checked_tasks.get(t["id"]))
 matching_count = sum(1 for r in regs if is_matching_profile(r, profile))
 distinct_cats = len({r.get("category") for r in regs if r.get("category")})
 pct_done = round(done_tasks / len(all_tasks) * 100) if all_tasks else 0
 
+# -------------------------------------------------------------------------
+# VIEW 1: VĂN BẢN PHÁP LUẬT (MASTER-DETAIL + COMPACT TABLE)
+# -------------------------------------------------------------------------
 if nav_page == "Văn bản pháp luật":
     render_page_header(
         "Cập nhật pháp chế",
         "Kho văn bản kế toán & thuế",
-        f"Đang áp dụng bộ lọc cho <strong>{esc(profile['companyName'])}</strong> "
-        f"({esc(BUSINESS_TYPE_LABELS[profile['businessType']])} · "
-        f"{esc(REVENUE_LABELS[profile['revenueTier']])} · "
-        f"{esc(REGIME_LABELS[profile['regime']])}).",
+        f"Đang lọc cho <strong>{esc(profile['companyName'])}</strong> · "
+        f"{esc(BUSINESS_TYPE_LABELS[profile['businessType']])} · "
+        f"{esc(REGIME_LABELS[profile['regime']])}.",
     )
 
     st.markdown(
         f"""
-        <div class="gil-kpi-grid">
-          <div class="gil-kpi">
-            <div class="gil-kpi-label">Tổng văn bản</div>
-            <div class="gil-kpi-val">{len(regs)}</div>
-            <div class="gil-kpi-sub">{distinct_cats} nhóm sắc luật</div>
+        <div class="gil-kpi-strip">
+          <div class="gil-kpi-cell">
+            <div class="gil-kpi-lbl">Tổng hồ sơ</div>
+            <div class="gil-kpi-num">{len(regs)}</div>
+            <div class="gil-kpi-meta">{distinct_cats} nhóm sắc luật</div>
           </div>
-          <div class="gil-kpi">
-            <div class="gil-kpi-label">Khớp hồ sơ đơn vị</div>
-            <div class="gil-kpi-val">{matching_count}/{len(regs)}</div>
-            <div class="gil-kpi-sub">{esc(REGIME_LABELS[profile['regime']])}</div>
+          <div class="gil-kpi-cell">
+            <div class="gil-kpi-lbl">Tác động trực tiếp</div>
+            <div class="gil-kpi-num">{matching_count}/{len(regs)}</div>
+            <div class="gil-kpi-meta">{esc(REGIME_LABELS[profile['regime']])}</div>
           </div>
-          <div class="gil-kpi">
-            <div class="gil-kpi-label">Tiến độ tuân thủ</div>
-            <div class="gil-kpi-val">{pct_done}%</div>
-            <div class="gil-kpi-sub">{done_tasks}/{len(all_tasks)} hạng mục</div>
+          <div class="gil-kpi-cell">
+            <div class="gil-kpi-lbl">Tiến độ tuân thủ</div>
+            <div class="gil-kpi-num">{pct_done}%</div>
+            <div class="gil-kpi-meta">{done_tasks}/{len(all_tasks)} hạng mục</div>
           </div>
-          <div class="gil-kpi">
-            <div class="gil-kpi-label">Hồ sơ đã lưu</div>
-            <div class="gil-kpi-val">{len(st.session_state.bookmarks)}</div>
-            <div class="gil-kpi-sub">Đánh dấu theo dõi</div>
+          <div class="gil-kpi-cell">
+            <div class="gil-kpi-lbl">Đã đánh dấu</div>
+            <div class="gil-kpi-num">{len(st.session_state.bookmarks)}</div>
+            <div class="gil-kpi-meta">Hồ sơ ưu tiên</div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    f1, f2, f3, f4 = st.columns([2.1, 1.2, 1.1, 1.0])
+    f1, f2, f3, f4 = st.columns([2.2, 1.2, 1.1, 1.0])
     search_q = f1.text_input(
         "Tìm văn bản",
         placeholder="Tìm có dấu hoặc không dấu (VD: 99/2025, hoa don 5 trieu, lai vay, bhxh...)",
@@ -774,27 +955,34 @@ if nav_page == "Văn bản pháp luật":
         "Hiệu lực",
         options=["all", "active", "upcoming"],
         format_func=lambda k: {
-            "all": "Mọi trạng thái hiệu lực",
-            "active": "Đang có hiệu lực",
-            "upcoming": "Sắp có hiệu lực",
+            "all": "Mọi hiệu lực",
+            "active": "Đang hiệu lực",
+            "upcoming": "Sắp hiệu lực",
         }[k],
         label_visibility="collapsed",
     )
     ref_date = f4.date_input("Mốc thời gian", value=date.today(), label_visibility="collapsed")
-    only_col, sync_col = st.columns([3.2, 1.3])
-    only_match = only_col.checkbox("Chỉ hiện văn bản tác động trực tiếp đến hồ sơ đơn vị", value=False)
-    if sync_col.button("Đồng bộ văn bản mới (RSS)", type="primary", use_container_width=True):
-        with st.spinner("Đang quét các nguồn RSS Chính phủ và lọc trùng..."):
+
+    bar1, bar2, bar3 = st.columns([1.8, 1.6, 1.2])
+    only_match = bar1.checkbox("Chỉ hiện văn bản tác động đến đơn vị", value=False)
+    view_mode = bar2.radio(
+        "Chế độ xem",
+        ["Đọc chi tiết (2 cột)", "Bảng rút gọn"],
+        horizontal=True,
+        label_visibility="collapsed",
+    )
+    if bar3.button("Đồng bộ tin mới (RSS)", type="primary", use_container_width=True):
+        with st.spinner("Đang quét Công báo Chính phủ & nguồn tin chính thống..."):
             updated_regs, added_n, sync_errs = sync_all_feeds_into_regulations(st.session_state.regulations)
             if added_n > 0:
                 st.session_state.regulations = updated_regs
                 persist_regulations()
-                st.success(f"Đã tự động nạp thêm {added_n} văn bản/chính sách mới vào kho.")
+                st.success(f"Đã tự động bổ sung {added_n} hồ sơ mới.")
                 st.rerun()
             elif sync_errs:
-                st.warning(f"Chưa đồng bộ được một số nguồn: {sync_errs[0]}")
+                st.warning(f"Một số nguồn chưa phản hồi: {sync_errs[0]}")
             else:
-                st.info("Kho văn bản đã ở trạng thái mới nhất, chưa có văn bản mới cần bổ sung.")
+                st.info("Kho văn bản đã cập nhật đủ các tin mới nhất.")
 
     filtered = []
     for reg in regs:
@@ -809,74 +997,124 @@ if nav_page == "Văn bản pháp luật":
             continue
         filtered.append((reg, st_code, st_label))
 
-    st.caption(f"Hiển thị **{len(filtered)}/{len(regs)}** văn bản tại mốc thời gian **{ref_date.strftime('%d/%m/%Y')}**.")
+    st.caption(f"Hiển thị **{len(filtered)}/{len(regs)}** hồ sơ tại mốc **{ref_date.strftime('%d/%m/%Y')}**.")
 
     if not filtered:
         st.info("Không có văn bản nào phù hợp với điều kiện lọc hiện tại.")
+    elif view_mode == "Bảng rút gọn":
+        table_rows = [
+            {
+                "Số hiệu": r["code"],
+                "Trích yếu": r["title"],
+                "Lĩnh vực": r["categoryLabel"],
+                "Hiệu lực": r["effectiveDate"],
+                "Trạng thái": st_lbl,
+                "Mức độ": r["impactLevel"],
+                "Tác động": "Trực tiếp" if is_matching_profile(r, profile) else "Tham khảo",
+            }
+            for r, _, st_lbl in filtered
+        ]
+        st.dataframe(pd.DataFrame(table_rows), use_container_width=True, hide_index=True)
     else:
-        for reg, st_code, st_label in filtered:
+        # Bố cục Master–Detail 2 cột liền khối
+        col_list, col_detail = st.columns([1.25, 2.25], gap="large")
+        reg_items = {r["id"]: (r, sc, sl) for r, sc, sl in filtered}
+        reg_ids = list(reg_items.keys())
+
+        with col_list:
+            st.markdown('<div class="gil-section-lbl">Danh sách văn bản</div>', unsafe_allow_html=True)
+            selected_rid = st.radio(
+                "Chọn văn bản đọc chi tiết",
+                options=reg_ids,
+                format_func=lambda rid: f"{reg_items[rid][0]['code']} — {reg_items[rid][0]['title'][:68]}",
+                label_visibility="collapsed",
+            )
+
+        with col_detail:
+            reg, st_code, st_label = reg_items[selected_rid]
             matched = is_matching_profile(reg, profile)
             is_saved = reg["id"] in st.session_state.bookmarks
-            impact_cls = "gil-tag-high" if reg.get("impactLevel") == "Rất cao" else "gil-tag"
-            status_cls = "gil-tag-upcoming" if st_code == "upcoming" else "gil-tag"
-            match_html = '<span class="gil-tag-match">Tác động trực tiếp</span>' if matched else ""
-            auto_html = '<span class="gil-tag">Tự động cập nhật</span>' if reg.get("isAutoSynced") else ""
+            impact_cls = "gil-pill-high" if reg.get("impactLevel") == "Rất cao" else "gil-pill"
+            status_cls = "gil-pill-warn" if st_code == "upcoming" else "gil-pill"
+            match_html = '<span class="gil-pill-ok">Tác động trực tiếp</span>' if matched else ""
+            auto_html = '<span class="gil-pill">Tự động cập nhật</span>' if reg.get("isAutoSynced") else ""
+            bullets_html = "".join(f"<li>{esc(h)}</li>" for h in (reg.get("highlights") or []))
+            tip_html = (
+                f'<div class="gil-note-box"><strong>Lưu ý thực hành:</strong> {esc(reg["accountingTip"])}</div>'
+                if reg.get("accountingTip")
+                else ""
+            )
 
             st.markdown(
                 f"""
-                <div class="gil-card">
+                <div class="gil-pane">
                   <div class="gil-meta-row">
                     <span class="gil-code">{esc(reg['code'])}</span>
-                    <span class="gil-tag">{esc(reg['categoryLabel'])}</span>
+                    <span class="gil-pill">{esc(reg['categoryLabel'])}</span>
                     <span class="{impact_cls}">Mức độ: {esc(reg['impactLevel'])}</span>
                     <span class="{status_cls}">{esc(st_label)}</span>
                     {match_html}
                     {auto_html}
                   </div>
-                  <div class="gil-doc-title">{esc(reg['title'])}</div>
+                  <h2 class="gil-doc-h2">{esc(reg['title'])}</h2>
                   <div class="gil-doc-dates">
                     Cơ quan ban hành: <strong>{esc(reg['issuer'])}</strong> &nbsp;·&nbsp;
-                    Ngày ban hành: <strong>{esc(reg['issueDate'])}</strong> &nbsp;·&nbsp;
+                    Ban hành: <strong>{esc(reg['issueDate'])}</strong> &nbsp;·&nbsp;
                     Hiệu lực: <strong>{esc(reg['effectiveDate'])}</strong>
                   </div>
-                  <p class="gil-doc-summary">{esc(reg['summary'])}</p>
+                  <p class="gil-doc-body">{esc(reg['summary'])}</p>
+                  <div class="gil-section-lbl">Điểm mới trọng yếu</div>
+                  <ul class="gil-bullet-list">{bullets_html}</ul>
+                  {tip_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-            col_exp, col_act = st.columns([5, 1])
-            with col_exp:
-                with st.expander(f"Chi tiết điểm mới & lưu ý hạch toán ({reg['code']})"):
-                    if reg.get("replaces"):
-                        st.caption(f"Thay thế / Sửa đổi: {reg['replaces']}")
-                    src_url = sanitize_link(reg.get("sourceUrl"))
-                    if src_url:
-                        st.markdown(f"[Mở bài viết / văn bản nguồn]({src_url})")
-                    for h in reg.get("highlights", []):
-                        st.markdown(f"- {h}")
-                    if reg.get("accountingTip"):
-                        st.markdown(
-                            f'<div class="gil-note-box"><strong>Lưu ý thực hành:</strong> {esc(reg["accountingTip"])}</div>',
-                            unsafe_allow_html=True,
-                        )
-            with col_act:
-                if st.button("Đã lưu" if is_saved else "Lưu hồ sơ", key=f"bm_{reg['id']}", use_container_width=True):
-                    if is_saved:
-                        st.session_state.bookmarks.remove(reg["id"])
-                    else:
-                        st.session_state.bookmarks.append(reg["id"])
-                    storage.save_state("bookmarks", st.session_state.bookmarks)
-                    st.rerun()
+            act1, act2 = st.columns([1.2, 2.0])
+            if act1.button(
+                "Đã đánh dấu theo dõi" if is_saved else "Đánh dấu theo dõi",
+                key=f"bm_{reg['id']}",
+                type="secondary" if is_saved else "primary",
+                use_container_width=True,
+            ):
+                if is_saved:
+                    st.session_state.bookmarks.remove(reg["id"])
+                else:
+                    st.session_state.bookmarks.append(reg["id"])
+                storage.save_company_state(profile["id"], "bookmarks", st.session_state.bookmarks)
+                st.rerun()
 
-elif nav_page == "Đối chiếu Cũ – Mới":
+            src_url = sanitize_link(reg.get("sourceUrl"))
+            if src_url:
+                act2.markdown(f"[Mở toàn văn / nguồn bài gốc ↗]({src_url})")
+            elif reg.get("replaces"):
+                act2.caption(f"Thay thế / Sửa đổi: {reg['replaces']}")
+
+            note_key = f"quick_note_{profile['id']}_{reg['id']}"
+            st.text_area(
+                f"Ghi chú áp dụng nội bộ ({profile['companyName']})",
+                value=st.session_state.notes.get(reg["id"], ""),
+                key=note_key,
+                height=80,
+                placeholder="Ghi nhận hướng xử lý hoặc lưu ý riêng của công ty cho văn bản này...",
+                on_change=on_change_note,
+                args=(reg["id"], note_key),
+            )
+
+# -------------------------------------------------------------------------
+# VIEW 2: ĐỐI CHIẾU & SƠ ĐỒ LIÊN KẾT
+# -------------------------------------------------------------------------
+elif nav_page == "Đối chiếu & Liên kết":
     render_page_header(
         "Phân tích thay đổi",
-        "Đối chiếu quy định Cũ – Mới & Ánh xạ TT 99/2025",
-        "So sánh song song các điều khoản trọng yếu bị sửa đổi, bổ sung hoặc thay thế và tra nhanh bảng ánh xạ TT 200 → TT 99/2025.",
+        "Đối chiếu Cũ – Mới, Sơ đồ văn bản & Ánh xạ TT 99",
+        "So sánh trực tiếp điều khoản sửa đổi, xem chuỗi văn bản Luật → Nghị định → Thông tư và bảng chuyển đổi TT 200 → TT 99/2025.",
     )
 
-    tab_diff, tab_map = st.tabs(["Đối chiếu điều khoản Cũ – Mới", "Bảng ánh xạ TT 200 → TT 99/2025"])
+    tab_diff, tab_lineage, tab_map = st.tabs(
+        ["Đối chiếu điều khoản", "Sơ đồ liên kết văn bản", "Ánh xạ TT 200 → TT 99/2025"]
+    )
 
     with tab_diff:
         diff_regs = [r for r in regs if r.get("diffs")]
@@ -891,10 +1129,8 @@ elif nav_page == "Đối chiếu Cũ – Mới":
             )
             selected = reg_map[selected_id]
             st.caption(
-                f"Thay thế / Sửa đổi: {selected.get('replaces', 'Quy định cũ')} · "
-                f"Hiệu lực từ {selected['effectiveDate']}"
+                f"Thay thế / Sửa đổi: {selected.get('replaces', 'Quy định cũ')} · Hiệu lực từ {selected['effectiveDate']}"
             )
-
             for idx, d in enumerate(selected["diffs"], start=1):
                 st.markdown(
                     f"""
@@ -917,144 +1153,178 @@ elif nav_page == "Đối chiếu Cũ – Mới":
                     """,
                     unsafe_allow_html=True,
                 )
-
             if selected.get("accountingTip"):
                 st.markdown(
                     f'<div class="gil-note-box"><strong>Khuyến nghị triển khai:</strong> {esc(selected["accountingTip"])}</div>',
                     unsafe_allow_html=True,
                 )
 
+    with tab_lineage:
+        st.caption("Chuỗi văn bản pháp quy theo từng sắc thuế giúp rà soát đầy đủ từ Luật gốc tới Nghị định và Thông tư hướng dẫn.")
+        for item in DOCUMENT_LINEAGES:
+            nodes_html = "".join(
+                f"""
+                <div class="gil-chain-node">
+                  <div class="gil-chain-lvl">{esc(n['level'])}</div>
+                  <div class="gil-chain-code">{esc(n['code'])}</div>
+                  <div class="gil-chain-note">{esc(n['note'])}</div>
+                </div>
+                """
+                for n in item["chain"]
+            )
+            st.markdown(
+                f"""
+                <div class="gil-lineage-box">
+                  <div class="gil-lineage-title">{esc(item['domain'])}</div>
+                  <div class="gil-chain">{nodes_html}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
     with tab_map:
-        st.caption("Tra cứu nhanh các thay đổi trọng tâm khi chuyển đổi từ Thông tư 200/2014/TT-BTC sang Thông tư 99/2025/TT-BTC.")
+        st.caption("Tra cứu nhanh các điểm thay đổi trọng tâm khi chuyển đổi từ Thông tư 200/2014/TT-BTC sang Thông tư 99/2025/TT-BTC.")
         map_q = st.text_input(
-            "Tìm trong bảng ánh xạ",
+            "Tìm ánh xạ",
             placeholder="Nhập không dấu (VD: 215, 82112, 134, quy che, ngoai te...)",
             label_visibility="collapsed",
         )
-        map_q_norm = strip_accents(map_q)
+        q_norm = strip_accents(map_q)
         rows = [
             m
             for m in TT200_TO_TT99_MAPPING
-            if not map_q_norm
-            or map_q_norm in strip_accents(f"{m['group']} {m['tt200']} {m['tt99']} {m['note']}")
+            if not q_norm or q_norm in strip_accents(f"{m['group']} {m['tt200']} {m['tt99']} {m['note']}")
         ]
-        if not rows:
-            st.info("Không tìm thấy mục ánh xạ phù hợp.")
-        else:
-            st.dataframe(
-                pd.DataFrame(rows).rename(
-                    columns={
-                        "group": "Nhóm nội dung",
-                        "tt200": "Thông tư 200/2014/TT-BTC",
-                        "tt99": "Thông tư 99/2025/TT-BTC",
-                        "note": "Lưu ý chuyển đổi",
-                    }
-                ),
-                use_container_width=True,
-                hide_index=True,
-            )
-
-elif nav_page == "Lịch thuế & Hiệu lực":
-    render_page_header(
-        "Kế hoạch tuân thủ",
-        "Lịch nghĩa vụ thuế & Dòng thời gian hiệu lực",
-        f"Tự động tổng hợp hạn nộp tờ khai, BHXH trong 120 ngày tới cho <strong>{esc(profile['companyName'])}</strong> "
-        f"({esc(REVENUE_LABELS[profile['revenueTier']])}) và mốc hiệu lực văn bản.",
-    )
-
-    tab_cal, tab_timeline = st.tabs(["Lịch thuế & BHXH sắp tới", "Dòng thời gian hiệu lực văn bản"])
-
-    with tab_cal:
-        cal_events = generate_tax_calendar(ref_date=date.today(), revenue_tier=profile["revenueTier"])
-        ics_bytes = build_tax_calendar_ics(cal_events, company_name=profile["companyName"])
-        st.download_button(
-            "Tải lịch thuế về máy (.ics — Google Calendar / Outlook)",
-            data=ics_bytes,
-            file_name="KeToanGil_LichThue.ics",
-            mime="text/calendar",
-            type="primary",
+        st.dataframe(
+            pd.DataFrame(rows).rename(
+                columns={
+                    "group": "Nhóm nội dung",
+                    "tt200": "Thông tư 200/2014/TT-BTC",
+                    "tt99": "Thông tư 99/2025/TT-BTC",
+                    "note": "Lưu ý chuyển đổi",
+                }
+            ),
+            use_container_width=True,
+            hide_index=True,
         )
-        for ev in cal_events:
-            d_left = ev["days_left"]
-            badge_cls = "gil-tag-high" if d_left <= 7 else ("gil-tag-upcoming" if d_left <= 21 else "gil-tag")
-            left_txt = "Hôm nay" if d_left == 0 else f"Còn {d_left} ngày"
-            st.markdown(
-                f"""
-                <div class="gil-card">
-                  <div class="gil-meta-row">
-                    <span class="gil-code">{ev['date'].strftime('%d/%m/%Y')}</span>
-                    <span class="gil-tag">{esc(ev['category'])}</span>
-                    <span class="{badge_cls}">{left_txt}</span>
-                  </div>
-                  <div class="gil-doc-title">{esc(ev['title'])}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
 
-    with tab_timeline:
-        dated_regs = []
-        for r in regs:
-            eff_d = parse_vn_date(r.get("effectiveDate"))
-            st_code, st_label = get_effective_status(r.get("effectiveDate"))
-            dated_regs.append((eff_d or date(1900, 1, 1), st_code, st_label, r))
-        dated_regs.sort(key=lambda x: x[0], reverse=True)
-
-        for eff_d, st_code, st_label, r in dated_regs:
-            badge_cls = "gil-tag-upcoming" if st_code == "upcoming" else "gil-tag"
-            st.markdown(
-                f"""
-                <div class="gil-card">
-                  <div class="gil-meta-row">
-                    <span class="gil-code">{esc(r['effectiveDate'])}</span>
-                    <span class="gil-code">{esc(r['code'])}</span>
-                    <span class="gil-tag">{esc(r['categoryLabel'])}</span>
-                    <span class="{badge_cls}">{esc(st_label)}</span>
-                  </div>
-                  <div class="gil-doc-title">{esc(r['title'])}</div>
-                  <p class="gil-doc-summary">{esc(r['summary'])}</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-elif nav_page == "Kiểm soát & Công cụ":
+# -------------------------------------------------------------------------
+# VIEW 3: CÔNG CỤ RÀ SOÁT & QUÉT HÓA ĐƠN (FINANCIAL TERMINAL LAYOUT)
+# -------------------------------------------------------------------------
+elif nav_page == "Công cụ & Quét hóa đơn":
     render_page_header(
-        "Thực thi tuân thủ",
-        "Danh mục kiểm soát & Bộ 6 công cụ rà soát",
-        "Tính nhanh TNDN, GTGT, Thuế nhà thầu, Tiền chậm nộp, TNCN & BHXH, Trần lãi vay 30% EBITDA và theo dõi tiến độ chuyển đổi.",
+        "Công cụ nghiệp vụ",
+        "Quét rủi ro hóa đơn & Bộ 6 công cụ tính thuế",
+        "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh TNDN, GTGT, Nhà thầu, TNCN, EBITDA và Tiền chậm nộp.",
     )
 
-    c1, c2 = st.columns(2)
-    with c1:
-        with st.container(border=True):
-            st.subheader("1. Xác định thuế suất TNDN")
-            st.caption("Căn cứ Luật Thuế TNDN số 67/2025/QH15")
+    t_audit, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen = st.tabs(
+        [
+            "Quét bảng kê hóa đơn",
+            "Thuế TNDN",
+            "Khấu trừ GTGT",
+            "Thuế Nhà thầu",
+            "TNCN & BHXH",
+            "Trần lãi vay EBITDA",
+            "Chậm nộp & Phạt",
+        ]
+    )
+
+    with t_audit:
+        st.caption(
+            "Tự động phát hiện hóa đơn ≥ 5 triệu trả tiền mặt, nộp tiền mặt vào TK bên bán, "
+            "nhiều hóa đơn cùng ngày cùng NCC cộng gộp ≥ 5 triệu, trùng số hóa đơn và sai định dạng MST."
+        )
+        ac1, ac2, ac3 = st.columns([2.2, 1.3, 1.3])
+        up_inv = ac1.file_uploader("Tải bảng kê Excel/CSV", type=["xlsx", "csv"], label_visibility="collapsed")
+        if ac2.button("Nạp bảng kê mẫu (12 HĐ)", type="primary", use_container_width=True):
+            st.session_state.invoice_audit_df = build_sample_invoice_df()
+        ac3.download_button(
+            "Tải tệp mẫu bảng kê (CSV)",
+            data=("\ufeff" + build_sample_invoice_df().to_csv(index=False)).encode("utf-8"),
+            file_name="KeToanGil_MauBangKeHoaDon.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+
+        if up_inv is not None:
+            try:
+                is_csv = up_inv.name.lower().endswith(".csv")
+                st.session_state.invoice_audit_df = pd.read_csv(up_inv) if is_csv else pd.read_excel(up_inv)
+            except Exception as exc:
+                st.error(f"Không thể đọc tệp bảng kê: {exc}")
+
+        if st.session_state.invoice_audit_df is not None:
+            try:
+                res_df, stat = audit_invoice_dataframe(st.session_state.invoice_audit_df)
+                st.markdown(
+                    f"""
+                    <div class="gil-kpi-strip">
+                      <div class="gil-kpi-cell">
+                        <div class="gil-kpi-lbl">Tổng hóa đơn quét</div>
+                        <div class="gil-kpi-num">{stat['total']}</div>
+                        <div class="gil-kpi-meta">Hóa đơn đầu vào</div>
+                      </div>
+                      <div class="gil-kpi-cell">
+                        <div class="gil-kpi-lbl">Rủi ro cao</div>
+                        <div class="gil-kpi-num" style="color:#9F1239;">{stat['high_risk']}</div>
+                        <div class="gil-kpi-meta">{stat['risk_value_million']:,.1f} trđ giá trị rủi ro</div>
+                      </div>
+                      <div class="gil-kpi-cell">
+                        <div class="gil-kpi-lbl">Cảnh báo MST</div>
+                        <div class="gil-kpi-num" style="color:#92400E;">{stat['warning']}</div>
+                        <div class="gil-kpi-meta">Cần đối chiếu lại</div>
+                      </div>
+                      <div class="gil-kpi-cell">
+                        <div class="gil-kpi-lbl">Hợp lệ cơ bản</div>
+                        <div class="gil-kpi-num" style="color:#0F766E;">{stat['valid']}</div>
+                        <div class="gil-kpi-meta">Đủ điều kiện sơ bộ</div>
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                only_risk = st.checkbox("Chỉ hiển thị hóa đơn có rủi ro / cảnh báo", value=False)
+                disp_df = res_df[res_df["Đánh giá"] != "Hợp lệ"] if only_risk else res_df
+                st.dataframe(disp_df, use_container_width=True, hide_index=True)
+                st.download_button(
+                    "Xuất báo cáo rà soát rủi ro (CSV)",
+                    data=("\ufeff" + res_df.to_csv(index=False)).encode("utf-8"),
+                    file_name="KeToanGil_BaoCaoRuiRoHoaDon.csv",
+                    mime="text/csv",
+                )
+            except Exception as exc:
+                st.error(f"Lỗi phân tích bảng kê: {exc}")
+        else:
+            st.info("Bấm **Nạp bảng kê mẫu (12 HĐ)** để chạy thử ngay hoặc tải lên file bảng kê Excel/CSV của đơn vị.")
+
+    with t_cit:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
             default_rev = REVENUE_DEFAULTS_BILLION.get(profile["revenueTier"], 12.0)
             rev = st.number_input("Tổng doanh thu năm (tỷ đồng)", min_value=0.0, value=default_rev, step=0.5)
             inc = st.number_input("Thu nhập tính thuế (triệu đồng)", min_value=0.0, value=800.0, step=10.0)
-            has_related = st.checkbox(
-                "Là công ty con / có quan hệ liên kết với DN không đáp ứng điều kiện SME",
-                value=False,
-            )
-            cit_res = calc_cit(rev, inc, has_disqualifying_related_party=has_related)
+            has_rel = st.checkbox("Có quan hệ liên kết / công ty con với DN không đạt điều kiện SME", value=False)
+        with r_col:
+            cit = calc_cit(rev, inc, has_disqualifying_related_party=has_rel)
             st.markdown(
-                f'<div class="gil-res-ok"><strong>Thuế suất áp dụng: {cit_res["rate"]}%</strong> ({esc(cit_res["tier"])})<br/>'
-                f'Số thuế TNDN tạm tính: <strong>{cit_res["tax_million"]:,.1f} triệu đồng</strong></div>',
+                f"""
+                <div class="gil-term-ok">
+                  <div class="gil-term-kicker">Luật Thuế TNDN 67/2025/QH15</div>
+                  <div class="gil-term-big">{cit['tax_million']:,.1f} triệu đồng</div>
+                  <div class="gil-term-row"><span>Thuế suất áp dụng</span><strong>{cit['rate']}%</strong></div>
+                  <div class="gil-term-row"><span>Thu nhập tính thuế</span><strong>{inc:,.1f} trđ</strong></div>
+                  <div class="gil-term-foot">{esc(cit['tier'])}</div>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
-    with c2:
-        with st.container(border=True):
-            st.subheader("2. Kiểm tra điều kiện khấu trừ GTGT")
-            st.caption("Căn cứ Điều 26 Nghị định 181/2025/NĐ-CP")
+    with t_vat:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
             vat_amt = st.number_input("Giá trị hóa đơn gồm VAT (triệu đồng)", min_value=0.0, value=6.5, step=0.5)
-            same_day_amt = st.number_input(
-                "Tổng mua cùng ngày cùng NCC (triệu đồng, để 0 nếu chỉ có 1 hóa đơn)",
-                min_value=0.0,
-                value=0.0,
-                step=0.5,
-            )
+            same_day = st.number_input("Tổng mua cùng ngày cùng NCC (trđ, để 0 nếu chỉ 1 HĐ)", min_value=0.0, value=0.0, step=0.5)
             method = st.selectbox(
                 "Phương thức thanh toán",
                 [
@@ -1065,137 +1335,258 @@ elif nav_page == "Kiểm soát & Công cụ":
                     "Nộp tiền mặt vào tài khoản bên bán",
                 ],
             )
-            vat_res = check_vat_deduction(vat_amt, method, same_day_total_million=same_day_amt)
-            box_cls = "gil-res-ok" if vat_res["eligible"] else "gil-res-err"
+        with r_col:
+            vr = check_vat_deduction(vat_amt, method, same_day_total_million=same_day)
+            t_cls = "gil-term-ok" if vr["eligible"] else "gil-term-err"
             st.markdown(
-                f'<div class="{box_cls}"><strong>{esc(vat_res["title"])}</strong> {esc(vat_res["detail"])}</div>',
+                f"""
+                <div class="{t_cls}">
+                  <div class="gil-term-kicker">Điều 26 Nghị định 181/2025/NĐ-CP</div>
+                  <div class="gil-term-big">{esc(vr['title'])}</div>
+                  <div class="gil-term-row"><span>Giá trị kiểm tra</span><strong>{max(vat_amt, same_day):,.1f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Phương thức</span><strong>{esc(method)}</strong></div>
+                  <div class="gil-term-foot">{esc(vr['detail'])}</div>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
-    c3, c4 = st.columns(2)
-    with c3:
-        with st.container(border=True):
-            st.subheader("3. Tính thuế Nhà thầu nước ngoài (FCT)")
-            st.caption("Căn cứ Thông tư 103/2014/TT-BTC (phương pháp trực tiếp)")
+    with t_fct:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
             fct_val = st.number_input("Giá trị hợp đồng (triệu đồng)", min_value=0.0, value=100.0, step=5.0)
-            fct_type = st.selectbox(
-                "Loại giá hợp đồng",
-                [
-                    "Net (bên VN chịu cả GTGT & TNDN)",
-                    "Gross (giá đã gồm thuế nhà thầu)",
-                ],
-            )
+            fct_type = st.selectbox("Loại giá hợp đồng", ["Net (bên VN chịu cả GTGT & TNDN)", "Gross (giá đã gồm thuế nhà thầu)"])
             fct_ind = st.selectbox("Nhóm ngành nghề / dịch vụ", list(FCT_INDUSTRY_RATES.keys()))
-            fct_res = calc_fct(fct_val, fct_type, fct_ind)
+        with r_col:
+            fr = calc_fct(fct_val, fct_type, fct_ind)
             st.markdown(
-                f'<div class="gil-res-ok">'
-                f'Thuế TNDN ({fct_res["cit_rate"]:.0f}%): <strong>{fct_res["cit_tax"]:,.2f} trđ</strong> '
-                f'(DT tính thuế: {fct_res["cit_revenue"]:,.2f} trđ)<br/>'
-                f'Thuế GTGT ({fct_res["vat_rate"]:.0f}%): <strong>{fct_res["vat_tax"]:,.2f} trđ</strong> '
-                f'(DT tính thuế: {fct_res["vat_revenue"]:,.2f} trđ)<br/>'
-                f'<strong>Tổng thuế nhà thầu phải nộp: {fct_res["total_tax"]:,.2f} triệu đồng</strong></div>',
+                f"""
+                <div class="gil-term-ok">
+                  <div class="gil-term-kicker">Thông tư 103/2014/TT-BTC · Tổng thuế nhà thầu</div>
+                  <div class="gil-term-big">{fr['total_tax']:,.2f} triệu đồng</div>
+                  <div class="gil-term-row"><span>Thuế TNDN ({fr['cit_rate']:.0f}%)</span><strong>{fr['cit_tax']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Doanh thu tính TNDN</span><strong>{fr['cit_revenue']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Thuế GTGT ({fr['vat_rate']:.0f}%)</span><strong>{fr['vat_tax']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Doanh thu tính GTGT</span><strong>{fr['vat_revenue']:,.2f} trđ</strong></div>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
-    with c4:
-        with st.container(border=True):
-            st.subheader("4. Tiền chậm nộp & Khung phạt tờ khai")
-            st.caption("Căn cứ Luật QLT & Điều 13 Nghị định 125/2020/NĐ-CP")
-            tax_due = st.number_input("Số tiền thuế chậm nộp (triệu đồng)", min_value=0.0, value=50.0, step=5.0)
-            days_late = st.number_input("Số ngày chậm nộp", min_value=0, value=15, step=1)
-            has_tax = st.checkbox("Có phát sinh số thuế phải nộp", value=True)
-            pen_res = calc_late_payment_and_penalty(tax_due, int(days_late), has_tax_payable=has_tax)
-            pen_cls = "gil-res-ok" if days_late == 0 else "gil-res-err"
-            st.markdown(
-                f'<div class="{pen_cls}">'
-                f'Tiền chậm nộp (0.03%/ngày): <strong>{pen_res["late_interest_million"]:,.3f} triệu đồng</strong><br/>'
-                f'Khung phạt chậm nộp tờ khai: {esc(pen_res["penalty_range"])}</div>',
-                unsafe_allow_html=True,
-            )
-
-    c5, c6 = st.columns(2)
-    with c5:
-        with st.container(border=True):
-            st.subheader("5. Tính thuế TNCN & BHXH (Gross → Net)")
-            st.caption("Căn cứ TT 111/2013/TT-BTC & Luật BHXH 41/2024/QH15")
-            p_gross = st.number_input("Thu nhập Gross/tháng (triệu đồng)", min_value=0.0, value=25.0, step=1.0)
+    with t_pit:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
+            p_gross = st.number_input("Lương Gross/tháng (triệu đồng)", min_value=0.0, value=25.0, step=1.0)
             p_dep = st.number_input("Số người phụ thuộc", min_value=0, value=1, step=1)
-            p_exempt = st.number_input("Phụ cấp miễn thuế (ăn ca, điện thoại... — trđ)", min_value=0.0, value=1.0, step=0.2)
-            pit_res = calc_pit_and_insurance(p_gross, dependents=int(p_dep), exempt_allowance_million=p_exempt)
+            p_ex = st.number_input("Phụ cấp miễn thuế (ăn ca, điện thoại... — trđ)", min_value=0.0, value=1.0, step=0.2)
+        with r_col:
+            pr = calc_pit_and_insurance(p_gross, dependents=int(p_dep), exempt_allowance_million=p_ex)
             st.markdown(
-                f'<div class="gil-res-ok">'
-                f'BHXH/BHYT/BHTN (NLĐ 10.5%): <strong>{pit_res["emp_insurance"]:,.2f} trđ</strong> '
-                f'(DN đóng: {pit_res["er_insurance"]:,.2f} trđ)<br/>'
-                f'Thu nhập tính thuế: <strong>{pit_res["taxable_income"]:,.2f} trđ</strong> · '
-                f'Thuế TNCN: <strong>{pit_res["pit_tax"]:,.2f} trđ</strong><br/>'
-                f'<strong>Lương Net thực lĩnh: {pit_res["net_million"]:,.2f} triệu đồng</strong></div>',
+                f"""
+                <div class="gil-term-ok">
+                  <div class="gil-term-kicker">TT 111/2013 &amp; Luật BHXH 41/2024 · Lương Net thực lĩnh</div>
+                  <div class="gil-term-big">{pr['net_million']:,.2f} triệu đồng</div>
+                  <div class="gil-term-row"><span>BHXH/BHYT/BHTN (NLĐ 10.5%)</span><strong>{pr['emp_insurance']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>BHXH/BHYT/BHTN (DN đóng 21.5%)</span><strong>{pr['er_insurance']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Thu nhập tính thuế TNCN</span><strong>{pr['taxable_income']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Thuế TNCN phải nộp</span><strong>{pr['pit_tax']:,.2f} trđ</strong></div>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
-    with c6:
+    with t_ebitda:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
+            eb_p = st.number_input("Lợi nhuận thuần trước thuế (triệu đồng)", value=1500.0, step=100.0)
+            eb_i = st.number_input("Chi phí lãi vay thuần trong kỳ (triệu đồng)", min_value=0.0, value=900.0, step=50.0)
+            eb_d = st.number_input("Chi phí khấu hao trong kỳ (triệu đồng)", min_value=0.0, value=400.0, step=50.0)
+            only_bk = st.checkbox("Chỉ vay ngân hàng thương mại thông thường (không có quan hệ liên kết khác)", value=False)
+        with r_col:
+            er = calc_ebitda_interest_cap(eb_p, eb_i, eb_d, only_commercial_bank_loan=only_bk)
+            e_cls = "gil-term-ok" if er["non_deductible"] == 0 else "gil-term-err"
+            st.markdown(
+                f"""
+                <div class="{e_cls}">
+                  <div class="gil-term-kicker">NĐ 132/2020 &amp; NĐ 20/2025/NĐ-CP · Lãi vay được trừ</div>
+                  <div class="gil-term-big">{er['deductible']:,.1f} triệu đồng</div>
+                  <div class="gil-term-row"><span>EBITDA</span><strong>{er['ebitda']:,.1f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Trần 30% EBITDA</span><strong>{er['cap_30pct']:,.1f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Phần vượt kết chuyển (5 năm)</span><strong>{er['non_deductible']:,.1f} trđ</strong></div>
+                  <div class="gil-term-foot">{esc(er['note'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with t_pen:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
+            t_due = st.number_input("Số thuế chậm nộp (triệu đồng)", min_value=0.0, value=50.0, step=5.0)
+            d_late = st.number_input("Số ngày chậm nộp", min_value=0, value=15, step=1)
+            has_t = st.checkbox("Có phát sinh số thuế phải nộp", value=True)
+        with r_col:
+            pn = calc_late_payment_and_penalty(t_due, int(d_late), has_tax_payable=has_t)
+            p_cls = "gil-term-ok" if d_late == 0 else "gil-term-err"
+            st.markdown(
+                f"""
+                <div class="{p_cls}">
+                  <div class="gil-term-kicker">Luật QLT &amp; Điều 13 NĐ 125/2020 · Tiền chậm nộp (0.03%/ngày)</div>
+                  <div class="gil-term-big">{pn['late_interest_million']:,.3f} triệu đồng</div>
+                  <div class="gil-term-row"><span>Số ngày chậm nộp</span><strong>{int(d_late)} ngày</strong></div>
+                  <div class="gil-term-foot"><strong>Khung phạt chậm nộp tờ khai:</strong> {esc(pn['penalty_range'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+# -------------------------------------------------------------------------
+# VIEW 4: LỊCH THUẾ, TUÂN THỦ & BIỂU MẪU
+# -------------------------------------------------------------------------
+elif nav_page == "Lịch thuế & Biểu mẫu":
+    cal_events = generate_tax_calendar(ref_date=date.today(), revenue_tier=profile["revenueTier"])
+    render_page_header(
+        "Kế hoạch & Tuân thủ",
+        "Lịch thuế, Danh mục kiểm soát & Biểu mẫu nội bộ",
+        f"Đang quản lý riêng cho <strong>{esc(profile['companyName'])}</strong> · "
+        f"Tiến độ kiểm soát: <strong>{pct_done}%</strong> ({done_tasks}/{len(all_tasks)}).",
+    )
+
+    top_a, top_b, top_c = st.columns(3)
+    top_a.download_button(
+        "Xuất Bản tin gửi Giám đốc (HTML / In PDF)",
+        data=build_executive_digest_html(profile, regs, cal_events, done_tasks, len(all_tasks)),
+        file_name=f"BanTinPhapChe_{date.today().strftime('%Y%m%d')}.html",
+        mime="text/html",
+        type="primary",
+        use_container_width=True,
+    )
+    top_b.download_button(
+        "Tải lịch thuế (.ics — Calendar)",
+        data=build_tax_calendar_ics(cal_events, company_name=profile["companyName"]),
+        file_name="KeToanGil_LichThue.ics",
+        mime="text/calendar",
+        use_container_width=True,
+    )
+    top_c.download_button(
+        "Xuất danh mục kiểm soát (CSV)",
+        data=build_csv_bytes(),
+        file_name="KeToanGil_KiemSoatTuanThu.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+
+    tab_cal, tab_chk, tab_tpl, tab_tl = st.tabs(
+        ["Lịch thuế 120 ngày", "Danh mục kiểm soát", "Biểu mẫu nội bộ", "Dòng thời gian hiệu lực"]
+    )
+
+    with tab_cal:
+        for ev in cal_events:
+            d_left = ev["days_left"]
+            pill_cls = "gil-pill-high" if d_left <= 7 else ("gil-pill-warn" if d_left <= 21 else "gil-pill")
+            left_txt = "Hôm nay" if d_left == 0 else f"Còn {d_left} ngày"
+            st.markdown(
+                f"""
+                <div class="gil-card-compact">
+                  <div class="gil-meta-row">
+                    <span class="gil-code">{ev['date'].strftime('%d/%m/%Y')}</span>
+                    <span class="gil-pill">{esc(ev['category'])}</span>
+                    <span class="{pill_cls}">{left_txt}</span>
+                  </div>
+                  <div class="gil-doc-title-sm">{esc(ev['title'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with tab_chk:
+        st.progress(pct_done / 100, text=f"Hoàn tất {done_tasks}/{len(all_tasks)} hạng mục ({pct_done}%) — {profile['companyName']}")
+        with st.form("add_task_form", clear_on_submit=True):
+            tc1, tc2 = st.columns([4.5, 1])
+            new_task_txt = tc1.text_input(
+                "Hạng mục nội bộ",
+                placeholder="Thêm đầu việc riêng cho đơn vị...",
+                label_visibility="collapsed",
+            )
+            if tc2.form_submit_button("Thêm việc", use_container_width=True) and new_task_txt.strip():
+                st.session_state.custom_tasks.append(
+                    {"id": f"custom-{uuid.uuid4().hex[:10]}", "regCode": "Nội bộ", "text": new_task_txt.strip()}
+                )
+                storage.save_company_state(profile["id"], "custom_tasks", st.session_state.custom_tasks)
+                st.rerun()
+
+        for t in all_tasks:
+            c_chk, c_del = st.columns([10, 1])
+            chk_key = f"chk_{profile['id']}_{t['id']}"
+            c_chk.checkbox(
+                f"[{t['regCode']}]  {t['text']}",
+                value=bool(st.session_state.checked_tasks.get(t["id"])),
+                key=chk_key,
+                on_change=on_toggle_task,
+                args=(t["id"], chk_key),
+            )
+            if t["isCustom"] and c_del.button("Xóa", key=f"del_{profile['id']}_{t['id']}"):
+                st.session_state.custom_tasks = [x for x in st.session_state.custom_tasks if x["id"] != t["id"]]
+                st.session_state.checked_tasks.pop(t["id"], None)
+                storage.save_company_state(profile["id"], "custom_tasks", st.session_state.custom_tasks)
+                storage.save_company_state(profile["id"], "checked_tasks", st.session_state.checked_tasks)
+                st.rerun()
+
+    with tab_tpl:
+        st.caption(f"Tự động điền sẵn tên đơn vị **{profile['companyName']}** vào các biểu mẫu tuân thủ chuẩn.")
+        tpl_choice = st.selectbox(
+            "Chọn biểu mẫu",
+            options=["vat_5m_notice", "tt99_policy", "invoice_error_minutes"],
+            format_func=lambda k: {
+                "vat_5m_notice": "Thông báo nội bộ ngưỡng chuyển khoản 5 triệu (NĐ 181/2025)",
+                "tt99_policy": "Khung Quy chế quản trị nội bộ & Hạch toán kế toán (TT 99/2025)",
+                "invoice_error_minutes": "Biên bản thỏa thuận xử lý hóa đơn điện tử sai sót (NĐ 70/2025)",
+            }[k],
+        )
+        fname, tpl_text = generate_internal_template(tpl_choice, profile)
+        st.download_button(
+            f"Tải biểu mẫu ({fname})",
+            data=tpl_text.encode("utf-8"),
+            file_name=fname,
+            mime="text/markdown",
+            type="primary",
+        )
         with st.container(border=True):
-            st.subheader("6. Trần chi phí lãi vay 30% EBITDA")
-            st.caption("Căn cứ NĐ 132/2020 & điểm mới NĐ 20/2025/NĐ-CP")
-            eb_profit = st.number_input("Lợi nhuận thuần trước thuế (triệu đồng)", value=1500.0, step=100.0)
-            eb_int = st.number_input("Chi phí lãi vay thuần trong kỳ (triệu đồng)", min_value=0.0, value=900.0, step=50.0)
-            eb_dep = st.number_input("Chi phí khấu hao trong kỳ (triệu đồng)", min_value=0.0, value=400.0, step=50.0)
-            only_bank = st.checkbox(
-                "Chỉ vay ngân hàng thương mại thông thường (không có quan hệ liên kết khác)",
-                value=False,
-            )
-            eb_res = calc_ebitda_interest_cap(eb_profit, eb_int, eb_dep, only_commercial_bank_loan=only_bank)
-            eb_cls = "gil-res-ok" if eb_res["non_deductible"] == 0 else "gil-res-err"
+            st.markdown(tpl_text)
+
+    with tab_tl:
+        dated_regs = []
+        for r in regs:
+            eff_d = parse_vn_date(r.get("effectiveDate"))
+            st_code, st_label = get_effective_status(r.get("effectiveDate"))
+            dated_regs.append((eff_d or date(1900, 1, 1), st_code, st_label, r))
+        dated_regs.sort(key=lambda x: x[0], reverse=True)
+        for _, st_code, st_label, r in dated_regs:
+            p_cls = "gil-pill-warn" if st_code == "upcoming" else "gil-pill"
             st.markdown(
-                f'<div class="{eb_cls}">'
-                f'EBITDA: <strong>{eb_res["ebitda"]:,.1f} trđ</strong> · '
-                f'Trần 30%: <strong>{eb_res["cap_30pct"]:,.1f} trđ</strong><br/>'
-                f'Lãi vay được trừ: <strong>{eb_res["deductible"]:,.1f} trđ</strong> · '
-                f'Không được trừ (kết chuyển): <strong>{eb_res["non_deductible"]:,.1f} trđ</strong><br/>'
-                f'{esc(eb_res["note"])}</div>',
+                f"""
+                <div class="gil-card-compact">
+                  <div class="gil-meta-row">
+                    <span class="gil-code">{esc(r['effectiveDate'])}</span>
+                    <span class="gil-code">{esc(r['code'])}</span>
+                    <span class="gil-pill">{esc(r['categoryLabel'])}</span>
+                    <span class="{p_cls}">{esc(st_label)}</span>
+                  </div>
+                  <div class="gil-doc-title-sm">{esc(r['title'])}</div>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
-    st.divider()
-    st.subheader("Danh mục công việc tuân thủ")
-    st.progress(pct_done / 100, text=f"Đã hoàn tất {done_tasks}/{len(all_tasks)} hạng mục ({pct_done}%)")
-
-    with st.form("add_task_form", clear_on_submit=True):
-        tc1, tc2 = st.columns([4.5, 1])
-        new_task_txt = tc1.text_input(
-            "Hạng mục nội bộ",
-            placeholder="Thêm đầu việc riêng cho đơn vị (VD: Chuẩn hóa CCCD 12 số trên bảng lương)...",
-            label_visibility="collapsed",
-        )
-        if tc2.form_submit_button("Thêm hạng mục", use_container_width=True) and new_task_txt.strip():
-            st.session_state.custom_tasks.append(
-                {"id": f"custom-{uuid.uuid4().hex[:10]}", "regCode": "Nội bộ", "text": new_task_txt.strip()}
-            )
-            storage.save_state("custom_tasks", st.session_state.custom_tasks)
-            st.rerun()
-
-    for t in all_tasks:
-        c_chk, c_del = st.columns([10, 1])
-        chk_key = f"chk_{t['id']}"
-        c_chk.checkbox(
-            f"[{t['regCode']}]  {t['text']}",
-            value=bool(st.session_state.checked_tasks.get(t["id"])),
-            key=chk_key,
-            on_change=on_toggle_task,
-            args=(t["id"], chk_key),
-        )
-        if t["isCustom"] and c_del.button("Xóa", key=f"del_{t['id']}"):
-            st.session_state.custom_tasks = [x for x in st.session_state.custom_tasks if x["id"] != t["id"]]
-            st.session_state.checked_tasks.pop(t["id"], None)
-            storage.save_state("custom_tasks", st.session_state.custom_tasks)
-            storage.save_state("checked_tasks", st.session_state.checked_tasks)
-            st.rerun()
-
+# -------------------------------------------------------------------------
+# VIEW 5: TRA CỨU NGHIỆP VỤ
+# -------------------------------------------------------------------------
 elif nav_page == "Tra cứu nghiệp vụ":
-    mode_lbl = "Chế độ phân tích mở rộng (API)" if get_api_key() else "Chế độ tra cứu kho nội bộ (không dấu)"
+    mode_lbl = "Phân tích mở rộng (API)" if get_api_key() else "Tra cứu kho nội bộ (không dấu)"
     render_page_header(
         "Hỏi đáp pháp chế",
         "Tra cứu tình huống nghiệp vụ",
-        f"Trạng thái hiện tại: <strong>{mode_lbl}</strong>. Câu trả lời luôn kèm dẫn chiếu số hiệu văn bản và lưu ý thực hành.",
+        f"Chế độ hiện tại: <strong>{mode_lbl}</strong>. Câu trả lời luôn dẫn chiếu số hiệu văn bản và lưu ý thực hành.",
     )
 
     quick_questions = [
@@ -1229,232 +1620,189 @@ elif nav_page == "Tra cứu nghiệp vụ":
         st.session_state.chat_messages.append({"role": "assistant", "text": ans, "citations": cits, "mode": mode})
         st.rerun()
 
-elif nav_page == "Nguồn tin tự động":
+# -------------------------------------------------------------------------
+# VIEW 6: NGUỒN TIN & QUẢN TRỊ DỮ LIỆU
+# -------------------------------------------------------------------------
+elif nav_page == "Nguồn tin & Quản trị":
     render_page_header(
-        "Đồng bộ chính sách",
-        "Nguồn tin văn bản tự động (RSS)",
-        "Cập nhật trực tiếp tin chính sách mới từ Cổng Thông tin Chính phủ hoặc nguồn RSS công khai hợp lệ.",
+        "Đồng bộ & Quản trị",
+        "Nguồn tin RSS, Nạp văn bản & Hồ sơ đã lưu",
+        "Cập nhật tự động từ Công báo Chính phủ, nhập văn bản từ Excel/CSV/PDF, chỉnh sửa kho dữ liệu và xem hồ sơ đánh dấu.",
     )
 
-    col_src, col_opt = st.columns([2.2, 1])
-    feed_choice = col_src.selectbox(
-        "Nguồn dữ liệu RSS",
-        options=[f["url"] for f in DEFAULT_FEEDS] + ["custom"],
-        format_func=lambda u: next((f["name"] for f in DEFAULT_FEEDS if f["url"] == u), "Đường dẫn RSS tùy chỉnh..."),
+    tab_rss, tab_add, tab_manage, tab_saved = st.tabs(
+        ["Đồng bộ nguồn RSS", "Thêm mới / Excel / PDF", "Sửa / Xóa & Sao lưu", f"Hồ sơ đã lưu ({len(st.session_state.bookmarks)})"]
     )
-    rss_url = feed_choice
-    if feed_choice == "custom":
-        rss_url = st.text_input("Đường dẫn RSS", placeholder="https://.../rss/...")
-    only_acct = col_opt.checkbox("Lọc tin Kế toán / Thuế / BHXH", value=True)
 
-    b_sync1, b_sync2 = st.columns([1.4, 1.8])
-    if b_sync1.button("Tải danh sách tin để xem", use_container_width=True):
-        if not rss_url or not rss_url.startswith(("http://", "https://")):
-            st.warning("Vui lòng nhập đường dẫn RSS hợp lệ bắt đầu bằng https://")
-        else:
-            with st.spinner("Đang tải danh sách từ nguồn RSS..."):
-                articles, err = fetch_rss_articles(rss_url, only_accounting=only_acct, limit=15)
-            if err:
-                st.error(err)
-            else:
-                st.session_state.rss_cache = articles
-                st.success(f"Đã tải {len(articles)} bản tin phù hợp.")
-
-    if b_sync2.button("Tự động đồng bộ TẤT CẢ nguồn vào kho", type="primary", use_container_width=True):
-        with st.spinner("Đang quét tất cả nguồn RSS Chính phủ, tách số hiệu và lọc trùng..."):
-            updated_regs, added_n, sync_errs = sync_all_feeds_into_regulations(st.session_state.regulations)
-            if added_n > 0:
-                st.session_state.regulations = updated_regs
-                persist_regulations()
-                st.success(f"Đã tự động nạp thêm {added_n} hồ sơ mới vào kho Kế toán Gil.")
-            elif sync_errs:
-                st.error(f"Lỗi khi đồng bộ: {sync_errs[0]}")
-            else:
-                st.info("Kho văn bản đã cập nhật đủ các tin mới nhất.")
-
-    for idx, art in enumerate(st.session_state.rss_cache):
-        st.markdown(
-            f"""
-            <div class="gil-card">
-              <div class="gil-doc-title">{esc(art['title'])}</div>
-              <div class="gil-doc-dates">Ngày đăng: <strong>{esc(art.get('published', 'Mới cập nhật'))}</strong></div>
-              <p class="gil-doc-summary">{esc(art.get('summary', ''))}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
+    with tab_rss:
+        col_src, col_opt = st.columns([2.2, 1])
+        feed_choice = col_src.selectbox(
+            "Nguồn dữ liệu RSS",
+            options=[f["url"] for f in DEFAULT_FEEDS] + ["custom"],
+            format_func=lambda u: next((f["name"] for f in DEFAULT_FEEDS if f["url"] == u), "Đường dẫn RSS tùy chỉnh..."),
         )
-        c_link, c_save = st.columns([3, 1.5])
-        safe_link = sanitize_link(art.get("link"))
-        if safe_link:
-            c_link.markdown(f"[Xem văn bản nguồn]({safe_link})")
-        if c_save.button("Lưu nhanh vào kho", key=f"rss_save_{idx}", use_container_width=True):
-            api_key = get_api_key()
-            if api_key:
-                with st.spinner("Đang chuẩn hóa hồ sơ văn bản..."):
-                    try:
-                        raw_doc = summarize_text_to_regulation(
-                            f"{art['title']}\n\n{art['summary']}",
-                            api_key=api_key,
-                            source_hint=safe_link or "RSS",
-                        )
-                        new_reg = normalize_regulation(raw_doc)
-                    except Exception as exc:
-                        st.error(f"Không thể chuẩn hóa bằng API: {exc}")
-                        new_reg = None
+        rss_url = feed_choice
+        if feed_choice == "custom":
+            rss_url = st.text_input("Đường dẫn RSS", placeholder="https://.../rss/...")
+        only_acct = col_opt.checkbox("Lọc tin Kế toán / Thuế / BHXH", value=True)
+
+        b1, b2 = st.columns([1.4, 1.8])
+        if b1.button("Tải danh sách tin để xem", use_container_width=True):
+            if not rss_url or not rss_url.startswith(("http://", "https://")):
+                st.warning("Vui lòng nhập đường dẫn RSS hợp lệ bắt đầu bằng https://")
             else:
+                with st.spinner("Đang tải từ nguồn RSS..."):
+                    articles, err = fetch_rss_articles(rss_url, only_accounting=only_acct, limit=15)
+                if err:
+                    st.error(err)
+                else:
+                    st.session_state.rss_cache = articles
+                    st.success(f"Đã tải {len(articles)} bản tin phù hợp.")
+
+        if b2.button("Tự động đồng bộ TẤT CẢ nguồn vào kho", type="primary", use_container_width=True):
+            with st.spinner("Đang quét Công báo Chính phủ và các nguồn tin chính thống..."):
+                updated_regs, added_n, sync_errs = sync_all_feeds_into_regulations(st.session_state.regulations)
+                if added_n > 0:
+                    st.session_state.regulations = updated_regs
+                    persist_regulations()
+                    st.success(f"Đã tự động nạp thêm {added_n} hồ sơ mới.")
+                elif sync_errs:
+                    st.error(f"Lỗi khi đồng bộ: {sync_errs[0]}")
+                else:
+                    st.info("Kho văn bản đã ở trạng thái mới nhất.")
+
+        for idx, art in enumerate(st.session_state.rss_cache):
+            st.markdown(
+                f"""
+                <div class="gil-card-compact">
+                  <div class="gil-doc-title-sm">{esc(art['title'])}</div>
+                  <div class="gil-doc-dates">Ngày đăng: <strong>{esc(art.get('published', 'Mới cập nhật'))}</strong></div>
+                  <p class="gil-doc-body" style="margin-bottom:0;">{esc(art.get('summary', ''))}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            cl, cs = st.columns([3, 1.4])
+            s_link = sanitize_link(art.get("link"))
+            if s_link:
+                cl.markdown(f"[Xem văn bản nguồn ↗]({s_link})")
+            if cs.button("Lưu vào kho", key=f"rss_save_{idx}", use_container_width=True):
                 new_reg = article_to_regulation(art, feed_name="RSS Chính phủ")
-            if new_reg:
                 st.session_state.regulations.insert(0, new_reg)
                 persist_regulations()
-                st.success(f"Đã thêm {new_reg['code']} vào kho Kế toán Gil.")
+                st.success(f"Đã lưu {new_reg['code']} vào kho.")
 
-elif nav_page == "Quản trị dữ liệu":
-    render_page_header(
-        "Mở rộng kho luật",
-        "Quản trị & Nạp văn bản mới",
-        "Bổ sung thông tư, nghị định bằng bảng tính Excel/CSV, nhập trực tiếp, file PDF hoặc chỉnh sửa/khôi phục kho dữ liệu.",
-    )
-
-    tab_manual, tab_excel, tab_pdf, tab_manage = st.tabs(
-        ["Nhập trực tiếp", "Import từ Excel / CSV", "Nạp từ file PDF", "Sửa / Xóa & Khôi phục"]
-    )
-
-    with tab_manual:
-        with st.form("manual_add_form", clear_on_submit=True):
-            m1, m2 = st.columns(2)
-            m_code = m1.text_input("Số hiệu văn bản *", placeholder="VD: 15/2026/TT-BTC")
-            m_issuer = m2.text_input("Cơ quan ban hành", value="Bộ Tài chính")
-            m_title = st.text_input("Trích yếu / Tiêu đề *", placeholder="VD: Thông tư hướng dẫn...")
-            m3, m4, m5 = st.columns(3)
-            m_cat = m3.selectbox(
-                "Lĩnh vực",
-                options=[k for k in CATEGORY_LABELS if k != "all"],
-                format_func=lambda k: CATEGORY_LABELS[k],
-            )
-            m_eff = m4.text_input("Ngày hiệu lực", placeholder="DD/MM/YYYY")
-            m_imp = m5.selectbox("Mức độ tác động", ["Rất cao", "Cao", "Trung bình"])
-            m_sum = st.text_area("Tóm tắt nội dung *")
-            m_hi = st.text_area("Các điểm mới trọng yếu (mỗi dòng 1 ý)")
-            m_tip = st.text_input("Lưu ý hạch toán / tuân thủ")
-            m_chk = st.text_area("Hạng mục kiểm soát (mỗi dòng 1 việc)")
-
-            if st.form_submit_button("Lưu vào kho văn bản", type="primary"):
-                if not m_code.strip() or not m_title.strip() or not m_sum.strip():
-                    st.warning("Vui lòng nhập đầy đủ Số hiệu, Tiêu đề và Tóm tắt nội dung.")
-                elif storage.code_exists(m_code):
-                    st.warning(f"Số hiệu `{m_code.strip()}` đã tồn tại trong kho. Vui lòng dùng tab Sửa / Xóa để cập nhật.")
-                else:
-                    new_reg = normalize_regulation(
-                        {
-                            "code": m_code,
-                            "title": m_title,
-                            "issuer": m_issuer,
-                            "category": m_cat,
-                            "issueDate": date.today().strftime("%d/%m/%Y"),
-                            "effectiveDate": m_eff or "Đang cập nhật",
-                            "impactLevel": m_imp,
-                            "summary": m_sum,
-                            "highlights": [x.strip() for x in m_hi.splitlines() if x.strip()],
-                            "accountingTip": m_tip,
-                            "checklist": [{"text": x.strip()} for x in m_chk.splitlines() if x.strip()],
-                            "keywords": [m_code.lower(), m_cat],
-                        }
-                    )
-                    st.session_state.regulations.insert(0, new_reg)
-                    persist_regulations()
-                    st.success(f"Đã thêm {new_reg['code']} vào kho Kế toán Gil.")
-
-    with tab_excel:
-        st.caption("Nạp hàng loạt nhiều văn bản từ tệp Excel (.xlsx) hoặc CSV. Các mục danh sách ngăn cách bằng dấu `|`.")
-        st.download_button(
-            "Tải tệp mẫu nhập liệu (CSV)",
-            data=build_import_template_csv(),
-            file_name="KeToanGil_MauNhapLieu.csv",
-            mime="text/csv",
-        )
-        uploaded_sheet = st.file_uploader("Chọn tệp Excel hoặc CSV", type=["xlsx", "csv"])
-        if uploaded_sheet is not None:
-            try:
-                is_csv = uploaded_sheet.name.lower().endswith(".csv")
-                df = pd.read_csv(uploaded_sheet) if is_csv else pd.read_excel(uploaded_sheet)
-                st.dataframe(df.head(10), use_container_width=True)
-                skip_dup = st.checkbox("Bỏ qua các văn bản đã trùng số hiệu trong kho", value=True)
-                if st.button("Nạp dữ liệu vào kho", type="primary"):
-                    parsed_regs, skipped_empty = parse_sheet_rows_to_regulations(df)
-                    existing_codes = {r["code"].strip().lower() for r in st.session_state.regulations}
-                    added = 0
-                    skipped_dup = 0
-                    for new_reg in parsed_regs:
-                        code_key = new_reg["code"].strip().lower()
-                        if skip_dup and code_key in existing_codes:
-                            skipped_dup += 1
-                            continue
-                        st.session_state.regulations.insert(0, new_reg)
-                        existing_codes.add(code_key)
-                        added += 1
-                    persist_regulations()
-                    st.success(
-                        f"Đã nạp {added} văn bản mới"
-                        + (f" (bỏ qua {skipped_dup} bản trùng số hiệu" if skipped_dup else "")
-                        + (f", {skipped_empty} dòng thiếu thông tin)." if skipped_empty else (")." if skipped_dup else "."))
-                    )
-            except Exception as exc:
-                st.error(f"Lỗi xử lý bảng tính: {exc}")
-
-    with tab_pdf:
-        st.caption("Tải lên file PDF văn bản pháp luật (bản có lớp chữ) để trích xuất nội dung và nạp vào kho.")
-        uploaded_pdf = st.file_uploader("Chọn tệp PDF", type=["pdf"])
-        if uploaded_pdf is not None:
-            try:
-                reader = PdfReader(uploaded_pdf)
-                extracted_pages = [page.extract_text() or "" for page in reader.pages[:25]]
-                full_text = "\n".join(extracted_pages).strip()
-                st.caption(f"Đã đọc {len(reader.pages)} trang ({len(full_text):,} ký tự trích xuất).")
-                with st.expander("Xem trước nội dung văn bản"):
-                    st.text(full_text[:2500])
-
-                if st.button("Bóc tách & Lưu vào kho", type="primary"):
-                    api_key = get_api_key()
-                    if not full_text:
-                        st.error("Tệp PDF dạng ảnh scan chưa có lớp văn bản để trích xuất.")
-                    elif not api_key:
-                        # Lưu bản nháp trực tiếp không cần API
-                        first_line = next((ln.strip() for ln in full_text.splitlines() if ln.strip()), uploaded_pdf.name)
+    with tab_add:
+        sub_m, sub_x, sub_p = st.tabs(["Nhập tay", "Import Excel / CSV", "Nạp từ PDF"])
+        with sub_m:
+            with st.form("manual_add_form", clear_on_submit=True):
+                m1, m2 = st.columns(2)
+                m_code = m1.text_input("Số hiệu văn bản *", placeholder="VD: 15/2026/TT-BTC")
+                m_issuer = m2.text_input("Cơ quan ban hành", value="Bộ Tài chính")
+                m_title = st.text_input("Trích yếu / Tiêu đề *")
+                m3, m4, m5 = st.columns(3)
+                m_cat = m3.selectbox("Lĩnh vực", options=[k for k in CATEGORY_LABELS if k != "all"], format_func=lambda k: CATEGORY_LABELS[k])
+                m_eff = m4.text_input("Ngày hiệu lực", placeholder="DD/MM/YYYY")
+                m_imp = m5.selectbox("Mức độ tác động", ["Rất cao", "Cao", "Trung bình"])
+                m_sum = st.text_area("Tóm tắt nội dung *")
+                m_hi = st.text_area("Điểm mới trọng yếu (mỗi dòng 1 ý)")
+                m_tip = st.text_input("Lưu ý hạch toán / tuân thủ")
+                m_chk = st.text_area("Hạng mục kiểm soát (mỗi dòng 1 việc)")
+                if st.form_submit_button("Lưu vào kho văn bản", type="primary"):
+                    if not m_code.strip() or not m_title.strip() or not m_sum.strip():
+                        st.warning("Vui lòng nhập đầy đủ Số hiệu, Tiêu đề và Tóm tắt.")
+                    elif storage.code_exists(m_code):
+                        st.warning(f"Số hiệu `{m_code.strip()}` đã tồn tại.")
+                    else:
                         new_reg = normalize_regulation(
                             {
-                                "code": Path(uploaded_pdf.name).stem[:32],
-                                "title": first_line[:180],
-                                "issuer": "Đang cập nhật",
-                                "category": "quan-ly-thue",
+                                "code": m_code,
+                                "title": m_title,
+                                "issuer": m_issuer,
+                                "category": m_cat,
                                 "issueDate": date.today().strftime("%d/%m/%Y"),
-                                "effectiveDate": "Đang cập nhật",
-                                "impactLevel": "Cao",
-                                "summary": full_text[:600],
-                                "highlights": [first_line[:180]],
+                                "effectiveDate": m_eff or "Đang cập nhật",
+                                "impactLevel": m_imp,
+                                "summary": m_sum,
+                                "highlights": [x.strip() for x in m_hi.splitlines() if x.strip()],
+                                "accountingTip": m_tip,
+                                "checklist": [{"text": x.strip()} for x in m_chk.splitlines() if x.strip()],
                             }
                         )
                         st.session_state.regulations.insert(0, new_reg)
                         persist_regulations()
-                        st.success(f"Đã nạp bản trích xuất nội bộ `{new_reg['code']}`. Bạn có thể chỉnh sửa chi tiết ở tab Sửa / Xóa.")
-                    else:
-                        with st.spinner("Đang phân tích cấu trúc văn bản..."):
-                            raw_doc = summarize_text_to_regulation(
-                                full_text, api_key=api_key, source_hint=uploaded_pdf.name
+                        st.success(f"Đã thêm {new_reg['code']} vào kho.")
+
+        with sub_x:
+            st.download_button(
+                "Tải tệp mẫu nhập liệu (CSV)",
+                data=build_import_template_csv(),
+                file_name="KeToanGil_MauNhapLieu.csv",
+                mime="text/csv",
+            )
+            uploaded_sheet = st.file_uploader("Chọn tệp Excel hoặc CSV", type=["xlsx", "csv"])
+            if uploaded_sheet is not None:
+                try:
+                    is_csv = uploaded_sheet.name.lower().endswith(".csv")
+                    df = pd.read_csv(uploaded_sheet) if is_csv else pd.read_excel(uploaded_sheet)
+                    st.dataframe(df.head(10), use_container_width=True)
+                    skip_dup = st.checkbox("Bỏ qua văn bản trùng số hiệu", value=True)
+                    if st.button("Nạp dữ liệu vào kho", type="primary"):
+                        parsed_regs, skipped_empty = parse_sheet_rows_to_regulations(df)
+                        existing_codes = {r["code"].strip().lower() for r in st.session_state.regulations}
+                        added = 0
+                        for nr in parsed_regs:
+                            if skip_dup and nr["code"].strip().lower() in existing_codes:
+                                continue
+                            st.session_state.regulations.insert(0, nr)
+                            existing_codes.add(nr["code"].strip().lower())
+                            added += 1
+                        persist_regulations()
+                        st.success(f"Đã nạp {added} văn bản mới (bỏ qua {skipped_empty} dòng thiếu thông tin).")
+                except Exception as exc:
+                    st.error(f"Lỗi xử lý bảng tính: {exc}")
+
+        with sub_p:
+            uploaded_pdf = st.file_uploader("Chọn tệp PDF văn bản pháp luật", type=["pdf"])
+            if uploaded_pdf is not None:
+                try:
+                    reader = PdfReader(uploaded_pdf)
+                    full_text = "\n".join(page.extract_text() or "" for page in reader.pages[:25]).strip()
+                    st.caption(f"Đã đọc {len(reader.pages)} trang ({len(full_text):,} ký tự).")
+                    if st.button("Trích xuất & Lưu vào kho", type="primary"):
+                        api_key = get_api_key()
+                        if not full_text:
+                            st.error("Tệp PDF dạng ảnh scan chưa có lớp văn bản.")
+                        elif api_key:
+                            with st.spinner("Đang phân tích văn bản..."):
+                                raw_doc = summarize_text_to_regulation(full_text, api_key=api_key, source_hint=uploaded_pdf.name)
+                                new_reg = normalize_regulation(raw_doc)
+                        else:
+                            first_ln = next((ln.strip() for ln in full_text.splitlines() if ln.strip()), uploaded_pdf.name)
+                            new_reg = normalize_regulation(
+                                {
+                                    "code": Path(uploaded_pdf.name).stem[:32],
+                                    "title": first_ln[:180],
+                                    "issuer": "Đang cập nhật",
+                                    "category": "quan-ly-thue",
+                                    "issueDate": date.today().strftime("%d/%m/%Y"),
+                                    "effectiveDate": "Đang cập nhật",
+                                    "impactLevel": "Cao",
+                                    "summary": full_text[:600],
+                                    "highlights": [first_ln[:180]],
+                                }
                             )
-                            new_reg = normalize_regulation(raw_doc)
-                            st.session_state.regulations.insert(0, new_reg)
-                            persist_regulations()
-                            st.success(f"Đã nạp thành công {new_reg['code']} — {new_reg['title']}.")
-            except Exception as exc:
-                st.error(f"Lỗi đọc tệp PDF: {exc}")
+                        st.session_state.regulations.insert(0, new_reg)
+                        persist_regulations()
+                        st.success(f"Đã nạp `{new_reg['code']}` vào kho.")
+                except Exception as exc:
+                    st.error(f"Lỗi đọc tệp PDF: {exc}")
 
     with tab_manage:
-        if not regs:
-            st.info("Kho văn bản đang trống.")
-        else:
+        if regs:
             reg_lookup = {r["id"]: r for r in regs}
             edit_id = st.selectbox(
-                "Chọn văn bản cần chỉnh sửa hoặc xóa",
+                "Chọn văn bản cần sửa hoặc xóa",
                 options=[r["id"] for r in regs],
                 format_func=lambda rid: f"{reg_lookup[rid]['code']} — {reg_lookup[rid]['title']}",
             )
@@ -1466,28 +1814,16 @@ elif nav_page == "Quản trị dữ liệu":
                 e_title = st.text_input("Tiêu đề", value=cur["title"])
                 e3, e4, e5 = st.columns(3)
                 cat_keys = [k for k in CATEGORY_LABELS if k != "all"]
-                e_cat = e3.selectbox(
-                    "Lĩnh vực",
-                    options=cat_keys,
-                    format_func=lambda k: CATEGORY_LABELS[k],
-                    index=cat_keys.index(cur["category"]) if cur["category"] in cat_keys else 0,
-                )
+                e_cat = e3.selectbox("Lĩnh vực", options=cat_keys, format_func=lambda k: CATEGORY_LABELS[k], index=cat_keys.index(cur["category"]) if cur["category"] in cat_keys else 0)
                 e_eff = e4.text_input("Ngày hiệu lực", value=cur["effectiveDate"])
                 imp_opts = ["Rất cao", "Cao", "Trung bình"]
-                e_imp = e5.selectbox(
-                    "Mức độ",
-                    options=imp_opts,
-                    index=imp_opts.index(cur["impactLevel"]) if cur["impactLevel"] in imp_opts else 1,
-                )
+                e_imp = e5.selectbox("Mức độ", options=imp_opts, index=imp_opts.index(cur["impactLevel"]) if cur["impactLevel"] in imp_opts else 1)
                 e_sum = st.text_area("Tóm tắt", value=cur["summary"])
                 e_tip = st.text_input("Lưu ý thực hành", value=cur.get("accountingTip", ""))
-                col_s, col_d = st.columns([3, 1])
-                save_clicked = col_s.form_submit_button("Lưu thay đổi", type="primary", use_container_width=True)
-                del_clicked = col_d.form_submit_button("Xóa văn bản", use_container_width=True)
-
-                if save_clicked:
-                    updated = dict(cur)
-                    updated.update(
+                cs1, cs2 = st.columns([3, 1])
+                if cs1.form_submit_button("Lưu thay đổi", type="primary", use_container_width=True):
+                    upd = dict(cur)
+                    upd.update(
                         {
                             "code": e_code.strip() or cur["code"],
                             "issuer": e_issuer.strip() or cur["issuer"],
@@ -1499,73 +1835,60 @@ elif nav_page == "Quản trị dữ liệu":
                             "accountingTip": e_tip.strip(),
                         }
                     )
-                    norm_upd = normalize_regulation(updated)
-                    st.session_state.regulations = [
-                        norm_upd if r["id"] == edit_id else r for r in st.session_state.regulations
-                    ]
+                    norm_u = normalize_regulation(upd)
+                    st.session_state.regulations = [norm_u if r["id"] == edit_id else r for r in st.session_state.regulations]
                     persist_regulations()
-                    st.success(f"Đã cập nhật {norm_upd['code']}.")
+                    st.success(f"Đã cập nhật {norm_u['code']}.")
                     st.rerun()
-
-                if del_clicked:
+                if cs2.form_submit_button("Xóa văn bản", use_container_width=True):
                     st.session_state.regulations = [r for r in st.session_state.regulations if r["id"] != edit_id]
-                    if edit_id in st.session_state.bookmarks:
-                        st.session_state.bookmarks.remove(edit_id)
-                        storage.save_state("bookmarks", st.session_state.bookmarks)
                     persist_regulations()
-                    st.success(f"Đã xóa văn bản {cur['code']}.")
+                    st.success(f"Đã xóa {cur['code']}.")
                     st.rerun()
 
         st.divider()
-        st.subheader("Khôi phục kho văn bản từ file sao lưu (JSON)")
-        restore_file = st.file_uploader("Chọn file KeToanGil_Backup_VanBan.json", type=["json"], key="restore_json")
-        if restore_file is not None and st.button("Khôi phục từ JSON", type="primary"):
+        bk1, bk2 = st.columns(2)
+        bk1.download_button(
+            "Sao lưu toàn bộ kho văn bản (JSON)",
+            data=json.dumps(st.session_state.regulations, ensure_ascii=False, indent=2).encode("utf-8"),
+            file_name="KeToanGil_Backup_VanBan.json",
+            mime="application/json",
+            use_container_width=True,
+        )
+        restore_file = bk2.file_uploader("Khôi phục từ file JSON", type=["json"], key="restore_json")
+        if restore_file is not None and st.button("Khôi phục ngay", type="primary"):
             try:
                 loaded = json.load(restore_file)
-                if not isinstance(loaded, list):
-                    st.error("Tệp JSON không đúng định dạng danh sách văn bản.")
-                else:
-                    st.session_state.regulations = [normalize_regulation(item) for item in loaded if isinstance(item, dict)]
+                if isinstance(loaded, list):
+                    st.session_state.regulations = [normalize_regulation(x) for x in loaded if isinstance(x, dict)]
                     persist_regulations()
-                    st.success(f"Đã khôi phục thành công {len(st.session_state.regulations)} văn bản.")
+                    st.success(f"Đã khôi phục {len(st.session_state.regulations)} văn bản.")
                     st.rerun()
+                else:
+                    st.error("Tệp JSON không đúng định dạng danh sách.")
             except Exception as exc:
-                st.error(f"Không thể đọc tệp JSON: {exc}")
+                st.error(f"Lỗi đọc JSON: {exc}")
 
-elif nav_page == "Hồ sơ đã lưu":
-    render_page_header(
-        "Theo dõi nội bộ",
-        "Hồ sơ đã lưu & Ghi chú đơn vị",
-        f"Tổng hợp các văn bản đánh dấu ưu tiên và ghi chú áp dụng cho <strong>{esc(profile['companyName'])}</strong>.",
-    )
-
-    saved_regs = [r for r in regs if r["id"] in st.session_state.bookmarks]
-    if not saved_regs:
-        st.info("Chưa có văn bản nào được lưu. Chọn 'Lưu hồ sơ' tại mục Văn bản pháp luật để theo dõi.")
-    else:
-        for reg in saved_regs:
-            with st.container(border=True):
-                st.markdown(f"**`{reg['code']}`** — {reg['title']}")
-                st.caption(f"Hiệu lực: {reg['effectiveDate']} · {reg['issuer']}")
-                note_key = f"note_{reg['id']}"
-                st.text_area(
-                    f"Ghi chú áp dụng ({profile['companyName']})",
-                    value=st.session_state.notes.get(reg["id"], ""),
-                    key=note_key,
-                    on_change=on_change_note,
-                    args=(reg["id"], note_key),
-                )
-                if st.button("Gỡ khỏi danh sách lưu", key=f"unbm_{reg['id']}"):
-                    st.session_state.bookmarks.remove(reg["id"])
-                    storage.save_state("bookmarks", st.session_state.bookmarks)
-                    st.rerun()
-
-    st.divider()
-    st.download_button(
-        "Sao lưu toàn bộ kho văn bản (JSON)",
-        data=json.dumps(st.session_state.regulations, ensure_ascii=False, indent=2).encode("utf-8"),
-        file_name="KeToanGil_Backup_VanBan.json",
-        mime="application/json",
-    )
+    with tab_saved:
+        saved_regs = [r for r in regs if r["id"] in st.session_state.bookmarks]
+        if not saved_regs:
+            st.info("Chưa có văn bản nào được đánh dấu cho đơn vị này.")
+        else:
+            for reg in saved_regs:
+                with st.container(border=True):
+                    st.markdown(f"**`{reg['code']}`** — {reg['title']}")
+                    st.caption(f"Hiệu lực: {reg['effectiveDate']} · {reg['issuer']}")
+                    nk = f"saved_note_{profile['id']}_{reg['id']}"
+                    st.text_area(
+                        f"Ghi chú áp dụng ({profile['companyName']})",
+                        value=st.session_state.notes.get(reg["id"], ""),
+                        key=nk,
+                        on_change=on_change_note,
+                        args=(reg["id"], nk),
+                    )
+                    if st.button("Bỏ đánh dấu", key=f"unbm_{profile['id']}_{reg['id']}"):
+                        st.session_state.bookmarks.remove(reg["id"])
+                        storage.save_company_state(profile["id"], "bookmarks", st.session_state.bookmarks)
+                        st.rerun()
 
 render_disclaimer()
