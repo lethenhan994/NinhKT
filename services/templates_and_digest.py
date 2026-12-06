@@ -1,4 +1,6 @@
 import html
+import io
+import zipfile
 from datetime import date
 from typing import Any
 
@@ -213,3 +215,105 @@ def build_executive_digest_html(
 </body>
 </html>"""
     return doc_html.encode("utf-8")
+
+
+def _clean_md_line(line: str) -> str:
+    return line.replace("**", "").replace("`", "").replace("&nbsp;", " ").strip()
+
+
+def build_docx_from_template(template_key: str, profile: dict[str, Any]) -> tuple[str, bytes]:
+    """Xuất biểu mẫu nội bộ sang file Word (.docx) chuẩn hành chính Việt Nam.
+
+    Ưu tiên python-docx nếu có cài đặt; tự động dùng fallback OOXML chuẩn (zipfile) để chạy mọi môi trường.
+    """
+    md_name, md_text = generate_internal_template(template_key, profile)
+    docx_name = md_name.rsplit(".", 1)[0] + ".docx"
+    company = str(profile.get("companyName", "CÔNG TY")).upper()
+    today_str = date.today().strftime("ngày %d tháng %m năm %Y")
+
+    try:
+        from docx import Document
+        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        from docx.shared import Pt
+
+        doc = Document()
+        style = doc.styles["Normal"]
+        style.font.name = "Times New Roman"
+        style.font.size = Pt(12)
+
+        # Quốc hiệu & Tiêu ngữ
+        p_qh = doc.add_paragraph()
+        p_qh.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r1 = p_qh.add_run("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n")
+        r1.bold = True
+        r2 = p_qh.add_run("Độc lập - Tự do - Hạnh phúc\n")
+        r2.bold = True
+        p_qh.add_run("───────────────")
+
+        p_co = doc.add_paragraph()
+        r_co = p_co.add_run(f"{company}  |  Ban hành {today_str}")
+        r_co.italic = True
+
+        for raw_ln in md_text.splitlines():
+            ln = _clean_md_line(raw_ln)
+            if not ln or ln == "---":
+                continue
+            if raw_ln.startswith("# "):
+                p = doc.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                run = p.add_run(ln.lstrip("# ").strip())
+                run.bold = True
+                run.font.size = Pt(14)
+            elif raw_ln.startswith("## "):
+                p = doc.add_paragraph()
+                run = p.add_run(ln.lstrip("# ").strip())
+                run.bold = True
+                run.font.size = Pt(12.5)
+            else:
+                doc.add_paragraph(ln)
+
+        buf = io.BytesIO()
+        doc.save(buf)
+        return docx_name, buf.getvalue()
+    except ImportError:
+        # Fallback tạo file .docx chuẩn OOXML bằng Python stdlib (không cần thư viện ngoài)
+        paragraphs = [
+            "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+            "Độc lập - Tự do - Hạnh phúc",
+            f"{company} — Ban hành {today_str}",
+            "",
+        ]
+        for raw_ln in md_text.splitlines():
+            ln = _clean_md_line(raw_ln).lstrip("# ").strip()
+            if ln and ln != "---":
+                paragraphs.append(ln)
+
+        body_xml = "".join(
+            f"<w:p><w:r><w:t xml:space=\"preserve\">{html.escape(p)}</w:t></w:r></w:p>"
+            for p in paragraphs
+        )
+        document_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            f"<w:body>{body_xml}<w:sectPr/></w:body></w:document>"
+        )
+        content_types = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            "</Types>"
+        )
+        rels_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+            "</Relationships>"
+        )
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("[Content_Types].xml", content_types)
+            zf.writestr("_rels/.rels", rels_xml)
+            zf.writestr("word/document.xml", document_xml)
+        return docx_name, buf.getvalue()

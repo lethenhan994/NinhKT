@@ -1,10 +1,20 @@
+import io
 import tempfile
 import unittest
+import zipfile
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
+from services.accounting_addons import (
+    JOURNAL_ENTRIES,
+    VAT_RATE_CHANGES_2025,
+    calc_hkd_ecommerce_tax,
+    check_vat_refund_eligibility,
+    compute_text_diff_html,
+    evaluate_compliance_health,
+)
 from services.ai_helper import answer_question_offline
 from services.auto_sync import article_to_regulation, extract_doc_code, is_relevant_policy_article
 from services.calculators import (
@@ -23,6 +33,7 @@ from services.search_utils import get_effective_status, regulation_matches_query
 from services.storage import AppStorage, normalize_regulation
 from services.templates_and_digest import (
     DOCUMENT_LINEAGES,
+    build_docx_from_template,
     build_executive_digest_html,
     generate_internal_template,
 )
@@ -168,6 +179,44 @@ class TestCoreServices(unittest.TestCase):
             store.save_company_state("co-b", "bookmarks", ["tt133"])
             self.assertEqual(store.load_company_state("co-a", "bookmarks", []), ["tt99"])
             self.assertEqual(store.load_company_state("co-b", "bookmarks", []), ["tt133"])
+
+    def test_six_new_accounting_addons_and_docx_export(self):
+        # 1. Compliance health score
+        h = evaluate_compliance_health(["q_vat5m", "q_fct", "q_bhxh_dir"])
+        self.assertEqual(h["score"], 100 - (15 + 14 + 12))
+        self.assertEqual(len(h["actions"]), 3)
+
+        # 2. Journal cookbook
+        self.assertGreaterEqual(len(JOURNAL_ENTRIES), 6)
+
+        # 3. Text diff viewer
+        diff_html, stats = compute_text_diff_html("Dòng 1\nNgưỡng 20 triệu", "Dòng 1\nNgưỡng 5 triệu\nDòng mới")
+        self.assertIn("Ngưỡng 5 triệu", diff_html)
+        self.assertEqual(stats["equal"], 1)
+        self.assertGreaterEqual(stats["changed"] + stats["added"], 1)
+
+        # 4. HKD & Sàn TMĐT
+        hkd = calc_hkd_ecommerce_tax(800.0, 300.0, "Phân phối, cung cấp hàng hóa (Bán lẻ / TMĐT)", platform_withheld=True)
+        self.assertTrue(hkd["need_pos_invoice"])
+        self.assertAlmostEqual(hkd["tax_withheld_by_platform"], 800.0 * 0.015, places=4)
+        self.assertAlmostEqual(hkd["tax_self_payable"], 300.0 * 0.015, places=4)
+
+        # 5. Biến động thuế suất & Hoàn thuế GTGT
+        self.assertGreaterEqual(len(VAT_RATE_CHANGES_2025), 4)
+        ref_ok = check_vat_refund_eligibility("Chỉ sản xuất/cung cấp HHDV chịu thuế suất 5%", 350.0, 12, True)
+        self.assertTrue(ref_ok["eligible"])
+        ref_fail = check_vat_refund_eligibility("Chỉ sản xuất/cung cấp HHDV chịu thuế suất 5%", 350.0, 6, True)
+        self.assertFalse(ref_fail["eligible"])
+
+        # 6. Xuất Word (.docx) chuẩn OOXML
+        profile = {"companyName": "Công ty TNHH Kiểm Thử"}
+        docx_name, docx_bytes = build_docx_from_template("vat_5m_notice", profile)
+        self.assertTrue(docx_name.endswith(".docx"))
+        with zipfile.ZipFile(io.BytesIO(docx_bytes)) as zf:
+            self.assertIn("word/document.xml", zf.namelist())
+            xml_text = zf.read("word/document.xml").decode("utf-8")
+            self.assertIn("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", xml_text)
+            self.assertIn("CÔNG TY TNHH KIỂM THỬ", xml_text)
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:

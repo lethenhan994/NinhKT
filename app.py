@@ -11,6 +11,16 @@ import pandas as pd
 import streamlit as st
 from pypdf import PdfReader
 
+from services.accounting_addons import (
+    COMPLIANCE_QUESTIONS,
+    HKD_INDUSTRY_RATES,
+    JOURNAL_ENTRIES,
+    VAT_RATE_CHANGES_2025,
+    calc_hkd_ecommerce_tax,
+    check_vat_refund_eligibility,
+    compute_text_diff_html,
+    evaluate_compliance_health,
+)
 from services.ai_helper import answer_question_with_ai, summarize_text_to_regulation
 from services.auto_sync import article_to_regulation, sync_all_feeds_into_regulations
 from services.calculators import (
@@ -35,6 +45,7 @@ from services.storage import (
 )
 from services.templates_and_digest import (
     DOCUMENT_LINEAGES,
+    build_docx_from_template,
     build_executive_digest_html,
     generate_internal_template,
 )
@@ -1112,8 +1123,14 @@ elif nav_page == "Đối chiếu & Liên kết":
         "So sánh trực tiếp điều khoản sửa đổi, xem chuỗi văn bản Luật → Nghị định → Thông tư và bảng chuyển đổi TT 200 → TT 99/2025.",
     )
 
-    tab_diff, tab_lineage, tab_map = st.tabs(
-        ["Đối chiếu điều khoản", "Sơ đồ liên kết văn bản", "Ánh xạ TT 200 → TT 99/2025"]
+    tab_diff, tab_lineage, tab_map, tab_cmp, tab_journal = st.tabs(
+        [
+            "Đối chiếu điều khoản",
+            "Sơ đồ liên kết văn bản",
+            "Ánh xạ TT 200 → TT 99",
+            "So sánh 2 văn bản / PDF",
+            "Sổ tay bút toán mẫu",
+        ]
     )
 
     with tab_diff:
@@ -1208,6 +1225,85 @@ elif nav_page == "Đối chiếu & Liên kết":
             hide_index=True,
         )
 
+    with tab_cmp:
+        st.caption("Dán 2 đoạn điều khoản hoặc tải lên 2 file PDF (văn bản cũ & mới) để so sánh tự động từng dòng thay đổi.")
+        if st.button("Nạp đoạn mẫu so sánh (NĐ cũ vs NĐ 181/2025)", key="load_diff_sample"):
+            st.session_state["diff_old_txt"] = (
+                "Điều kiện khấu trừ thuế GTGT đầu vào:\n"
+                "1. Có hóa đơn giá trị gia tăng hợp pháp của hàng hóa, dịch vụ mua vào.\n"
+                "2. Có chứng từ thanh toán không dùng tiền mặt đối với hàng hóa, dịch vụ mua vào từ 20 triệu đồng trở lên.\n"
+                "3. Trường hợp mua nhiều lần trong ngày có tổng giá trị từ 20 triệu đồng trở lên phải thanh toán qua ngân hàng."
+            )
+            st.session_state["diff_new_txt"] = (
+                "Điều kiện khấu trừ thuế GTGT đầu vào:\n"
+                "1. Có hóa đơn giá trị gia tăng hợp pháp của hàng hóa, dịch vụ mua vào.\n"
+                "2. Có chứng từ thanh toán không dùng tiền mặt đối với hàng hóa, dịch vụ mua vào từ 5 triệu đồng trở lên (đã bao gồm thuế GTGT).\n"
+                "3. Trường hợp mua nhiều lần trong cùng một ngày của cùng một người bán có tổng giá trị từ 5 triệu đồng trở lên phải thanh toán không dùng tiền mặt.\n"
+                "4. Chứng từ bên mua nộp tiền mặt vào tài khoản của bên bán không được coi là thanh toán không dùng tiền mặt."
+            )
+
+        up_c1, up_c2 = st.columns(2)
+        pdf_old = up_c1.file_uploader("Tải PDF văn bản Cũ (tùy chọn)", type=["pdf"], key="pdf_cmp_old")
+        pdf_new = up_c2.file_uploader("Tải PDF văn bản Mới (tùy chọn)", type=["pdf"], key="pdf_cmp_new")
+        if pdf_old is not None:
+            try:
+                st.session_state["diff_old_txt"] = "\n".join(p.extract_text() or "" for p in PdfReader(pdf_old).pages[:15])
+            except Exception as exc:
+                st.error(f"Lỗi đọc PDF cũ: {exc}")
+        if pdf_new is not None:
+            try:
+                st.session_state["diff_new_txt"] = "\n".join(p.extract_text() or "" for p in PdfReader(pdf_new).pages[:15])
+            except Exception as exc:
+                st.error(f"Lỗi đọc PDF mới: {exc}")
+
+        tx1, tx2 = st.columns(2)
+        old_t = tx1.text_area("Nội dung Văn bản Cũ / Dự thảo 1", value=st.session_state.get("diff_old_txt", ""), height=180)
+        new_t = tx2.text_area("Nội dung Văn bản Mới / Bản ban hành", value=st.session_state.get("diff_new_txt", ""), height=180)
+        if old_t.strip() or new_t.strip():
+            diff_html, d_stats = compute_text_diff_html(old_t, new_t)
+            st.caption(
+                f"Thống kê thay đổi: **{d_stats['changed']}** đoạn sửa đổi · "
+                f"**{d_stats['added']}** dòng thêm mới · **{d_stats['removed']}** dòng bãi bỏ · "
+                f"**{d_stats['equal']}** dòng giữ nguyên."
+            )
+            st.markdown(diff_html, unsafe_allow_html=True)
+
+    with tab_journal:
+        st.caption("Tra nhanh bút toán hạch toán mẫu (Nợ / Có) theo Thông tư 99/2025/TT-BTC và Thông tư 133/2016/TT-BTC.")
+        j_q = st.text_input(
+            "Tìm bút toán",
+            placeholder="Tìm không dấu (VD: nha thau, 5 trieu, 215, 82112, bhxh, dieu chinh giam...)",
+            label_visibility="collapsed",
+        )
+        jq_norm = strip_accents(j_q)
+        matched_entries = [
+            je
+            for je in JOURNAL_ENTRIES
+            if not jq_norm
+            or jq_norm in strip_accents(f"{je['title']} {je['law']} {' '.join(je['entries'])} {je['note']}")
+        ]
+        if not matched_entries:
+            st.info("Không tìm thấy bút toán phù hợp.")
+        else:
+            for je in matched_entries:
+                entries_html = "<br/>".join(esc(line) for line in je["entries"])
+                st.markdown(
+                    f"""
+                    <div class="gil-pane" style="padding:18px 20px;">
+                      <div class="gil-meta-row">
+                        <span class="gil-code">{esc(je['regime'])}</span>
+                        <span class="gil-pill">{esc(je['law'])}</span>
+                      </div>
+                      <div class="gil-doc-title-sm" style="font-size:16px;margin-bottom:10px;">{esc(je['title'])}</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#F7F6F2;border:1px solid #E8E6DF;border-radius:6px;padding:12px 14px;line-height:1.7;color:#0F172A;">
+                        {entries_html}
+                      </div>
+                      <div class="gil-note-box"><strong>Lưu ý:</strong> {esc(je['note'])}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
 # -------------------------------------------------------------------------
 # VIEW 3: CÔNG CỤ RÀ SOÁT & QUÉT HÓA ĐƠN (FINANCIAL TERMINAL LAYOUT)
 # -------------------------------------------------------------------------
@@ -1218,15 +1314,17 @@ elif nav_page == "Công cụ & Quét hóa đơn":
         "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh TNDN, GTGT, Nhà thầu, TNCN, EBITDA và Tiền chậm nộp.",
     )
 
-    t_audit, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen = st.tabs(
+    t_audit, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_hkd, t_vatrate = st.tabs(
         [
-            "Quét bảng kê hóa đơn",
-            "Thuế TNDN",
+            "Quét hóa đơn",
+            "TNDN",
             "Khấu trừ GTGT",
-            "Thuế Nhà thầu",
+            "Nhà thầu",
             "TNCN & BHXH",
-            "Trần lãi vay EBITDA",
-            "Chậm nộp & Phạt",
+            "EBITDA",
+            "Chậm nộp",
+            "HKD & Sàn TMĐT",
+            "Thuế suất & Hoàn GTGT",
         ]
     )
 
@@ -1440,6 +1538,83 @@ elif nav_page == "Công cụ & Quét hóa đơn":
                 unsafe_allow_html=True,
             )
 
+    with t_hkd:
+        l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        with l_col:
+            h_plat = st.number_input("Doanh thu bán qua sàn TMĐT/năm (triệu đồng)", min_value=0.0, value=750.0, step=50.0)
+            h_off = st.number_input("Doanh thu bán ngoài sàn / cửa hàng (triệu đồng)", min_value=0.0, value=350.0, step=50.0)
+            h_ind = st.selectbox("Nhóm ngành nghề kinh doanh", list(HKD_INDUSTRY_RATES.keys()))
+            h_wh = st.checkbox("Sàn TMĐT có chức năng thanh toán (đã khấu trừ nộp thuế thay theo NĐ 117/2025)", value=True)
+        with r_col:
+            hr = calc_hkd_ecommerce_tax(h_plat, h_off, h_ind, platform_withheld=h_wh)
+            pos_txt = "BẮT BUỘC dùng HĐĐT khởi tạo từ máy tính tiền (doanh thu ≥ 1 tỷ/năm — TT 32/2025)" if hr["need_pos_invoice"] else "Chưa chạm ngưỡng 1 tỷ đồng/năm bắt buộc HĐĐT máy tính tiền"
+            h_cls = "gil-term-err" if hr["need_pos_invoice"] else "gil-term-ok"
+            st.markdown(
+                f"""
+                <div class="{h_cls}">
+                  <div class="gil-term-kicker">NĐ 117/2025 &amp; TT 32/2025 · Số thuế HKD tự kê khai nộp thêm</div>
+                  <div class="gil-term-big">{hr['tax_self_payable']:,.2f} triệu đồng</div>
+                  <div class="gil-term-row"><span>Tổng doanh thu năm</span><strong>{hr['total_revenue']:,.1f} trđ</strong></div>
+                  <div class="gil-term-row"><span>Tỷ lệ thuế (GTGT + TNCN)</span><strong>{hr['vat_rate']:.1f}% + {hr['pit_rate']:.1f}%</strong></div>
+                  <div class="gil-term-row"><span>Thuế sàn đã khấu trừ nộp thay</span><strong>{hr['tax_withheld_by_platform']:,.2f} trđ</strong></div>
+                  <div class="gil-term-row"><span>HĐĐT máy tính tiền</span><strong>{'Bắt buộc' if hr['need_pos_invoice'] else 'Chưa bắt buộc'}</strong></div>
+                  <div class="gil-term-foot">{esc(hr['note'])}<br/><strong>Lưu ý HĐĐT:</strong> {esc(pos_txt)}.</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with t_vatrate:
+        st.markdown('<div class="gil-section-lbl">1. Danh mục hàng hóa, dịch vụ thay đổi thuế suất GTGT (Luật 48/2024/QH15)</div>', unsafe_allow_html=True)
+        vr_q = st.text_input("Tìm nhóm hàng hóa/dịch vụ", placeholder="VD: phan bon, lam san, duong, xuat khau, 200 trieu...", label_visibility="collapsed")
+        vr_norm = strip_accents(vr_q)
+        vr_rows = [
+            v for v in VAT_RATE_CHANGES_2025
+            if not vr_norm or vr_norm in strip_accents(f"{v['item']} {v['old_rate']} {v['new_rate']} {v['impact']}")
+        ]
+        st.dataframe(
+            pd.DataFrame(vr_rows).rename(
+                columns={
+                    "item": "Nhóm hàng hóa / dịch vụ",
+                    "old_rate": "Trước 01/07/2025",
+                    "new_rate": "Từ 01/07/2025",
+                    "citation": "Căn cứ",
+                    "impact": "Tác động thực tế",
+                }
+            ),
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.divider()
+        st.markdown('<div class="gil-section-lbl">2. Kiểm tra điều kiện hoàn thuế GTGT (Điều 15 Luật 48/2024 & TT 69/2025)</div>', unsafe_allow_html=True)
+        rl, rr = st.columns([1.1, 1.1], gap="large")
+        with rl:
+            ref_case = st.selectbox(
+                "Trường hợp đề nghị hoàn thuế",
+                [
+                    "Chỉ sản xuất/cung cấp HHDV chịu thuế suất 5%",
+                    "Xuất khẩu hàng hóa, dịch vụ (thuế suất 0%)",
+                    "Dự án đầu tư mới đang trong giai đoạn đầu tư",
+                ],
+            )
+            uncred = st.number_input("Số thuế GTGT đầu vào chưa khấu trừ hết (triệu đồng)", min_value=0.0, value=380.0, step=20.0)
+            months_c = st.number_input("Số tháng lũy kế liên tục chưa khấu trừ hết", min_value=1, value=12, step=1)
+            seller_ok = st.checkbox("Người bán đã kê khai, nộp thuế GTGT đối với các hóa đơn đầu vào", value=True)
+        with rr:
+            rf = check_vat_refund_eligibility(ref_case, uncred, months_consecutive=int(months_c), seller_declared_paid=seller_ok)
+            rf_cls = "gil-term-ok" if rf["eligible"] else "gil-term-err"
+            st.markdown(
+                f"""
+                <div class="{rf_cls}">
+                  <div class="gil-term-kicker">Điều 15 Luật 48/2024 &amp; Phụ lục III TT 69/2025</div>
+                  <div class="gil-term-big">{esc(rf['title'])}</div>
+                  <div class="gil-term-row"><span>Số thuế chưa khấu trừ</span><strong>{uncred:,.1f} trđ</strong></div>
+                  <div class="gil-term-foot">{esc(rf['detail'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
 # -------------------------------------------------------------------------
 # VIEW 4: LỊCH THUẾ, TUÂN THỦ & BIỂU MẪU
 # -------------------------------------------------------------------------
@@ -1476,8 +1651,8 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         use_container_width=True,
     )
 
-    tab_cal, tab_chk, tab_tpl, tab_tl = st.tabs(
-        ["Lịch thuế 120 ngày", "Danh mục kiểm soát", "Biểu mẫu nội bộ", "Dòng thời gian hiệu lực"]
+    tab_cal, tab_health, tab_chk, tab_tpl, tab_tl = st.tabs(
+        ["Lịch thuế 120 ngày", "Chẩn đoán rủi ro thuế", "Danh mục kiểm soát", "Biểu mẫu nội bộ", "Dòng thời gian hiệu lực"]
     )
 
     with tab_cal:
@@ -1498,6 +1673,47 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
                 """,
                 unsafe_allow_html=True,
             )
+
+    with tab_health:
+        st.caption(f"Đánh nhanh các tình huống đang phát sinh tại **{profile['companyName']}** để chấm điểm sức khỏe tuân thủ (0–100) và phát hiện rủi ro thanh tra thuế.")
+        hl, hr_col = st.columns([1.45, 1.0], gap="large")
+        selected_yes: list[str] = []
+        with hl:
+            for q in COMPLIANCE_QUESTIONS:
+                if st.checkbox(f"{q['question']} ({q['law']})", key=f"hc_{profile['id']}_{q['id']}"):
+                    selected_yes.append(q["id"])
+        health = evaluate_compliance_health(selected_yes)
+        with hr_col:
+            h_box = "gil-term-ok" if health["score"] >= 80 else "gil-term-err"
+            st.markdown(
+                f"""
+                <div class="{h_box}">
+                  <div class="gil-term-kicker">Điểm an toàn tuân thủ</div>
+                  <div class="gil-term-big">{health['score']}/100</div>
+                  <div class="gil-term-row"><span>Xếp hạng rủi ro</span><strong>{esc(health['level'])}</strong></div>
+                  <div class="gil-term-row"><span>Điểm rủi ro phát hiện</span><strong>{len(health['findings'])} mục</strong></div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            if health["findings"]:
+                st.markdown('<div class="gil-section-lbl">Rủi ro trọng yếu cần xử lý</div>', unsafe_allow_html=True)
+                for f_item in health["findings"]:
+                    st.markdown(f"- **{f_item['law']}:** {f_item['risk']}")
+                if st.button("Đẩy các việc khắc phục vào Danh mục kiểm soát", type="primary", use_container_width=True):
+                    existing_texts = {t["text"] for t in st.session_state.custom_tasks}
+                    pushed = 0
+                    for act in health["actions"]:
+                        if act not in existing_texts:
+                            st.session_state.custom_tasks.append(
+                                {"id": f"risk-{uuid.uuid4().hex[:8]}", "regCode": "Khắc phục rủi ro", "text": act}
+                            )
+                            existing_texts.add(act)
+                            pushed += 1
+                    storage.save_company_state(profile["id"], "custom_tasks", st.session_state.custom_tasks)
+                    st.success(f"Đã thêm {pushed} đầu việc khắc phục vào Danh mục kiểm soát của {profile['companyName']}.")
+            else:
+                st.success("Chưa phát hiện lỗ hổng tuân thủ lớn nào theo 9 tiêu chí trọng yếu.")
 
     with tab_chk:
         st.progress(pct_done / 100, text=f"Hoàn tất {done_tasks}/{len(all_tasks)} hạng mục ({pct_done}%) — {profile['companyName']}")
@@ -1544,12 +1760,22 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
             }[k],
         )
         fname, tpl_text = generate_internal_template(tpl_choice, profile)
-        st.download_button(
-            f"Tải biểu mẫu ({fname})",
+        docx_name, docx_bytes = build_docx_from_template(tpl_choice, profile)
+        dl1, dl2 = st.columns(2)
+        dl1.download_button(
+            f"Tải file Word chuẩn hành chính ({docx_name})",
+            data=docx_bytes,
+            file_name=docx_name,
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            type="primary",
+            use_container_width=True,
+        )
+        dl2.download_button(
+            f"Tải bản Markdown ({fname})",
             data=tpl_text.encode("utf-8"),
             file_name=fname,
             mime="text/markdown",
-            type="primary",
+            use_container_width=True,
         )
         with st.container(border=True):
             st.markdown(tpl_text)
