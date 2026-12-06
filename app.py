@@ -12,15 +12,21 @@ import streamlit as st
 from pypdf import PdfReader
 
 from services.ai_helper import answer_question_with_ai, summarize_text_to_regulation
+from services.auto_sync import article_to_regulation, sync_all_feeds_into_regulations
 from services.calculators import (
     FCT_INDUSTRY_RATES,
+    TT200_TO_TT99_MAPPING,
+    build_tax_calendar_ics,
     calc_cit,
+    calc_ebitda_interest_cap,
     calc_fct,
     calc_late_payment_and_penalty,
+    calc_pit_and_insurance,
     check_vat_deduction,
+    generate_tax_calendar,
 )
 from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
-from services.search_utils import get_effective_status, regulation_matches_query
+from services.search_utils import get_effective_status, parse_vn_date, regulation_matches_query, strip_accents
 from services.storage import (
     CATEGORY_LABELS,
     DEFAULT_PROFILE,
@@ -629,6 +635,7 @@ with st.sidebar:
         [
             "Văn bản pháp luật",
             "Đối chiếu Cũ – Mới",
+            "Lịch thuế & Hiệu lực",
             "Kiểm soát & Công cụ",
             "Tra cứu nghiệp vụ",
             "Nguồn tin tự động",
@@ -774,7 +781,20 @@ if nav_page == "Văn bản pháp luật":
         label_visibility="collapsed",
     )
     ref_date = f4.date_input("Mốc thời gian", value=date.today(), label_visibility="collapsed")
-    only_match = st.checkbox("Chỉ hiện văn bản tác động trực tiếp đến hồ sơ đơn vị", value=False)
+    only_col, sync_col = st.columns([3.2, 1.3])
+    only_match = only_col.checkbox("Chỉ hiện văn bản tác động trực tiếp đến hồ sơ đơn vị", value=False)
+    if sync_col.button("Đồng bộ văn bản mới (RSS)", type="primary", use_container_width=True):
+        with st.spinner("Đang quét các nguồn RSS Chính phủ và lọc trùng..."):
+            updated_regs, added_n, sync_errs = sync_all_feeds_into_regulations(st.session_state.regulations)
+            if added_n > 0:
+                st.session_state.regulations = updated_regs
+                persist_regulations()
+                st.success(f"Đã tự động nạp thêm {added_n} văn bản/chính sách mới vào kho.")
+                st.rerun()
+            elif sync_errs:
+                st.warning(f"Chưa đồng bộ được một số nguồn: {sync_errs[0]}")
+            else:
+                st.info("Kho văn bản đã ở trạng thái mới nhất, chưa có văn bản mới cần bổ sung.")
 
     filtered = []
     for reg in regs:
@@ -800,6 +820,7 @@ if nav_page == "Văn bản pháp luật":
             impact_cls = "gil-tag-high" if reg.get("impactLevel") == "Rất cao" else "gil-tag"
             status_cls = "gil-tag-upcoming" if st_code == "upcoming" else "gil-tag"
             match_html = '<span class="gil-tag-match">Tác động trực tiếp</span>' if matched else ""
+            auto_html = '<span class="gil-tag">Tự động cập nhật</span>' if reg.get("isAutoSynced") else ""
 
             st.markdown(
                 f"""
@@ -810,6 +831,7 @@ if nav_page == "Văn bản pháp luật":
                     <span class="{impact_cls}">Mức độ: {esc(reg['impactLevel'])}</span>
                     <span class="{status_cls}">{esc(st_label)}</span>
                     {match_html}
+                    {auto_html}
                   </div>
                   <div class="gil-doc-title">{esc(reg['title'])}</div>
                   <div class="gil-doc-dates">
@@ -828,6 +850,9 @@ if nav_page == "Văn bản pháp luật":
                 with st.expander(f"Chi tiết điểm mới & lưu ý hạch toán ({reg['code']})"):
                     if reg.get("replaces"):
                         st.caption(f"Thay thế / Sửa đổi: {reg['replaces']}")
+                    src_url = sanitize_link(reg.get("sourceUrl"))
+                    if src_url:
+                        st.markdown(f"[Mở bài viết / văn bản nguồn]({src_url})")
                     for h in reg.get("highlights", []):
                         st.markdown(f"- {h}")
                     if reg.get("accountingTip"):
@@ -847,60 +872,157 @@ if nav_page == "Văn bản pháp luật":
 elif nav_page == "Đối chiếu Cũ – Mới":
     render_page_header(
         "Phân tích thay đổi",
-        "Đối chiếu quy định Cũ – Mới",
-        "So sánh song song các điều khoản trọng yếu bị sửa đổi, bổ sung hoặc thay thế kèm dẫn chiếu cụ thể.",
+        "Đối chiếu quy định Cũ – Mới & Ánh xạ TT 99/2025",
+        "So sánh song song các điều khoản trọng yếu bị sửa đổi, bổ sung hoặc thay thế và tra nhanh bảng ánh xạ TT 200 → TT 99/2025.",
     )
 
-    diff_regs = [r for r in regs if r.get("diffs")]
-    if not diff_regs:
-        st.info("Chưa có dữ liệu đối chiếu.")
-    else:
-        reg_map = {r["id"]: r for r in diff_regs}
-        selected_id = st.selectbox(
-            "Chọn văn bản cần đối chiếu",
-            options=[r["id"] for r in diff_regs],
-            format_func=lambda rid: f"{reg_map[rid]['code']} — {reg_map[rid]['categoryLabel']} ({reg_map[rid]['title']})",
-        )
-        selected = reg_map[selected_id]
-        st.caption(
-            f"Thay thế / Sửa đổi: {selected.get('replaces', 'Quy định cũ')} · "
-            f"Hiệu lực từ {selected['effectiveDate']}"
-        )
+    tab_diff, tab_map = st.tabs(["Đối chiếu điều khoản Cũ – Mới", "Bảng ánh xạ TT 200 → TT 99/2025"])
 
-        for idx, d in enumerate(selected["diffs"], start=1):
+    with tab_diff:
+        diff_regs = [r for r in regs if r.get("diffs")]
+        if not diff_regs:
+            st.info("Chưa có dữ liệu đối chiếu.")
+        else:
+            reg_map = {r["id"]: r for r in diff_regs}
+            selected_id = st.selectbox(
+                "Chọn văn bản cần đối chiếu",
+                options=[r["id"] for r in diff_regs],
+                format_func=lambda rid: f"{reg_map[rid]['code']} — {reg_map[rid]['categoryLabel']} ({reg_map[rid]['title']})",
+            )
+            selected = reg_map[selected_id]
+            st.caption(
+                f"Thay thế / Sửa đổi: {selected.get('replaces', 'Quy định cũ')} · "
+                f"Hiệu lực từ {selected['effectiveDate']}"
+            )
+
+            for idx, d in enumerate(selected["diffs"], start=1):
+                st.markdown(
+                    f"""
+                    <div class="gil-diff-wrap">
+                      <div class="gil-diff-head">
+                        <span class="gil-diff-topic">{idx}. {esc(d.get('topic', ''))}</span>
+                        <span class="gil-diff-cite">{esc(d.get('citation', ''))}</span>
+                      </div>
+                      <div class="gil-diff-cols">
+                        <div class="gil-diff-old">
+                          <div class="gil-diff-lbl gil-diff-lbl-old">Quy định trước đây</div>
+                          <p class="gil-diff-txt">{esc(d.get('oldRule', ''))}</p>
+                        </div>
+                        <div class="gil-diff-new">
+                          <div class="gil-diff-lbl gil-diff-lbl-new">Quy định mới áp dụng</div>
+                          <p class="gil-diff-txt">{esc(d.get('newRule', ''))}</p>
+                        </div>
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+            if selected.get("accountingTip"):
+                st.markdown(
+                    f'<div class="gil-note-box"><strong>Khuyến nghị triển khai:</strong> {esc(selected["accountingTip"])}</div>',
+                    unsafe_allow_html=True,
+                )
+
+    with tab_map:
+        st.caption("Tra cứu nhanh các thay đổi trọng tâm khi chuyển đổi từ Thông tư 200/2014/TT-BTC sang Thông tư 99/2025/TT-BTC.")
+        map_q = st.text_input(
+            "Tìm trong bảng ánh xạ",
+            placeholder="Nhập không dấu (VD: 215, 82112, 134, quy che, ngoai te...)",
+            label_visibility="collapsed",
+        )
+        map_q_norm = strip_accents(map_q)
+        rows = [
+            m
+            for m in TT200_TO_TT99_MAPPING
+            if not map_q_norm
+            or map_q_norm in strip_accents(f"{m['group']} {m['tt200']} {m['tt99']} {m['note']}")
+        ]
+        if not rows:
+            st.info("Không tìm thấy mục ánh xạ phù hợp.")
+        else:
+            st.dataframe(
+                pd.DataFrame(rows).rename(
+                    columns={
+                        "group": "Nhóm nội dung",
+                        "tt200": "Thông tư 200/2014/TT-BTC",
+                        "tt99": "Thông tư 99/2025/TT-BTC",
+                        "note": "Lưu ý chuyển đổi",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
+
+elif nav_page == "Lịch thuế & Hiệu lực":
+    render_page_header(
+        "Kế hoạch tuân thủ",
+        "Lịch nghĩa vụ thuế & Dòng thời gian hiệu lực",
+        f"Tự động tổng hợp hạn nộp tờ khai, BHXH trong 120 ngày tới cho <strong>{esc(profile['companyName'])}</strong> "
+        f"({esc(REVENUE_LABELS[profile['revenueTier']])}) và mốc hiệu lực văn bản.",
+    )
+
+    tab_cal, tab_timeline = st.tabs(["Lịch thuế & BHXH sắp tới", "Dòng thời gian hiệu lực văn bản"])
+
+    with tab_cal:
+        cal_events = generate_tax_calendar(ref_date=date.today(), revenue_tier=profile["revenueTier"])
+        ics_bytes = build_tax_calendar_ics(cal_events, company_name=profile["companyName"])
+        st.download_button(
+            "Tải lịch thuế về máy (.ics — Google Calendar / Outlook)",
+            data=ics_bytes,
+            file_name="KeToanGil_LichThue.ics",
+            mime="text/calendar",
+            type="primary",
+        )
+        for ev in cal_events:
+            d_left = ev["days_left"]
+            badge_cls = "gil-tag-high" if d_left <= 7 else ("gil-tag-upcoming" if d_left <= 21 else "gil-tag")
+            left_txt = "Hôm nay" if d_left == 0 else f"Còn {d_left} ngày"
             st.markdown(
                 f"""
-                <div class="gil-diff-wrap">
-                  <div class="gil-diff-head">
-                    <span class="gil-diff-topic">{idx}. {esc(d.get('topic', ''))}</span>
-                    <span class="gil-diff-cite">{esc(d.get('citation', ''))}</span>
+                <div class="gil-card">
+                  <div class="gil-meta-row">
+                    <span class="gil-code">{ev['date'].strftime('%d/%m/%Y')}</span>
+                    <span class="gil-tag">{esc(ev['category'])}</span>
+                    <span class="{badge_cls}">{left_txt}</span>
                   </div>
-                  <div class="gil-diff-cols">
-                    <div class="gil-diff-old">
-                      <div class="gil-diff-lbl gil-diff-lbl-old">Quy định trước đây</div>
-                      <p class="gil-diff-txt">{esc(d.get('oldRule', ''))}</p>
-                    </div>
-                    <div class="gil-diff-new">
-                      <div class="gil-diff-lbl gil-diff-lbl-new">Quy định mới áp dụng</div>
-                      <p class="gil-diff-txt">{esc(d.get('newRule', ''))}</p>
-                    </div>
-                  </div>
+                  <div class="gil-doc-title">{esc(ev['title'])}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-        if selected.get("accountingTip"):
+    with tab_timeline:
+        dated_regs = []
+        for r in regs:
+            eff_d = parse_vn_date(r.get("effectiveDate"))
+            st_code, st_label = get_effective_status(r.get("effectiveDate"))
+            dated_regs.append((eff_d or date(1900, 1, 1), st_code, st_label, r))
+        dated_regs.sort(key=lambda x: x[0], reverse=True)
+
+        for eff_d, st_code, st_label, r in dated_regs:
+            badge_cls = "gil-tag-upcoming" if st_code == "upcoming" else "gil-tag"
             st.markdown(
-                f'<div class="gil-note-box"><strong>Khuyến nghị triển khai:</strong> {esc(selected["accountingTip"])}</div>',
+                f"""
+                <div class="gil-card">
+                  <div class="gil-meta-row">
+                    <span class="gil-code">{esc(r['effectiveDate'])}</span>
+                    <span class="gil-code">{esc(r['code'])}</span>
+                    <span class="gil-tag">{esc(r['categoryLabel'])}</span>
+                    <span class="{badge_cls}">{esc(st_label)}</span>
+                  </div>
+                  <div class="gil-doc-title">{esc(r['title'])}</div>
+                  <p class="gil-doc-summary">{esc(r['summary'])}</p>
+                </div>
+                """,
                 unsafe_allow_html=True,
             )
 
 elif nav_page == "Kiểm soát & Công cụ":
     render_page_header(
         "Thực thi tuân thủ",
-        "Danh mục kiểm soát & Công cụ rà soát",
-        "Bộ 4 công cụ rà soát thuế nhanh (TNDN, GTGT, Thuế nhà thầu, Tiền chậm nộp) và theo dõi tiến độ chuyển đổi tuân thủ.",
+        "Danh mục kiểm soát & Bộ 6 công cụ rà soát",
+        "Tính nhanh TNDN, GTGT, Thuế nhà thầu, Tiền chậm nộp, TNCN & BHXH, Trần lãi vay 30% EBITDA và theo dõi tiến độ chuyển đổi.",
     )
 
     c1, c2 = st.columns(2)
@@ -988,6 +1110,48 @@ elif nav_page == "Kiểm soát & Công cụ":
                 f'<div class="{pen_cls}">'
                 f'Tiền chậm nộp (0.03%/ngày): <strong>{pen_res["late_interest_million"]:,.3f} triệu đồng</strong><br/>'
                 f'Khung phạt chậm nộp tờ khai: {esc(pen_res["penalty_range"])}</div>',
+                unsafe_allow_html=True,
+            )
+
+    c5, c6 = st.columns(2)
+    with c5:
+        with st.container(border=True):
+            st.subheader("5. Tính thuế TNCN & BHXH (Gross → Net)")
+            st.caption("Căn cứ TT 111/2013/TT-BTC & Luật BHXH 41/2024/QH15")
+            p_gross = st.number_input("Thu nhập Gross/tháng (triệu đồng)", min_value=0.0, value=25.0, step=1.0)
+            p_dep = st.number_input("Số người phụ thuộc", min_value=0, value=1, step=1)
+            p_exempt = st.number_input("Phụ cấp miễn thuế (ăn ca, điện thoại... — trđ)", min_value=0.0, value=1.0, step=0.2)
+            pit_res = calc_pit_and_insurance(p_gross, dependents=int(p_dep), exempt_allowance_million=p_exempt)
+            st.markdown(
+                f'<div class="gil-res-ok">'
+                f'BHXH/BHYT/BHTN (NLĐ 10.5%): <strong>{pit_res["emp_insurance"]:,.2f} trđ</strong> '
+                f'(DN đóng: {pit_res["er_insurance"]:,.2f} trđ)<br/>'
+                f'Thu nhập tính thuế: <strong>{pit_res["taxable_income"]:,.2f} trđ</strong> · '
+                f'Thuế TNCN: <strong>{pit_res["pit_tax"]:,.2f} trđ</strong><br/>'
+                f'<strong>Lương Net thực lĩnh: {pit_res["net_million"]:,.2f} triệu đồng</strong></div>',
+                unsafe_allow_html=True,
+            )
+
+    with c6:
+        with st.container(border=True):
+            st.subheader("6. Trần chi phí lãi vay 30% EBITDA")
+            st.caption("Căn cứ NĐ 132/2020 & điểm mới NĐ 20/2025/NĐ-CP")
+            eb_profit = st.number_input("Lợi nhuận thuần trước thuế (triệu đồng)", value=1500.0, step=100.0)
+            eb_int = st.number_input("Chi phí lãi vay thuần trong kỳ (triệu đồng)", min_value=0.0, value=900.0, step=50.0)
+            eb_dep = st.number_input("Chi phí khấu hao trong kỳ (triệu đồng)", min_value=0.0, value=400.0, step=50.0)
+            only_bank = st.checkbox(
+                "Chỉ vay ngân hàng thương mại thông thường (không có quan hệ liên kết khác)",
+                value=False,
+            )
+            eb_res = calc_ebitda_interest_cap(eb_profit, eb_int, eb_dep, only_commercial_bank_loan=only_bank)
+            eb_cls = "gil-res-ok" if eb_res["non_deductible"] == 0 else "gil-res-err"
+            st.markdown(
+                f'<div class="{eb_cls}">'
+                f'EBITDA: <strong>{eb_res["ebitda"]:,.1f} trđ</strong> · '
+                f'Trần 30%: <strong>{eb_res["cap_30pct"]:,.1f} trđ</strong><br/>'
+                f'Lãi vay được trừ: <strong>{eb_res["deductible"]:,.1f} trđ</strong> · '
+                f'Không được trừ (kết chuyển): <strong>{eb_res["non_deductible"]:,.1f} trđ</strong><br/>'
+                f'{esc(eb_res["note"])}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -1083,17 +1247,30 @@ elif nav_page == "Nguồn tin tự động":
         rss_url = st.text_input("Đường dẫn RSS", placeholder="https://.../rss/...")
     only_acct = col_opt.checkbox("Lọc tin Kế toán / Thuế / BHXH", value=True)
 
-    if st.button("Cập nhật bản tin mới", type="primary"):
+    b_sync1, b_sync2 = st.columns([1.4, 1.8])
+    if b_sync1.button("Tải danh sách tin để xem", use_container_width=True):
         if not rss_url or not rss_url.startswith(("http://", "https://")):
             st.warning("Vui lòng nhập đường dẫn RSS hợp lệ bắt đầu bằng https://")
         else:
-            with st.spinner("Đang đồng bộ từ nguồn RSS..."):
+            with st.spinner("Đang tải danh sách từ nguồn RSS..."):
                 articles, err = fetch_rss_articles(rss_url, only_accounting=only_acct, limit=15)
             if err:
                 st.error(err)
             else:
                 st.session_state.rss_cache = articles
-                st.success(f"Đã đồng bộ {len(articles)} bản tin phù hợp.")
+                st.success(f"Đã tải {len(articles)} bản tin phù hợp.")
+
+    if b_sync2.button("Tự động đồng bộ TẤT CẢ nguồn vào kho", type="primary", use_container_width=True):
+        with st.spinner("Đang quét tất cả nguồn RSS Chính phủ, tách số hiệu và lọc trùng..."):
+            updated_regs, added_n, sync_errs = sync_all_feeds_into_regulations(st.session_state.regulations)
+            if added_n > 0:
+                st.session_state.regulations = updated_regs
+                persist_regulations()
+                st.success(f"Đã tự động nạp thêm {added_n} hồ sơ mới vào kho Kế toán Gil.")
+            elif sync_errs:
+                st.error(f"Lỗi khi đồng bộ: {sync_errs[0]}")
+            else:
+                st.info("Kho văn bản đã cập nhật đủ các tin mới nhất.")
 
     for idx, art in enumerate(st.session_state.rss_cache):
         st.markdown(
@@ -1125,20 +1302,7 @@ elif nav_page == "Nguồn tin tự động":
                         st.error(f"Không thể chuẩn hóa bằng API: {exc}")
                         new_reg = None
             else:
-                new_reg = normalize_regulation(
-                    {
-                        "code": f"TIN-{date.today().strftime('%Y%m%d')}-{idx + 1}",
-                        "title": art["title"],
-                        "issuer": "Báo Chính phủ / RSS",
-                        "category": "quan-ly-thue",
-                        "issueDate": date.today().strftime("%d/%m/%Y"),
-                        "effectiveDate": "Đang cập nhật",
-                        "impactLevel": "Trung bình",
-                        "summary": art.get("summary") or art["title"],
-                        "highlights": [art["title"]],
-                        "keywords": ["rss", "chinh sach moi"],
-                    }
-                )
+                new_reg = article_to_regulation(art, feed_name="RSS Chính phủ")
             if new_reg:
                 st.session_state.regulations.insert(0, new_reg)
                 persist_regulations()

@@ -93,6 +93,8 @@ def normalize_regulation(raw: dict[str, Any]) -> dict[str, Any]:
         "diffs": normalized_diffs,
         "checklist": checklist_items,
         "keywords": keywords,
+        "sourceUrl": str(raw.get("sourceUrl") or "").strip(),
+        "isAutoSynced": bool(raw.get("isAutoSynced", False)),
     }
 
 
@@ -131,10 +133,39 @@ class AppStorage:
                 """
             )
             count = conn.execute("SELECT COUNT(*) FROM regulations").fetchone()[0]
-            if count == 0 and self.seed_json_path.exists():
+            if self.seed_json_path.exists():
                 with open(self.seed_json_path, "r", encoding="utf-8") as f:
                     seed_regs = json.load(f)
-                self._replace_all_regulations_conn(conn, seed_regs)
+                if count == 0:
+                    self._replace_all_regulations_conn(conn, seed_regs)
+                else:
+                    # Tự động bổ sung các văn bản mới từ regulations.json (VD từ GitHub Actions) mà không ghi đè dữ liệu đang có
+                    existing_rows = conn.execute("SELECT payload FROM regulations ORDER BY position ASC").fetchall()
+                    existing = [json.loads(r["payload"]) for r in existing_rows]
+                    existing_ids = {r["id"] for r in existing}
+                    existing_codes = {str(r.get("code", "")).strip().lower() for r in existing}
+                    existing_urls = {
+                        str(r.get("sourceUrl", "")).strip().lower()
+                        for r in existing
+                        if str(r.get("sourceUrl", "")).strip()
+                    }
+                    additions = []
+                    for raw in seed_regs:
+                        norm = normalize_regulation(raw)
+                        url_low = norm.get("sourceUrl", "").strip().lower()
+                        if norm["id"] in existing_ids:
+                            continue
+                        if url_low and url_low in existing_urls:
+                            continue
+                        if norm["code"].strip().lower() in existing_codes:
+                            continue
+                        additions.append(norm)
+                        existing_ids.add(norm["id"])
+                        existing_codes.add(norm["code"].strip().lower())
+                        if url_low:
+                            existing_urls.add(url_low)
+                    if additions:
+                        self._replace_all_regulations_conn(conn, additions + existing)
 
     def _replace_all_regulations_conn(self, conn: sqlite3.Connection, regs: list[dict[str, Any]]) -> None:
         conn.execute("DELETE FROM regulations")

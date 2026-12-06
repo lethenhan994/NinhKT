@@ -1,0 +1,40 @@
+name: Auto Sync Legal Regulations (RSS)
+
+on:
+  schedule:
+    # Chạy tự động mỗi ngày lúc 07:00 sáng giờ Việt Nam (00:00 UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal dependencies
+        run: pip install feedparser requests
+
+      - name: Run RSS sync script
+        run: python scripts/sync_rss_to_json.py
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet data/regulations.json; then
+            echo "No new regulations found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/regulations.json
+          git commit -m "chore(data): auto-sync new legal policies from RSS"
+          git push

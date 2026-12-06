@@ -6,11 +6,16 @@ from pathlib import Path
 import pandas as pd
 
 from services.ai_helper import answer_question_offline
+from services.auto_sync import article_to_regulation, extract_doc_code, is_relevant_policy_article
 from services.calculators import (
+    build_tax_calendar_ics,
     calc_cit,
+    calc_ebitda_interest_cap,
     calc_fct,
     calc_late_payment_and_penalty,
+    calc_pit_and_insurance,
     check_vat_deduction,
+    generate_tax_calendar,
 )
 from services.rss_fetcher import is_safe_public_url, sanitize_link
 from services.search_utils import get_effective_status, regulation_matches_query, strip_accents
@@ -48,7 +53,7 @@ class TestCoreServices(unittest.TestCase):
             db_path = Path(tmp) / "test.db"
             store = AppStorage(db_path=db_path, seed_json_path=SEED_PATH)
             regs = store.load_regulations()
-            self.assertEqual(len(regs), 16)
+            self.assertGreaterEqual(len(regs), 16)
 
             # Kiểm tra sinh ID không trùng khi tạo nhiều bản ghi liên tiếp
             ids = {normalize_regulation({"code": f"TEST-{i}", "title": f"Doc {i}"})["id"] for i in range(50)}
@@ -87,6 +92,44 @@ class TestCoreServices(unittest.TestCase):
         # Tiền chậm nộp 0.03%/ngày
         pen = calc_late_payment_and_penalty(100.0, 10, has_tax_payable=True)
         self.assertAlmostEqual(pen["late_interest_million"], 0.3, places=4)
+
+        # Thuế TNCN & BHXH
+        pit = calc_pit_and_insurance(25.0, dependents=1, exempt_allowance_million=1.0)
+        self.assertGreater(pit["emp_insurance"], 0)
+        self.assertGreater(pit["pit_tax"], 0)
+        self.assertLess(pit["net_million"], 25.0)
+
+        # Trần lãi vay 30% EBITDA (NĐ 20/2025 loại trừ vay ngân hàng thương mại)
+        eb_bank = calc_ebitda_interest_cap(1000.0, 900.0, 100.0, only_commercial_bank_loan=True)
+        self.assertFalse(eb_bank["subject_to_cap"])
+        self.assertEqual(eb_bank["non_deductible"], 0.0)
+        eb_rel = calc_ebitda_interest_cap(1000.0, 900.0, 100.0, only_commercial_bank_loan=False)
+        self.assertTrue(eb_rel["subject_to_cap"])
+        self.assertAlmostEqual(eb_rel["cap_30pct"], 600.0, places=2)
+        self.assertAlmostEqual(eb_rel["non_deductible"], 300.0, places=2)
+
+    def test_tax_calendar_and_ics(self):
+        events = generate_tax_calendar(ref_date=date(2026, 3, 1), revenue_tier="tren-50ty")
+        self.assertGreater(len(events), 5)
+        ics = build_tax_calendar_ics(events, company_name="Test Co").decode("utf-8")
+        self.assertIn("BEGIN:VCALENDAR", ics)
+        self.assertIn("BEGIN:VEVENT", ics)
+
+    def test_auto_sync_helpers(self):
+        self.assertEqual(extract_doc_code("Thông tư số 38/2025/TT-NHNN về kiểm soát nội bộ"), "38/2025/TT-NHNN")
+        self.assertFalse(is_relevant_policy_article("Khởi tố bị can vụ án", "Chi tiết vụ án"))
+        self.assertTrue(is_relevant_policy_article("Chính sách thuế GTGT mới", "Hướng dẫn khấu trừ"))
+        reg = article_to_regulation(
+            {
+                "title": "Ban hành Thông tư 38/2025/TT-NHNN quy chế kiểm soát nội bộ",
+                "summary": "Áp dụng từ ngày 01/01/2026 cho các tổ chức.",
+                "link": "https://congbao.chinhphu.vn/test",
+                "published": "Thu, 04 Dec 2026 08:00:00 +0700",
+            }
+        )
+        self.assertEqual(reg["code"], "38/2025/TT-NHNN")
+        self.assertEqual(reg["effectiveDate"], "01/01/2026")
+        self.assertTrue(reg["isAutoSynced"])
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:

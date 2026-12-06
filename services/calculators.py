@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from typing import Any
 
 FCT_INDUSTRY_RATES: dict[str, dict[str, Any]] = {
@@ -7,6 +8,39 @@ FCT_INDUSTRY_RATES: dict[str, dict[str, Any]] = {
     "Cho thuê máy móc, thiết bị": {"vat": 0.05, "cit": 0.05},
     "Lãi tiền vay nước ngoài": {"vat": 0.00, "cit": 0.05},
 }
+
+TT200_TO_TT99_MAPPING: list[dict[str, str]] = [
+    {
+        "group": "Tài sản dài hạn",
+        "tt200": "Chưa tách riêng tài khoản tài sản sinh học",
+        "tt99": "Bổ sung TK 215 — Tài sản sinh học",
+        "note": "Áp dụng cho cây trồng, vật nuôi phục vụ hoạt động nông nghiệp theo chuẩn mực mới.",
+    },
+    {
+        "group": "Chi phí thuế TNDN",
+        "tt200": "TK 8211 — Chi phí thuế TNDN hiện hành",
+        "tt99": "Bổ sung TK chi tiết 82112 (Thuế TNDN bổ sung theo Thuế tối thiểu toàn cầu)",
+        "note": "Tách riêng phần thuế TNDN bổ sung theo quy định IIR/QDMTT.",
+    },
+    {
+        "group": "Báo cáo tình hình tài chính",
+        "tt200": "Tên gọi: Bảng cân đối kế toán (chưa có mã số 124, 125, 126)",
+        "tt99": "Bổ sung mã số 124, 125, 126; sửa đổi chỉ tiêu 134 (Tài sản ngắn hạn phát sinh từ hợp đồng)",
+        "note": "Cập nhật lại ánh xạ công thức lập BCTC trên phần mềm kế toán từ kỳ 01/01/2026.",
+    },
+    {
+        "group": "Quy chế & Quản trị nội bộ",
+        "tt200": "Chưa bắt buộc ban hành Quy chế quản trị nội bộ & Quy chế hạch toán riêng",
+        "tt99": "Khoản 2 Điều 3: Tự xây dựng Quy chế quản trị nội bộ, kiểm soát nội bộ và Quy chế hạch toán khi tùy biến TK/chứng từ",
+        "note": "Doanh nghiệp được tự chủ thiết kế sổ sách/TK nhưng phải có văn bản nội bộ quy định rõ.",
+    },
+    {
+        "group": "Đơn vị tiền tệ BCTC",
+        "tt200": "Quy định chuyển đổi BCTC ngoại tệ sang VND rải rác ở các hướng dẫn",
+        "tt99": "Khoản 3 Điều 6: Chuẩn hóa phương pháp chuyển đổi BCTC lập bằng ngoại tệ sang VND khi công bố và kiểm toán",
+        "note": "Kiểm tra lại tỷ giá quy đổi tài sản, nợ phải trả và vốn chủ sở hữu khi công bố BCTC.",
+    },
+]
 
 
 def calc_cit(
@@ -91,7 +125,6 @@ def calc_fct(
         vat_revenue = cit_revenue / (1.0 - vat_rate) if vat_rate > 0 else cit_revenue
         vat_tax = vat_revenue * vat_rate
     else:
-        # Gross: giá hợp đồng đã bao gồm cả thuế GTGT và TNDN
         vat_revenue = contract_value
         vat_tax = vat_revenue * vat_rate
         cit_revenue = contract_value - vat_tax
@@ -136,3 +169,183 @@ def calc_late_payment_and_penalty(
         "late_interest_million": late_interest,
         "penalty_range": penalty_range,
     }
+
+
+def calc_pit_and_insurance(
+    gross_million: float,
+    dependents: int = 0,
+    exempt_allowance_million: float = 0.0,
+    insurance_base_million: float | None = None,
+    personal_deduction_million: float = 11.0,
+    dependent_deduction_million: float = 4.4,
+) -> dict[str, Any]:
+    """Tính BHXH/BHYT/BHTN (NLĐ 10.5%, DN 21.5%) và thuế TNCN lũy tiến 7 bậc (triệu đồng)."""
+    # Trần đóng BHXH/BHYT tham chiếu mặc định 46.8 triệu (20 x 2.34 triệu mức tham chiếu)
+    bh_base_raw = gross_million if insurance_base_million is None else insurance_base_million
+    bhxh_bhyt_base = min(max(0.0, bh_base_raw), 46.8)
+    bhtn_base = min(max(0.0, bh_base_raw), 99.2)
+
+    emp_bhxh = bhxh_bhyt_base * 0.08
+    emp_bhyt = bhxh_bhyt_base * 0.015
+    emp_bhtn = bhtn_base * 0.01
+    emp_insurance = emp_bhxh + emp_bhyt + emp_bhtn
+
+    er_insurance = bhxh_bhyt_base * 0.205 + bhtn_base * 0.01  # 17.5% BHXH + 3% BHYT + 1% BHTN
+
+    total_deduction = (
+        personal_deduction_million
+        + max(0, dependents) * dependent_deduction_million
+        + emp_insurance
+        + max(0.0, exempt_allowance_million)
+    )
+    taxable_income = max(0.0, gross_million - total_deduction)
+
+    brackets = [
+        (5.0, 0.05),
+        (5.0, 0.10),
+        (8.0, 0.15),
+        (14.0, 0.20),
+        (20.0, 0.25),
+        (28.0, 0.30),
+        (float("inf"), 0.35),
+    ]
+    remaining = taxable_income
+    pit_tax = 0.0
+    for width, rate in brackets:
+        if remaining <= 0:
+            break
+        chunk = min(remaining, width)
+        pit_tax += chunk * rate
+        remaining -= chunk
+
+    net_million = max(0.0, gross_million - emp_insurance - pit_tax)
+    return {
+        "emp_insurance": emp_insurance,
+        "er_insurance": er_insurance,
+        "taxable_income": taxable_income,
+        "pit_tax": pit_tax,
+        "net_million": net_million,
+    }
+
+
+def calc_ebitda_interest_cap(
+    net_profit_before_tax_million: float,
+    net_interest_expense_million: float,
+    depreciation_million: float,
+    only_commercial_bank_loan: bool = False,
+) -> dict[str, Any]:
+    """Kiểm tra trần chi phí lãi vay 30% EBITDA theo NĐ 132/2020 & điểm mới NĐ 20/2025/NĐ-CP."""
+    ebitda = net_profit_before_tax_million + net_interest_expense_million + depreciation_million
+
+    if only_commercial_bank_loan:
+        return {
+            "subject_to_cap": False,
+            "ebitda": ebitda,
+            "cap_30pct": max(0.0, ebitda * 0.30),
+            "deductible": max(0.0, net_interest_expense_million),
+            "non_deductible": 0.0,
+            "note": (
+                "Theo điểm d Khoản 2 Điều 5 NĐ 132 (sửa bởi NĐ 20/2025/NĐ-CP), doanh nghiệp chỉ vay ngân hàng thương mại "
+                "(tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn) KHÔNG còn bị coi là có quan hệ liên kết → "
+                "được trừ toàn bộ chi phí lãi vay hợp lệ."
+            ),
+        }
+
+    cap_30 = max(0.0, ebitda * 0.30)
+    deductible = min(max(0.0, net_interest_expense_million), cap_30)
+    non_deductible = max(0.0, net_interest_expense_million - cap_30)
+    note = (
+        "Chi phí lãi vay thuần nằm trong ngưỡng 30% EBITDA → được trừ toàn bộ trong kỳ."
+        if non_deductible == 0
+        else (
+            f"Vượt trần 30% EBITDA là {non_deductible:,.1f} triệu đồng. Phần vượt không được trừ trong kỳ này "
+            "nhưng được kết chuyển sang các kỳ tính thuế tiếp theo (tối đa 5 năm liên tục)."
+        )
+    )
+    return {
+        "subject_to_cap": True,
+        "ebitda": ebitda,
+        "cap_30pct": cap_30,
+        "deductible": deductible,
+        "non_deductible": non_deductible,
+        "note": note,
+    }
+
+
+def generate_tax_calendar(ref_date: date | None = None, revenue_tier: str = "3-50ty") -> list[dict[str, Any]]:
+    """Sinh danh sách mốc nghĩa vụ thuế & BHXH sắp tới trong 120 ngày kể từ ref_date."""
+    today = ref_date or date.today()
+    year = today.year
+    is_monthly = revenue_tier == "tren-50ty"
+
+    events: list[dict[str, Any]] = []
+    for yr in (year, year + 1):
+        # Mốc quý: GTGT/TNCN quý & Tạm nộp TNDN quý
+        quarterly_deadlines = [
+            (date(yr, 1, 30), f"Tạm nộp TNDN Quý IV/{yr - 1} & Khai thuế Quý IV/{yr - 1}", "Thuế GTGT / TNDN / TNCN"),
+            (date(yr, 3, 31), f"Nộp BCTC & Quyết toán thuế TNDN, TNCN năm {yr - 1}", "Quyết toán năm"),
+            (date(yr, 4, 30), f"Tạm nộp TNDN Quý I/{yr} & Khai thuế Quý I/{yr}", "Thuế GTGT / TNDN / TNCN"),
+            (date(yr, 7, 30), f"Tạm nộp TNDN Quý II/{yr} & Khai thuế Quý II/{yr}", "Thuế GTGT / TNDN / TNCN"),
+            (date(yr, 10, 30), f"Tạm nộp TNDN Quý III/{yr} & Khai thuế Quý III/{yr}", "Thuế GTGT / TNDN / TNCN"),
+        ]
+        for d, title, cat in quarterly_deadlines:
+            events.append({"date": d, "title": title, "category": cat})
+
+        # Mốc hàng tháng: BHXH (cuối tháng) & nếu DN > 50 tỷ thì khai GTGT/TNCN ngày 20 hàng tháng
+        for m in range(1, 13):
+            if is_monthly:
+                prev_m = 12 if m == 1 else m - 1
+                prev_y = yr - 1 if m == 1 else yr
+                events.append(
+                    {
+                        "date": date(yr, m, 20),
+                        "title": f"Nộp tờ khai GTGT & TNCN tháng {prev_m:02d}/{prev_y}",
+                        "category": "Kê khai tháng (> 50 tỷ)",
+                    }
+                )
+            # Ngày cuối tháng cho BHXH
+            next_month = date(yr + 1, 1, 1) if m == 12 else date(yr, m + 1, 1)
+            month_end = next_month - timedelta(days=1)
+            events.append(
+                {
+                    "date": month_end,
+                    "title": f"Hạn đóng BHXH, BHYT, BHTN tháng {m:02d}/{yr}",
+                    "category": "Lao động & BHXH",
+                }
+            )
+
+    horizon = today + timedelta(days=120)
+    upcoming = [e for e in events if today <= e["date"] <= horizon]
+    upcoming.sort(key=lambda x: x["date"])
+    for e in upcoming:
+        e["days_left"] = (e["date"] - today).days
+    return upcoming
+
+
+def build_tax_calendar_ics(events: list[dict[str, Any]], company_name: str = "Kế toán Gil") -> bytes:
+    """Xuất danh sách lịch thuế sang định dạng chuẩn iCalendar (.ics)."""
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//KeToanGil//TaxCalendar//VN",
+        "CALSCALE:GREGORIAN",
+    ]
+    for idx, ev in enumerate(events, start=1):
+        d: date = ev["date"]
+        d_str = d.strftime("%Y%m%d")
+        d_end = (d + timedelta(days=1)).strftime("%Y%m%d")
+        summary = f"[Kế toán Gil] {ev['title']}"
+        desc = f"Đơn vị: {company_name} | Nhóm: {ev['category']}"
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                f"UID:ketoangil-{d_str}-{idx}@local",
+                f"DTSTART;VALUE=DATE:{d_str}",
+                f"DTEND;VALUE=DATE:{d_end}",
+                f"SUMMARY:{summary}",
+                f"DESCRIPTION:{desc}",
+                "END:VEVENT",
+            ]
+        )
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines).encode("utf-8")

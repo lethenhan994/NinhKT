@@ -1,21 +1,27 @@
 import ipaddress
 import re
 import socket
+import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any
 from urllib.parse import urlparse
 
 DEFAULT_FEEDS = [
     {
-        "name": "Báo Chính phủ — Chính sách mới",
-        "url": "https://xaydungchinhsach.chinhphu.vn/rss/chinh-sach-moi.rss",
+        "name": "Công báo Chính phủ — Văn bản mới ban hành",
+        "url": "https://congbao.chinhphu.vn/cac-van-ban-moi-ban-hanh.rss",
     },
     {
-        "name": "Báo Chính phủ — Kinh tế & Tài chính",
-        "url": "https://baochinhphu.vn/rss/kinh-te.rss",
+        "name": "VnExpress — Kinh doanh & Thuế",
+        "url": "https://vnexpress.net/rss/kinh-doanh.rss",
     },
     {
-        "name": "Báo Chính phủ — Tin mới nhất",
-        "url": "https://baochinhphu.vn/rss/home.rss",
+        "name": "VnExpress — Pháp luật",
+        "url": "https://vnexpress.net/rss/phap-luat.rss",
+    },
+    {
+        "name": "Tuổi Trẻ — Kinh doanh",
+        "url": "https://tuoitre.vn/rss/kinh-doanh.rss",
     },
 ]
 
@@ -60,7 +66,6 @@ def is_safe_public_url(url: str) -> tuple[bool, str]:
     if host in {"localhost", "127.0.0.1", "0.0.0.0", "::1"} or host.endswith(".local") or host.endswith(".internal"):
         return False, "Không cho phép truy cập địa chỉ mạng nội bộ."
 
-    # Kiểm tra nếu host là IP trực tiếp
     try:
         ip_obj = ipaddress.ip_address(host)
         if (
@@ -75,7 +80,6 @@ def is_safe_public_url(url: str) -> tuple[bool, str]:
     except ValueError:
         pass
 
-    # Phân giải DNS để chặn tên miền trỏ về IP nội bộ
     try:
         infos = socket.getaddrinfo(host, None)
         for info in infos:
@@ -103,6 +107,51 @@ def sanitize_link(url: str | None) -> str:
     return ""
 
 
+def _download_feed_bytes(feed_url: str, timeout: int) -> tuple[bytes, str]:
+    headers = {"User-Agent": "KeToanGil-RSS-Reader/2.2"}
+    try:
+        import requests
+
+        resp = requests.get(feed_url, headers=headers, timeout=timeout, allow_redirects=True)
+        resp.raise_for_status()
+        return resp.content, resp.url or feed_url
+    except ImportError:
+        req = urllib.request.Request(feed_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read(), resp.geturl() or feed_url
+
+
+def _parse_rss_entries(content: bytes) -> list[dict[str, str]]:
+    try:
+        import feedparser
+
+        parsed = feedparser.parse(content)
+        entries = []
+        for entry in parsed.entries:
+            entries.append(
+                {
+                    "title": entry.get("title", ""),
+                    "summary": entry.get("summary", entry.get("description", "")),
+                    "link": entry.get("link", ""),
+                    "published": entry.get("published", entry.get("updated", "")),
+                }
+            )
+        return entries
+    except ImportError:
+        root = ET.fromstring(content)
+        entries = []
+        for item in root.findall(".//item"):
+            entries.append(
+                {
+                    "title": (item.findtext("title") or ""),
+                    "summary": (item.findtext("description") or ""),
+                    "link": (item.findtext("link") or ""),
+                    "published": (item.findtext("pubDate") or ""),
+                }
+            )
+        return entries
+
+
 def fetch_rss_articles(
     feed_url: str,
     only_accounting: bool = True,
@@ -115,25 +164,21 @@ def fetch_rss_articles(
         return [], f"Đường dẫn RSS bị từ chối: {reason}"
 
     try:
-        import feedparser
-        import requests
-
-        headers = {"User-Agent": "KeToanGil-RSS-Reader/2.1"}
-        resp = requests.get(feed_url, headers=headers, timeout=timeout, allow_redirects=True)
-        resp.raise_for_status()
-        # Kiểm tra lại URL đích sau redirect
-        if resp.url and resp.url != feed_url:
-            ok_redir, reason_redir = is_safe_public_url(resp.url)
+        content, final_url = _download_feed_bytes(feed_url, timeout=timeout)
+        if final_url and final_url != feed_url:
+            ok_redir, reason_redir = is_safe_public_url(final_url)
             if not ok_redir:
                 return [], f"Đường dẫn chuyển hướng không hợp lệ: {reason_redir}"
 
-        parsed = feedparser.parse(resp.content)
+        raw_entries = _parse_rss_entries(content)
         items = []
-        for entry in parsed.entries:
+        for entry in raw_entries:
             title = _strip_html(entry.get("title", ""))
-            summary = _strip_html(entry.get("summary", entry.get("description", "")))
+            summary = _strip_html(entry.get("summary", ""))
+            if not title and summary:
+                title = summary[:180].strip()
             link = sanitize_link(entry.get("link", ""))
-            published = entry.get("published", entry.get("updated", ""))
+            published = entry.get("published", "")
 
             if only_accounting:
                 blob = f"{title} {summary}".lower()
