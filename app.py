@@ -1,5 +1,6 @@
 import csv
 import html
+import importlib
 import io
 import json
 import os
@@ -40,14 +41,17 @@ from services.calculators import (
 from services.daily_playbooks import PLAYBOOK_DOMAINS, search_playbooks
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
-from services.search_utils import (
-    build_official_fulltext_links,
-    get_effective_status,
-    parse_vn_date,
-    regulation_matches_query,
-    strip_accents,
-    truncate_clean,
-)
+from services import search_utils as _search_utils
+
+if not hasattr(_search_utils, "build_official_fulltext_links") or not hasattr(_search_utils, "truncate_clean"):
+    _search_utils = importlib.reload(_search_utils)
+
+build_official_fulltext_links = _search_utils.build_official_fulltext_links
+get_effective_status = _search_utils.get_effective_status
+parse_vn_date = _search_utils.parse_vn_date
+regulation_matches_query = _search_utils.regulation_matches_query
+strip_accents = _search_utils.strip_accents
+truncate_clean = _search_utils.truncate_clean
 from services.storage import (
     CATEGORY_LABELS,
     AppStorage,
