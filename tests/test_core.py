@@ -18,6 +18,7 @@ from services.accounting_addons import (
 from services.ai_helper import answer_question_offline
 from services.auto_sync import article_to_regulation, extract_doc_code, is_relevant_policy_article
 from services.calculators import (
+    build_annual_reports_ics,
     build_tax_calendar_ics,
     calc_cit,
     calc_ebitda_interest_cap,
@@ -25,6 +26,7 @@ from services.calculators import (
     calc_late_payment_and_penalty,
     calc_pit_and_insurance,
     check_vat_deduction,
+    generate_annual_company_reports,
     generate_tax_calendar,
 )
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
@@ -131,6 +133,18 @@ class TestCoreServices(unittest.TestCase):
         ics = build_tax_calendar_ics(events, company_name="Test Co").decode("utf-8")
         self.assertIn("BEGIN:VCALENDAR", ics)
         self.assertIn("BEGIN:VEVENT", ics)
+
+        # Lịch báo cáo cả năm (12 tháng) theo 3 nhóm hồ sơ
+        rep_q = generate_annual_company_reports(2026, {"regime": "tt99", "revenueTier": "3-50ty"})
+        rep_m = generate_annual_company_reports(2026, {"regime": "tt99", "revenueTier": "tren-50ty"})
+        rep_hkd = generate_annual_company_reports(2026, {"regime": "hkd", "revenueTier": "duoi-3ty"})
+        self.assertGreaterEqual(len(rep_q), 25)
+        self.assertGreater(len(rep_m), len(rep_q))
+        self.assertTrue(any("05/QTT-TNCN" in r["form_code"] for r in rep_q))
+        self.assertTrue(any("01/PLI" in r["form_code"] for r in rep_q))
+        self.assertTrue(any("01/CNKD" in r["form_code"] for r in rep_hkd))
+        annual_ics = build_annual_reports_ics(rep_q, "Test Co").decode("utf-8")
+        self.assertIn("BEGIN:VCALENDAR", annual_ics)
 
     def test_auto_sync_helpers(self):
         self.assertEqual(extract_doc_code("Thông tư số 38/2025/TT-NHNN về kiểm soát nội bộ"), "38/2025/TT-NHNN")

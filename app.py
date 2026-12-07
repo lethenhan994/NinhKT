@@ -26,6 +26,7 @@ from services.auto_sync import article_to_regulation, sync_all_feeds_into_regula
 from services.calculators import (
     FCT_INDUSTRY_RATES,
     TT200_TO_TT99_MAPPING,
+    build_annual_reports_ics,
     build_tax_calendar_ics,
     calc_cit,
     calc_ebitda_interest_cap,
@@ -33,6 +34,7 @@ from services.calculators import (
     calc_late_payment_and_penalty,
     calc_pit_and_insurance,
     check_vat_deduction,
+    generate_annual_company_reports,
     generate_tax_calendar,
 )
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
@@ -623,6 +625,7 @@ def load_company_scoped_state(company_id: str) -> None:
     st.session_state.checked_tasks = storage.load_company_state(company_id, "checked_tasks", {})
     st.session_state.custom_tasks = storage.load_company_state(company_id, "custom_tasks", [])
     st.session_state.notes = storage.load_company_state(company_id, "notes", {})
+    st.session_state.submitted_reports = storage.load_company_state(company_id, "submitted_reports", {})
 
 
 # =========================================================================
@@ -694,6 +697,13 @@ def on_toggle_task(task_id: str, widget_key: str) -> None:
 def on_change_note(reg_id: str, widget_key: str) -> None:
     st.session_state.notes[reg_id] = st.session_state.get(widget_key, "")
     storage.save_company_state(st.session_state.active_company_id, "notes", st.session_state.notes)
+
+
+def on_toggle_report(report_id: str, widget_key: str) -> None:
+    st.session_state.submitted_reports[report_id] = bool(st.session_state.get(widget_key, False))
+    storage.save_company_state(
+        st.session_state.active_company_id, "submitted_reports", st.session_state.submitted_reports
+    )
 
 
 def build_csv_bytes() -> bytes:
@@ -1651,9 +1661,142 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         use_container_width=True,
     )
 
-    tab_cal, tab_health, tab_chk, tab_tpl, tab_tl = st.tabs(
-        ["Lịch thuế 120 ngày", "Chẩn đoán rủi ro thuế", "Danh mục kiểm soát", "Biểu mẫu nội bộ", "Dòng thời gian hiệu lực"]
+    tab_annual, tab_cal, tab_health, tab_chk, tab_tpl, tab_tl = st.tabs(
+        [
+            "Lịch báo cáo cả năm (12 tháng)",
+            "Sắp đến hạn (120 ngày)",
+            "Chẩn đoán rủi ro thuế",
+            "Danh mục kiểm soát",
+            "Biểu mẫu nội bộ",
+            "Dòng thời gian hiệu lực",
+        ]
     )
+
+    with tab_annual:
+        if "submitted_reports" not in st.session_state:
+            st.session_state.submitted_reports = storage.load_company_state(profile["id"], "submitted_reports", {})
+
+        y_col, m_col, g_col, mode_col = st.columns([0.9, 1.1, 1.3, 1.4])
+        cur_year = date.today().year
+        year_opts = sorted({2025, 2026, 2027, cur_year})
+        sel_year = y_col.selectbox(
+            "Năm báo cáo",
+            options=year_opts,
+            index=year_opts.index(cur_year),
+        )
+        annual_reports = generate_annual_company_reports(sel_year, profile)
+        rep_cats = ["Tất cả nhóm"] + sorted({r["category"] for r in annual_reports})
+
+        sel_month = m_col.selectbox(
+            "Lọc theo tháng",
+            options=[0] + list(range(1, 13)),
+            format_func=lambda m: "Cả 12 tháng" if m == 0 else f"Tháng {m:02d}",
+        )
+        sel_cat = g_col.selectbox("Nhóm báo cáo", options=rep_cats)
+        rep_view = mode_col.radio(
+            "Hiển thị",
+            ["Bảng tổng hợp", "Tick theo dõi đã nộp"],
+            horizontal=True,
+        )
+
+        filtered_reps = [
+            r
+            for r in annual_reports
+            if (sel_month == 0 or r["month"] == sel_month)
+            and (sel_cat == "Tất cả nhóm" or r["category"] == sel_cat)
+        ]
+
+        total_yr = len(annual_reports)
+        done_yr = sum(1 for r in annual_reports if st.session_state.submitted_reports.get(r["id"]))
+        due_30 = sum(
+            1
+            for r in annual_reports
+            if 0 <= (r["deadline"] - date.today()).days <= 30
+            and not st.session_state.submitted_reports.get(r["id"])
+        )
+        pct_yr = round(done_yr / total_yr * 100) if total_yr else 0
+
+        st.markdown(
+            f"""
+            <div class="gil-kpi-strip">
+              <div class="gil-kpi-cell">
+                <div class="gil-kpi-lbl">Tổng báo cáo năm {sel_year}</div>
+                <div class="gil-kpi-num">{total_yr}</div>
+                <div class="gil-kpi-meta">{esc(REGIME_LABELS[profile['regime']])}</div>
+              </div>
+              <div class="gil-kpi-cell">
+                <div class="gil-kpi-lbl">Đã đánh dấu nộp</div>
+                <div class="gil-kpi-num" style="color:#0F766E;">{done_yr}/{total_yr}</div>
+                <div class="gil-kpi-meta">Hoàn thành {pct_yr}%</div>
+              </div>
+              <div class="gil-kpi-cell">
+                <div class="gil-kpi-lbl">Sắp hạn (30 ngày)</div>
+                <div class="gil-kpi-num" style="color:#9F1239;">{due_30}</div>
+                <div class="gil-kpi-meta">Chưa đánh dấu nộp</div>
+              </div>
+              <div class="gil-kpi-cell">
+                <div class="gil-kpi-lbl">Kỳ kê khai GTGT</div>
+                <div class="gil-kpi-num">{'Tháng' if profile['revenueTier'] == 'tren-50ty' else 'Quý'}</div>
+                <div class="gil-kpi-meta">{esc(REVENUE_LABELS[profile['revenueTier']])}</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        ex1, ex2 = st.columns(2)
+        ex1.download_button(
+            f"Tải trọn lịch báo cáo năm {sel_year} (.ics)",
+            data=build_annual_reports_ics(annual_reports, company_name=profile["companyName"]),
+            file_name=f"KeToanGil_LichBaoCao_{sel_year}.ics",
+            mime="text/calendar",
+            type="primary",
+            use_container_width=True,
+        )
+        annual_df = pd.DataFrame(
+            [
+                {
+                    "Tháng": f"Tháng {r['month']:02d}",
+                    "Hạn chót": r["deadline"].strftime("%d/%m/%Y"),
+                    "Tên báo cáo / Nghĩa vụ": r["name"],
+                    "Mã mẫu biểu": r["form_code"],
+                    "Cơ quan nhận": r["authority"],
+                    "Căn cứ pháp lý": r["law"],
+                    "Trạng thái": "Đã nộp" if st.session_state.submitted_reports.get(r["id"]) else "Chưa nộp",
+                    "Lưu ý": r["note"],
+                }
+                for r in filtered_reps
+            ]
+        )
+        ex2.download_button(
+            f"Xuất bảng lịch báo cáo năm {sel_year} (CSV)",
+            data=("\ufeff" + annual_df.to_csv(index=False)).encode("utf-8"),
+            file_name=f"KeToanGil_LichBaoCao_{sel_year}.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+
+        if not filtered_reps:
+            st.info("Không có báo cáo nào trong khoảng lọc này.")
+        elif rep_view == "Bảng tổng hợp":
+            st.dataframe(annual_df, use_container_width=True, hide_index=True)
+        else:
+            for r in filtered_reps:
+                rk = f"repchk_{profile['id']}_{r['id']}"
+                st.checkbox(
+                    f"[{r['deadline'].strftime('%d/%m/%Y')}]  {r['name']} — Mẫu: {r['form_code']} ({r['authority']})",
+                    value=bool(st.session_state.submitted_reports.get(r["id"])),
+                    key=rk,
+                    on_change=on_toggle_report,
+                    args=(r["id"], rk),
+                )
+
+        st.markdown(
+            '<div class="gil-note-box"><strong>Báo cáo theo từng lần phát sinh (không cố định theo tháng):</strong> '
+            'Thuế Nhà thầu nước ngoài (<code>01/NTNN</code> — nộp trong 10 ngày kể từ ngày phát sinh thanh toán hoặc ngày 20 tháng sau nếu khai tháng); '
+            'Thay đổi thông tin đăng ký thuế/đăng ký kinh doanh (trong 10 ngày làm việc kể từ ngày thay đổi).</div>',
+            unsafe_allow_html=True,
+        )
 
     with tab_cal:
         for ev in cal_events:

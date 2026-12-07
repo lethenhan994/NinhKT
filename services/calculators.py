@@ -349,3 +349,276 @@ def build_tax_calendar_ics(events: list[dict[str, Any]], company_name: str = "K�
         )
     lines.append("END:VCALENDAR")
     return "\r\n".join(lines).encode("utf-8")
+
+
+def _month_end(year: int, month: int) -> date:
+    next_m = date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+    return next_m - timedelta(days=1)
+
+
+def generate_annual_company_reports(
+    year: int,
+    profile: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Sinh trọn bộ lịch báo cáo 12 tháng của 1 công ty / hộ kinh doanh theo quy định hiện hành."""
+    regime = profile.get("regime", "tt99")
+    rev_tier = profile.get("revenueTier", "3-50ty")
+    is_monthly = rev_tier == "tren-50ty"
+    reports: list[dict[str, Any]] = []
+
+    def add_rep(
+        slug: str,
+        deadline: date,
+        name: str,
+        form_code: str,
+        authority: str,
+        law: str,
+        category: str,
+        note: str = "",
+    ) -> None:
+        reports.append(
+            {
+                "id": f"rep-{year}-{deadline.month:02d}-{slug}",
+                "month": deadline.month,
+                "deadline": deadline,
+                "name": name,
+                "form_code": form_code,
+                "authority": authority,
+                "law": law,
+                "category": category,
+                "note": note,
+            }
+        )
+
+    if regime == "hkd":
+        # Lịch báo cáo dành riêng cho Hộ kinh doanh nộp thuế kê khai
+        quarter_deadlines = [
+            (1, f"Quý IV/{year - 1}", date(year, 1, 31)),
+            (4, f"Quý I/{year}", date(year, 4, 30)),
+            (7, f"Quý II/{year}", date(year, 7, 31)),
+            (10, f"Quý III/{year}", date(year, 10, 31)),
+        ]
+        for idx, (_, q_lbl, d_due) in enumerate(quarter_deadlines, start=1):
+            add_rep(
+                f"hkd-q{idx}",
+                d_due,
+                f"Tờ khai thuế Hộ kinh doanh {q_lbl} kèm Phụ lục bảng kê hoạt động",
+                "01/CNKD & 01-2/BK-HĐKD",
+                "Cơ quan Thuế quản lý trực tiếp",
+                "TT 40/2021 & Luật QLT",
+                "Thuế HKD",
+                "Đối chiếu doanh thu bán qua sàn đã bị khấu trừ nộp thay theo NĐ 117/2025 để tránh nộp trùng.",
+            )
+
+        for m in range(1, 13):
+            add_rep(
+                f"hkd-tmdt-m{m:02d}",
+                _month_end(year, m),
+                f"Đối chiếu chứng từ khấu trừ thuế sàn TMĐT & cập nhật bộ 7 sổ S1–S7 tháng {m:02d}/{year}",
+                "S1-HKD đến S7-HKD",
+                "Lưu tại Hộ kinh doanh",
+                "TT 88/2021 & NĐ 117/2025",
+                "Sổ sách & TMĐT",
+                "Lưu trữ chứng từ khấu trừ từ Shopee/TikTok/Lazada; kiểm tra ngưỡng doanh thu ≥ 1 tỷ/năm dùng HĐĐT máy tính tiền (TT 32/2025).",
+            )
+            add_rep(
+                f"hkd-bhxh-m{m:02d}",
+                _month_end(year, m),
+                f"Đóng BHXH bắt buộc cho Chủ hộ kinh doanh có ĐKKD tháng {m:02d}/{year}",
+                "Hồ sơ thu BHXH",
+                "Cơ quan BHXH quận/huyện",
+                "Luật BHXH 41/2024/QH15",
+                "Lao động & BHXH",
+                "Áp dụng bắt buộc từ 01/07/2025 đối với chủ hộ kinh doanh có đăng ký kinh doanh.",
+            )
+    else:
+        bctc_law = "Thông tư 99/2025/TT-BTC" if regime == "tt99" else "Thông tư 133/2016/TT-BTC"
+        bctc_forms = "B01-DN, B02-DN, B03-DN, B09-DN" if regime == "tt99" else "B01a/b-DNN, B02-DNN, B09-DNN"
+
+        # 1. Các báo cáo định kỳ đầu năm (Tháng 01)
+        add_rep(
+            "atvsld",
+            date(year, 1, 10),
+            f"Báo cáo công tác An toàn, vệ sinh lao động (ATVSLĐ) năm {year - 1}",
+            "Phụ lục II (TT 07/2016)",
+            "Sở Nội vụ / Sở Y tế (tỉnh/TP)",
+            "Thông tư 07/2016/TT-BLĐTBXH",
+            "Lao động & BHXH",
+            "Bắt buộc với doanh nghiệp có sử dụng người lao động.",
+        )
+        add_rep(
+            "bhtn",
+            date(year, 1, 15),
+            f"Báo cáo tình hình tham gia Bảo hiểm thất nghiệp năm {year - 1}",
+            "Mẫu số 33 (TT 28/2015)",
+            "Sở Nội vụ địa phương",
+            "Thông tư 28/2015/TT-BLĐTBXH",
+            "Lao động & BHXH",
+            "Nộp định kỳ hàng năm trước ngày 15/01.",
+        )
+        add_rep(
+            "mon-bai-note",
+            date(year, 1, 30),
+            f"Rà soát nghĩa vụ Lệ phí môn bài năm {year} (đối chiếu lộ trình miễn/bãi bỏ)",
+            "01/LPMB (nếu phát sinh)",
+            "Cơ quan Thuế quản lý",
+            "NQ 198/2025/QH15 & NĐ 139/2016",
+            "Thuế định kỳ",
+            "Từ 01/01/2026 chấm dứt thu, nộp lệ phí môn bài theo Nghị quyết 198/2025/QH15; chỉ cần rà soát nếu còn nợ kỳ trước 2026.",
+        )
+
+        # 2. Tạm nộp thuế TNDN 4 quý
+        cit_quarters = [
+            ("q4-prev", date(year, 1, 30), f"Tạm nộp thuế TNDN Quý IV/{year - 1} (đảm bảo tổng 4 quý ≥ 80% quyết toán năm {year - 1})"),
+            ("q1", date(year, 4, 30), f"Tạm nộp thuế TNDN Quý I/{year}"),
+            ("q2", date(year, 7, 30), f"Tạm nộp thuế TNDN Quý II/{year}"),
+            ("q3", date(year, 10, 30), f"Tạm nộp thuế TNDN Quý III/{year}"),
+        ]
+        for slug, d_due, title in cit_quarters:
+            add_rep(
+                f"cit-{slug}",
+                d_due,
+                title,
+                "Giấy nộp tiền NSNN",
+                "Kho bạc / Cổng Thuế điện tử",
+                "NĐ 91/2022 & Luật 67/2025",
+                "Thuế TNDN",
+                "Không phải nộp tờ khai quý nhưng phải tự tính và nộp tiền đúng hạn để tránh tiền chậm nộp.",
+            )
+
+        # 3. Tờ khai GTGT & TNCN theo tháng (> 50 tỷ) hoặc theo quý (<= 50 tỷ)
+        if is_monthly:
+            for m in range(1, 13):
+                prev_m = 12 if m == 1 else m - 1
+                prev_y = year - 1 if m == 1 else year
+                add_rep(
+                    f"vat-pit-m{m:02d}",
+                    date(year, m, 20),
+                    f"Tờ khai thuế GTGT & TNCN khấu trừ tháng {prev_m:02d}/{prev_y}",
+                    "01/GTGT & 05/KK-TNCN",
+                    "Cơ quan Thuế (HTKK / eTax)",
+                    "Luật QLT 38/2019 & TT 80/2021",
+                    "Thuế GTGT / TNCN",
+                    "Áp dụng khai theo tháng đối với doanh nghiệp có tổng doanh thu năm trước > 50 tỷ đồng.",
+                )
+        else:
+            q_tax = [
+                ("q4-prev", date(year, 1, 31), f"Tờ khai thuế GTGT & TNCN khấu trừ Quý IV/{year - 1}"),
+                ("q1", date(year, 4, 30), f"Tờ khai thuế GTGT & TNCN khấu trừ Quý I/{year}"),
+                ("q2", date(year, 7, 31), f"Tờ khai thuế GTGT & TNCN khấu trừ Quý II/{year}"),
+                ("q3", date(year, 10, 31), f"Tờ khai thuế GTGT & TNCN khấu trừ Quý III/{year}"),
+            ]
+            for slug, d_due, title in q_tax:
+                add_rep(
+                    f"vat-pit-{slug}",
+                    d_due,
+                    title,
+                    "01/GTGT & 05/KK-TNCN",
+                    "Cơ quan Thuế (HTKK / eTax)",
+                    "Luật QLT 38/2019 & TT 80/2021",
+                    "Thuế GTGT / TNCN",
+                    "Khai theo quý (doanh thu ≤ 50 tỷ/năm). Tờ khai TNCN chỉ nộp nếu phát sinh khấu trừ thuế TNCN trong quý.",
+                )
+
+        # 4. Bộ Báo cáo Quyết toán năm (Tháng 03 — chậm nhất 31/03)
+        add_rep(
+            "bctc",
+            date(year, 3, 31),
+            f"Báo cáo tài chính năm {year - 1} (kèm Báo cáo kiểm toán nếu thuộc diện bắt buộc)",
+            bctc_forms,
+            "Cơ quan Thuế, Thống kê & Sở Tài chính/ĐKKD",
+            bctc_law,
+            "Quyết toán năm",
+            "DN FDI, công ty đại chúng, tổ chức tín dụng bắt buộc đính kèm Báo cáo kiểm toán độc lập.",
+        )
+        add_rep(
+            "qt-tndn",
+            date(year, 3, 31),
+            f"Tờ khai Quyết toán thuế TNDN năm {year - 1} & Phụ lục Giao dịch liên kết (nếu có)",
+            "03/TNDN & Phụ lục GDLK",
+            "Cơ quan Thuế (eTax)",
+            "TT 80/2021, Luật 67/2025 & NĐ 20/2025",
+            "Quyết toán năm",
+            "Lưu ý NĐ 20/2025 loại trừ vay ngân hàng thương mại thông thường khỏi quan hệ liên kết.",
+        )
+        add_rep(
+            "qt-tncn",
+            date(year, 3, 31),
+            f"Tờ khai Quyết toán thuế TNCN năm {year - 1} (tổ chức chi trả thu nhập)",
+            "05/QTT-TNCN",
+            "Cơ quan Thuế (eTax)",
+            "TT 80/2021 & TT 86/2024",
+            "Quyết toán năm",
+            "Đảm bảo 100% nhân viên và người phụ thuộc đã đồng bộ CCCD 12 số theo TT 86/2024/TT-BTC.",
+        )
+
+        # 5. Báo cáo Thống kê & Báo cáo Lao động 6 tháng / cả năm
+        add_rep(
+            "thong-ke",
+            date(year, 4, 30),
+            f"Phiếu điều tra / Báo cáo Thống kê doanh nghiệp năm {year - 1}",
+            "Phiếu ĐTDN (Cổng Thống kê)",
+            "Cục Thống kê tỉnh/TP",
+            "Luật Thống kê & Phương án ĐTDN",
+            "Thống kê",
+            "Kiểm tra thông báo/lịch thu thập cụ thể của Cục Thống kê địa phương (thường tháng 4–5).",
+        )
+        add_rep(
+            "ld-6thang",
+            date(year, 6, 5),
+            f"Báo cáo tình hình sử dụng lao động 6 tháng đầu năm {year}",
+            "Mẫu 01/PLI (NĐ 145/2020)",
+            "Sở Nội vụ / Cổng DVC Quốc gia",
+            "Nghị định 145/2020/NĐ-CP",
+            "Lao động & BHXH",
+            "Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia trước ngày 05/06 hàng năm.",
+        )
+        add_rep(
+            "ld-canam",
+            date(year, 12, 5),
+            f"Báo cáo tình hình sử dụng lao động cả năm {year}",
+            "Mẫu 01/PLI (NĐ 145/2020)",
+            "Sở Nội vụ / Cổng DVC Quốc gia",
+            "Nghị định 145/2020/NĐ-CP",
+            "Lao động & BHXH",
+            "Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia trước ngày 05/12 hàng năm.",
+        )
+        add_rep(
+            "khoa-so-nam",
+            date(year, 12, 25),
+            f"Rà soát khóa sổ năm {year}: công nợ, kiểm kê kho, hóa đơn ≥ 5 triệu & chuẩn hóa TT 99/2025",
+            "Biên bản kiểm kê & đối chiếu",
+            "Nội bộ doanh nghiệp",
+            "TT 99/2025 & NĐ 181/2025",
+            "Kiểm soát nội bộ",
+            "Rà soát chứng từ không dùng tiền mặt, trích trước chi phí hợp lý và đối chiếu tổng tạm nộp TNDN.",
+        )
+
+        # 6. BHXH & Kinh phí công đoàn hàng tháng
+        for m in range(1, 13):
+            add_rep(
+                f"bhxh-m{m:02d}",
+                _month_end(year, m),
+                f"Đóng BHXH, BHYT, BHTN & Kinh phí Công đoàn (2%) tháng {m:02d}/{year}",
+                "Bảng kê nộp BHXH & KPCĐ",
+                "Cơ quan BHXH & Liên đoàn LĐ",
+                "Luật BHXH 41/2024/QH15",
+                "Lao động & BHXH",
+                "Luật BHXH 41/2024 mở rộng đối tượng đóng bắt buộc (Giám đốc không hưởng lương, part-time) và nới hạn đóng thêm 1 tháng.",
+            )
+
+    reports.sort(key=lambda r: (r["deadline"], r["name"]))
+    return reports
+
+
+def build_annual_reports_ics(reports: list[dict[str, Any]], company_name: str = "Kế toán Gil") -> bytes:
+    """Xuất toàn bộ lịch báo cáo cả năm sang file .ics."""
+    events = [
+        {
+            "date": r["deadline"],
+            "title": f"{r['name']} ({r['form_code']})",
+            "category": f"{r['category']} · Nơi nộp: {r['authority']}",
+        }
+        for r in reports
+    ]
+    return build_tax_calendar_ics(events, company_name=company_name)
