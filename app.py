@@ -594,7 +594,12 @@ DATA_DIR = Path(__file__).parent / "data"
 SEED_FILE = DATA_DIR / "regulations.json"
 DB_FILE = DATA_DIR / "ketoan_gil.db"
 
-storage = AppStorage(db_path=DB_FILE, seed_json_path=SEED_FILE)
+@st.cache_resource
+def get_storage() -> AppStorage:
+    return AppStorage(db_path=DB_FILE, seed_json_path=SEED_FILE)
+
+
+storage = get_storage()
 
 BUSINESS_TYPE_LABELS = {
     "thuong-mai": "Thương mại & Dịch vụ",
