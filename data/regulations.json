@@ -1,5 +1,47 @@
 [
   {
+    "id": "doc-d892334d33",
+    "code": "TIN-12062026-385",
+    "title": "Thịt bò giả được bỏ sỉ cho doanh nghiệp, tuồn vào quán ăn ở TP.HCM",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/06/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Hơn 18 tấn thịt bò giả làm từ thịt heo nái, huyết heo và hóa chất được sản xuất rồi bán cho nhiều đầu mối tại TP.HCM. Từ các công ty, hộ kinh doanh, số thịt này tiếp tục được đưa đến những quán ăn và khách hàng như thế nào?",
+    "highlights": [
+      "Hơn 18 tấn thịt bò giả làm từ thịt heo nái, huyết heo và hóa chất được sản xuất rồi bán cho nhiều đầu mối tại TP.HCM. Từ các công ty, hộ kinh doanh, số thịt này tiếp tục được đưa đến những quán ăn và khách hàng như thế nào?"
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-d892334d33-1",
+        "text": "Rà soát nội dung mới: Thịt bò giả được bỏ sỉ cho doanh nghiệp, tuồn vào quán ăn ở TP.HCM"
+      }
+    ],
+    "keywords": [
+      "tin-12062026-385",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/thit-bo-gia-duoc-bo-si-cho-doanh-nghiep-tuon-vao-quan-an-o-tphcm-100261205132548614.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-569404332d",
     "code": "TIN-01122026-315",
     "title": "Hợp nhất Nghị định Quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
