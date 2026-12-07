@@ -42,12 +42,15 @@ from services.daily_playbooks import PLAYBOOK_DOMAINS, search_playbooks
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
 from services import decision_trees as _dt
+from services import notifier as _notifier
 from services import search_utils as _search_utils
 
 if not hasattr(_search_utils, "build_official_fulltext_links") or not hasattr(_search_utils, "truncate_clean"):
     _search_utils = importlib.reload(_search_utils)
 if not hasattr(_dt, "decide_expense_approval"):
     _dt = importlib.reload(_dt)
+if not hasattr(_notifier, "send_telegram_visit_alert_async"):
+    _notifier = importlib.reload(_notifier)
 
 decide_expense_approval = _dt.decide_expense_approval
 decide_hr_payroll_tax = _dt.decide_hr_payroll_tax
@@ -672,6 +675,28 @@ if "rss_cache" not in st.session_state:
 
 if "invoice_audit_df" not in st.session_state:
     st.session_state.invoice_audit_df = None
+
+if "visit_notified" not in st.session_state:
+    st.session_state.visit_notified = True
+    visit_count = int(storage.load_state("visit_counter", 0) or 0) + 1
+    storage.save_state("visit_counter", visit_count)
+    tg_token, tg_chat = _notifier.resolve_telegram_credentials(st.secrets)
+    if tg_token and tg_chat:
+        ua_str = ""
+        ref_str = ""
+        try:
+            hdrs = st.context.headers
+            ua_str = hdrs.get("User-Agent", "") or hdrs.get("user-agent", "")
+            ref_str = hdrs.get("Referer", "") or hdrs.get("referer", "")
+        except Exception:
+            pass
+        _notifier.send_telegram_visit_alert_async(
+            bot_token=tg_token,
+            chat_id=tg_chat,
+            visit_number=visit_count,
+            user_agent=ua_str,
+            referer=ref_str,
+        )
 
 if "chat_messages" not in st.session_state:
     total_docs = len(st.session_state.regulations)

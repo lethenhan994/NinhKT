@@ -38,6 +38,7 @@ from services.decision_trees import (
     parse_fulltext_articles,
 )
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
+from services.notifier import build_visit_message, parse_device_info, send_telegram_visit_alert_async
 from services.rss_fetcher import is_safe_public_url, sanitize_link
 from services.search_utils import (
     build_official_fulltext_links,
@@ -288,6 +289,16 @@ class TestCoreServices(unittest.TestCase):
             store = AppStorage(db_path=Path(tmp) / "ft.db", seed_json_path=SEED_PATH)
             store.save_fulltext("gtgt2025", sample_ft)
             self.assertEqual(store.load_fulltext("gtgt2025"), sample_ft)
+
+    def test_telegram_notifier_helpers(self):
+        self.assertIn("iPhone", parse_device_info("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari/604.1"))
+        self.assertIn("Windows", parse_device_info("Mozilla/5.0 (Windows NT 10.0) Chrome/130.0 Safari/537.36"))
+        msg = build_visit_message(visit_number=7, user_agent="Mozilla/5.0 (iPhone) Safari/604.1", referer="https://zalo.me")
+        self.assertIn("#7", msg)
+        self.assertIn("iPhone", msg)
+        self.assertIn("https://zalo.me", msg)
+        # Khi không có token -> trả về False an toàn, không lỗi
+        self.assertFalse(send_telegram_visit_alert_async("", "", 1))
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:
