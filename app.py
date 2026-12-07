@@ -1676,7 +1676,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         if "submitted_reports" not in st.session_state:
             st.session_state.submitted_reports = storage.load_company_state(profile["id"], "submitted_reports", {})
 
-        y_col, m_col, g_col, mode_col = st.columns([0.9, 1.1, 1.3, 1.4])
+        y_col, m_col, g_col, d_col = st.columns([0.8, 1.0, 1.2, 1.4])
         cur_year = date.today().year
         year_opts = sorted({2025, 2026, 2027, cur_year})
         sel_year = y_col.selectbox(
@@ -1686,6 +1686,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         )
         annual_reports = generate_annual_company_reports(sel_year, profile)
         rep_cats = ["Tất cả nhóm"] + sorted({r["category"] for r in annual_reports})
+        rep_depts = ["Tất cả bộ phận"] + sorted({r["department"] for r in annual_reports})
 
         sel_month = m_col.selectbox(
             "Lọc theo tháng",
@@ -1693,7 +1694,8 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
             format_func=lambda m: "Cả 12 tháng" if m == 0 else f"Tháng {m:02d}",
         )
         sel_cat = g_col.selectbox("Nhóm báo cáo", options=rep_cats)
-        rep_view = mode_col.radio(
+        sel_dept = d_col.selectbox("Bộ phận phụ trách", options=rep_depts)
+        rep_view = st.radio(
             "Hiển thị",
             ["Bảng tổng hợp", "Tick theo dõi đã nộp"],
             horizontal=True,
@@ -1704,6 +1706,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
             for r in annual_reports
             if (sel_month == 0 or r["month"] == sel_month)
             and (sel_cat == "Tất cả nhóm" or r["category"] == sel_cat)
+            and (sel_dept == "Tất cả bộ phận" or r["department"] == sel_dept)
         ]
 
         total_yr = len(annual_reports)
@@ -1759,6 +1762,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
                     "Tháng": f"Tháng {r['month']:02d}",
                     "Hạn chót": r["deadline"].strftime("%d/%m/%Y"),
                     "Tên báo cáo / Nghĩa vụ": r["name"],
+                    "Bộ phận phụ trách": r["department"],
                     "Mã mẫu biểu": r["form_code"],
                     "Cơ quan nhận": r["authority"],
                     "Căn cứ pháp lý": r["law"],
@@ -1784,7 +1788,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
             for r in filtered_reps:
                 rk = f"repchk_{profile['id']}_{r['id']}"
                 st.checkbox(
-                    f"[{r['deadline'].strftime('%d/%m/%Y')}]  {r['name']} — Mẫu: {r['form_code']} ({r['authority']})",
+                    f"[{r['deadline'].strftime('%d/%m/%Y')}]  {r['name']} — Phụ trách: {r['department']} · Mẫu: {r['form_code']}",
                     value=bool(st.session_state.submitted_reports.get(r["id"])),
                     key=rk,
                     on_change=on_toggle_report,

@@ -142,6 +142,7 @@ class TestCoreServices(unittest.TestCase):
         self.assertGreater(len(rep_m), len(rep_q))
         self.assertTrue(any("05/QTT-TNCN" in r["form_code"] for r in rep_q))
         self.assertTrue(any("01/PLI" in r["form_code"] for r in rep_q))
+        self.assertTrue(all(r.get("department") for r in rep_q))
         self.assertTrue(any("01/CNKD" in r["form_code"] for r in rep_hkd))
         annual_ics = build_annual_reports_ics(rep_q, "Test Co").decode("utf-8")
         self.assertIn("BEGIN:VCALENDAR", annual_ics)
