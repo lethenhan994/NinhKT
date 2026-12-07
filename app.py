@@ -37,9 +37,17 @@ from services.calculators import (
     generate_annual_company_reports,
     generate_tax_calendar,
 )
+from services.daily_playbooks import PLAYBOOK_DOMAINS, search_playbooks
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
-from services.search_utils import get_effective_status, parse_vn_date, regulation_matches_query, strip_accents
+from services.search_utils import (
+    build_official_fulltext_links,
+    get_effective_status,
+    parse_vn_date,
+    regulation_matches_query,
+    strip_accents,
+    truncate_clean,
+)
 from services.storage import (
     CATEGORY_LABELS,
     AppStorage,
@@ -827,6 +835,7 @@ with st.sidebar:
     nav_page = st.radio(
         "Danh mục",
         [
+            "Tác nghiệp hàng ngày",
             "Văn bản pháp luật",
             "Đối chiếu & Liên kết",
             "Công cụ & Quét hóa đơn",
@@ -921,9 +930,88 @@ distinct_cats = len({r.get("category") for r in regs if r.get("category")})
 pct_done = round(done_tasks / len(all_tasks) * 100) if all_tasks else 0
 
 # -------------------------------------------------------------------------
+# VIEW 0: TÁC NGHIỆP HÀNG NGÀY (SỔ TAY XỬ LÝ TÌNH HUỐNG KẾ TOÁN)
+# -------------------------------------------------------------------------
+if nav_page == "Tác nghiệp hàng ngày":
+    render_page_header(
+        "Trợ lý tác nghiệp",
+        "Xử lý tình huống kế toán hàng ngày",
+        f"Tìm theo <strong>công việc đang làm</strong> (không cần nhớ số hiệu luật) cho <strong>{esc(profile['companyName'])}</strong>: "
+        "xem ngay Kết luận, Điều khoản gốc, Bộ chứng từ cần lưu, Bút toán Nợ/Có và Mẫu câu giải trình.",
+    )
+
+    pf1, pf2 = st.columns([2.2, 1.2])
+    pb_query = pf1.text_input(
+        "Tìm tình huống công việc",
+        placeholder="Nhập tình huống (VD: thue nha, sai ma so thue, tiep khach, quang cao facebook, 5 trieu, giam doc...)",
+        label_visibility="collapsed",
+    )
+    pb_domain = pf2.selectbox(
+        "Phần hành kế toán",
+        options=PLAYBOOK_DOMAINS,
+        label_visibility="collapsed",
+    )
+
+    matched_pbs = search_playbooks(pb_query, pb_domain)
+    st.caption(f"Tìm thấy **{len(matched_pbs)}** tình huống nghiệp vụ thực tế.")
+
+    if not matched_pbs:
+        st.info("Không tìm thấy tình huống khớp trực tiếp. Bạn thử từ khóa ngắn hơn (VD: `5 trieu`, `thue nha`, `hoa don sai`, `bhxh`, `nha thau`).")
+    else:
+        pb_col_l, pb_col_r = st.columns([1.15, 2.35], gap="large")
+        pb_map = {p["id"]: p for p in matched_pbs}
+
+        with pb_col_l:
+            st.markdown('<div class="gil-section-lbl">Chọn tình huống đang xử lý</div>', unsafe_allow_html=True)
+            with st.container(height=540, border=True):
+                sel_pb_id = st.radio(
+                    "Chọn tình huống",
+                    options=list(pb_map.keys()),
+                    format_func=lambda pid: f"[{pb_map[pid]['domain']}] {truncate_clean(pb_map[pid]['title'], 62)}",
+                    label_visibility="collapsed",
+                )
+
+        with pb_col_r:
+            pb = pb_map[sel_pb_id]
+            verdict_cls = "gil-term-err" if any(k in pb["verdict"].upper() for k in ("KHÔNG ĐƯỢC", "RỦI RO CAO", "BẮT BUỘC")) else "gil-term-ok"
+            st.markdown(
+                f"""
+                <div class="gil-pane">
+                  <div class="gil-meta-row">
+                    <span class="gil-code">{esc(pb['doc_code'])}</span>
+                    <span class="gil-pill">{esc(pb['domain'])}</span>
+                  </div>
+                  <h2 class="gil-doc-h2">{esc(pb['title'])}</h2>
+                  <div class="{verdict_cls}" style="margin:12px 0 16px 0;padding:13px 16px;">
+                    <div class="gil-term-kicker">Kết luận xử lý nhanh</div>
+                    <div style="font-size:14px;font-weight:600;color:#111827;margin-top:4px;line-height:1.5;">{esc(pb['verdict'])}</div>
+                  </div>
+                  <div class="gil-section-lbl">Trích dẫn điều khoản căn cứ</div>
+                  <div class="gil-note-box" style="margin-top:0;">{esc(pb['legal_excerpt'])}</div>
+                  <div class="gil-section-lbl">Định khoản Nợ / Có mẫu ({esc(REGIME_LABELS[profile['regime']])})</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#F7F6F2;border:1px solid #E8E6DF;border-radius:6px;padding:12px 14px;line-height:1.65;color:#0F172A;white-space:pre-line;">{esc(pb['accounting_entry'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            st.markdown('<div class="gil-section-lbl">Bộ chứng từ bắt buộc kẹp hồ sơ (tick rà soát trước khi lưu)</div>', unsafe_allow_html=True)
+            for idx_d, doc_item in enumerate(pb.get("required_docs") or []):
+                st.checkbox(doc_item, key=f"pb_doc_{pb['id']}_{idx_d}")
+
+            st.markdown('<div class="gil-section-lbl">Mẫu câu giải trình chuẩn (bấm biểu tượng góc phải để Copy)</div>', unsafe_allow_html=True)
+            st.code(pb["explanation_template"], language="text")
+
+            st.markdown('<div class="gil-section-lbl">Mở toàn văn bản gốc để đối chiếu</div>', unsafe_allow_html=True)
+            ft_links = build_official_fulltext_links(pb["doc_code"], pb["title"])
+            lk_cols = st.columns(len(ft_links))
+            for col_btn, (lbl, url) in zip(lk_cols, ft_links):
+                col_btn.link_button(f"{lbl} ↗", url, use_container_width=True)
+
+# -------------------------------------------------------------------------
 # VIEW 1: VĂN BẢN PHÁP LUẬT (MASTER-DETAIL + COMPACT TABLE)
 # -------------------------------------------------------------------------
-if nav_page == "Văn bản pháp luật":
+elif nav_page == "Văn bản pháp luật":
     render_page_header(
         "Cập nhật pháp chế",
         "Kho văn bản kế toán & thuế",
@@ -984,8 +1072,8 @@ if nav_page == "Văn bản pháp luật":
     )
     ref_date = f4.date_input("Mốc thời gian", value=date.today(), label_visibility="collapsed")
 
-    bar1, bar2, bar3 = st.columns([1.8, 1.6, 1.2])
-    only_match = bar1.checkbox("Chỉ hiện văn bản tác động đến đơn vị", value=False)
+    bar1, bar2, bar3 = st.columns([1.9, 1.5, 1.2])
+    only_match = bar1.checkbox("Chỉ hiện văn bản trọng yếu tác động đến đơn vị", value=False)
     view_mode = bar2.radio(
         "Chế độ xem",
         ["Đọc chi tiết (2 cột)", "Bảng rút gọn"],
@@ -1009,7 +1097,7 @@ if nav_page == "Văn bản pháp luật":
     for reg in regs:
         if cat_filter != "all" and reg.get("category") != cat_filter:
             continue
-        if only_match and not is_matching_profile(reg, profile):
+        if only_match and (not is_matching_profile(reg, profile) or reg.get("isAutoSynced") or reg.get("impactLevel") == "Trung bình"):
             continue
         st_code, st_label = get_effective_status(reg.get("effectiveDate"), as_of=ref_date)
         if status_filter != "all" and st_code != status_filter:
@@ -1043,13 +1131,14 @@ if nav_page == "Văn bản pháp luật":
         reg_ids = list(reg_items.keys())
 
         with col_list:
-            st.markdown('<div class="gil-section-lbl">Danh sách văn bản</div>', unsafe_allow_html=True)
-            selected_rid = st.radio(
-                "Chọn văn bản đọc chi tiết",
-                options=reg_ids,
-                format_func=lambda rid: f"{reg_items[rid][0]['code']} — {reg_items[rid][0]['title'][:68]}",
-                label_visibility="collapsed",
-            )
+            st.markdown('<div class="gil-section-lbl">Danh sách văn bản (cuộn để chọn)</div>', unsafe_allow_html=True)
+            with st.container(height=560, border=True):
+                selected_rid = st.radio(
+                    "Chọn văn bản đọc chi tiết",
+                    options=reg_ids,
+                    format_func=lambda rid: f"{reg_items[rid][0]['code']} — {truncate_clean(reg_items[rid][0]['title'], 50)}",
+                    label_visibility="collapsed",
+                )
 
         with col_detail:
             reg, st_code, st_label = reg_items[selected_rid]
@@ -1092,6 +1181,14 @@ if nav_page == "Văn bản pháp luật":
                 unsafe_allow_html=True,
             )
 
+            st.markdown('<div class="gil-section-lbl">Mở toàn văn bản gốc chính thống</div>', unsafe_allow_html=True)
+            ft_links = build_official_fulltext_links(reg["code"], reg["title"])
+            src_url = sanitize_link(reg.get("sourceUrl"))
+            all_links = ([("Bài viết nguồn gốc", src_url)] if src_url else []) + ft_links
+            link_cols = st.columns(len(all_links))
+            for c_lk, (lbl, url) in zip(link_cols, all_links):
+                c_lk.link_button(f"{lbl} ↗", url, use_container_width=True)
+
             act1, act2 = st.columns([1.2, 2.0])
             if act1.button(
                 "Đã đánh dấu theo dõi" if is_saved else "Đánh dấu theo dõi",
@@ -1106,10 +1203,7 @@ if nav_page == "Văn bản pháp luật":
                 storage.save_company_state(profile["id"], "bookmarks", st.session_state.bookmarks)
                 st.rerun()
 
-            src_url = sanitize_link(reg.get("sourceUrl"))
-            if src_url:
-                act2.markdown(f"[Mở toàn văn / nguồn bài gốc ↗]({src_url})")
-            elif reg.get("replaces"):
+            if reg.get("replaces"):
                 act2.caption(f"Thay thế / Sửa đổi: {reg['replaces']}")
 
             note_key = f"quick_note_{profile['id']}_{reg['id']}"

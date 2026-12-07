@@ -2,6 +2,7 @@ import re
 import unicodedata
 from datetime import date, datetime
 from typing import Any
+from urllib.parse import quote_plus
 
 VIETNAMESE_STOPWORDS = {
     "la", "va", "cua", "cho", "voi", "cac", "nhung", "mot", "nhu", "khi", "thi",
@@ -91,3 +92,29 @@ def regulation_matches_query(reg: dict[str, Any], query: str) -> bool:
     if not tokens:
         return True
     return all(tok in haystack for tok in tokens)
+
+
+def build_official_fulltext_links(doc_code: str, title: str = "") -> list[tuple[str, str]]:
+    """Sinh bộ liên kết tra cứu toàn văn bản gốc trên các cổng pháp luật chính thống Việt Nam."""
+    raw_code = str(doc_code or "").strip()
+    # Lấy mã chính đầu tiên nếu chuỗi có gộp nhiều số hiệu (VD "48/2024/QH15 & NĐ 181/2025")
+    primary = raw_code.split("&")[0].strip()
+    if not primary or primary.upper().startswith("TIN-"):
+        query_term = title.strip()[:90] or raw_code
+    else:
+        query_term = primary
+    q_enc = quote_plus(query_term)
+    return [
+        ("Toàn văn trên VBPL Quốc gia", f"https://vbpl.vn/Pages/vbpq-timkiem.aspx?dvid=13&Keyword={q_enc}"),
+        ("Cổng Văn bản Chính phủ", f"https://vanban.chinhphu.vn/he-thong-van-ban?keyword={q_enc}"),
+        ("Tra cứu Thư viện Pháp luật", f"https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword={q_enc}"),
+    ]
+
+
+def truncate_clean(text: str, max_len: int = 58) -> str:
+    """Rút gọn chuỗi theo ranh giới từ (không bao giờ cắt cụt giữa chữ)."""
+    s = str(text or "").strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return f"{cut}..."

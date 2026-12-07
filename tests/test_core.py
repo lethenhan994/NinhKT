@@ -29,9 +29,16 @@ from services.calculators import (
     generate_annual_company_reports,
     generate_tax_calendar,
 )
+from services.daily_playbooks import DAILY_PLAYBOOKS, search_playbooks
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import is_safe_public_url, sanitize_link
-from services.search_utils import get_effective_status, regulation_matches_query, strip_accents
+from services.search_utils import (
+    build_official_fulltext_links,
+    get_effective_status,
+    regulation_matches_query,
+    strip_accents,
+    truncate_clean,
+)
 from services.storage import AppStorage, normalize_regulation
 from services.templates_and_digest import (
     DOCUMENT_LINEAGES,
@@ -232,6 +239,18 @@ class TestCoreServices(unittest.TestCase):
             xml_text = zf.read("word/document.xml").decode("utf-8")
             self.assertIn("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", xml_text)
             self.assertIn("CÔNG TY TNHH KIỂM THỬ", xml_text)
+
+    def test_daily_playbooks_and_fulltext_links(self):
+        self.assertGreaterEqual(len(DAILY_PLAYBOOKS), 15)
+        res_rent = search_playbooks("thue nha ca nhan")
+        self.assertTrue(any(p["id"] == "pb-rent-individual" for p in res_rent))
+        res_fb = search_playbooks("quang cao facebook")
+        self.assertTrue(any(p["id"] == "pb-fct-ads" for p in res_fb))
+
+        links = build_official_fulltext_links("181/2025/NĐ-CP", "Nghị định 181")
+        self.assertEqual(len(links), 3)
+        self.assertTrue(all(url.startswith("https://") for _, url in links))
+        self.assertEqual(truncate_clean("Nghị định quy định chi tiết Luật Kế toán", 22), "Nghị định quy định...")
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:
