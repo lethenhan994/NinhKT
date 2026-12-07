@@ -30,6 +30,13 @@ from services.calculators import (
     generate_tax_calendar,
 )
 from services.daily_playbooks import DAILY_PLAYBOOKS, search_playbooks
+from services.decision_trees import (
+    decide_expense_approval,
+    decide_hr_payroll_tax,
+    decide_invoice_error_handling,
+    highlight_keyword_html,
+    parse_fulltext_articles,
+)
 from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
 from services.rss_fetcher import is_safe_public_url, sanitize_link
 from services.search_utils import (
@@ -251,6 +258,36 @@ class TestCoreServices(unittest.TestCase):
         self.assertEqual(len(links), 3)
         self.assertTrue(all(url.startswith("https://") for _, url in links))
         self.assertEqual(truncate_clean("Nghị định quy định chi tiết Luật Kế toán", 22), "Nghị định quy định...")
+
+    def test_decision_trees_and_fulltext_parser(self):
+        # Cây 1: hóa đơn 6.2tr tiền mặt -> rủi ro cao
+        d1 = decide_expense_approval("Mua hàng hóa / dịch vụ thông thường", 6.2, "Tiền mặt")
+        self.assertEqual(d1["risk_level"], "high")
+        self.assertIn("181/2025", d1["zalo_message"])
+
+        # Cây 2: sai MST -> cần biên bản thỏa thuận
+        d2 = decide_invoice_error_handling("Sai Mã số thuế (MST) người mua", sent_to_buyer=True)
+        self.assertTrue(d2["need_minutes"])
+        d2_name = decide_invoice_error_handling("Chỉ sai Tên hoặc Địa chỉ người mua (ĐÚNG MST và số tiền)", sent_to_buyer=True)
+        self.assertFalse(d2_name["need_minutes"])
+
+        # Cây 3: Giám đốc không hưởng lương -> bắt buộc BHXH 25%
+        d3 = decide_hr_payroll_tax("Giám đốc / Người quản lý KHÔNG hưởng lương", 0.0)
+        self.assertIn("25%", d3["bhxh_status"])
+
+        # Tách mục lục Điều & tô vàng
+        sample_ft = "Căn cứ Luật...\nĐiều 1. Phạm vi\nNội dung điều 1.\nĐiều 26. Chứng từ\nHóa đơn 5 triệu đồng."
+        arts = parse_fulltext_articles(sample_ft)
+        self.assertEqual(len(arts), 3)
+        self.assertIn("Điều 26", arts[2]["header"])
+        hl = highlight_keyword_html("Hóa đơn 5 triệu đồng", "5 triệu")
+        self.assertIn("<mark", hl)
+
+        # Lưu toàn văn vào SQLite
+        with tempfile.TemporaryDirectory() as tmp:
+            store = AppStorage(db_path=Path(tmp) / "ft.db", seed_json_path=SEED_PATH)
+            store.save_fulltext("gtgt2025", sample_ft)
+            self.assertEqual(store.load_fulltext("gtgt2025"), sample_ft)
 
     def test_offline_qa_accent_insensitive(self):
         with tempfile.TemporaryDirectory() as tmp:

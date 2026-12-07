@@ -282,3 +282,10 @@ class AppStorage:
 
     def save_company_state(self, company_id: str, key: str, value: Any) -> None:
         self.save_state(f"{company_id}::{key}", value)
+
+    def load_fulltext(self, reg_id: str) -> str:
+        val = self.load_state(f"fulltext::{reg_id}", "")
+        return str(val or "")
+
+    def save_fulltext(self, reg_id: str, text: str) -> None:
+        self.save_state(f"fulltext::{reg_id}", str(text or ""))
