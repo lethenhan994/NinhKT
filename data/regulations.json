@@ -1295,5 +1295,813 @@
       "14 ngày",
       "mức tham chiếu"
     ]
+  },
+  {
+    "id": "nq198",
+    "code": "198/2025/QH15",
+    "title": "Nghị quyết 198/2025/QH15 về cơ chế, chính sách đặc biệt phát triển kinh tế tư nhân",
+    "issuer": "Quốc hội",
+    "category": "thue-tndn",
+    "categoryLabel": "Thuế TNDN",
+    "issueDate": "17/05/2025",
+    "effectiveDate": "17/05/2025",
+    "impactLevel": "Rất cao",
+    "replaces": "Chính sách mới đột phá cho doanh nghiệp SME & Hộ kinh doanh",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Miễn thuế TNDN trong 3 năm đầu cho doanh nghiệp nhỏ và vừa kể từ ngày cấp giấy chứng nhận ĐKDN lần đầu; chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh từ ngày 01/01/2026.",
+    "highlights": [
+      "Miễn thuế TNDN 3 năm cho doanh nghiệp nhỏ và vừa kể từ ngày được cấp giấy chứng nhận đăng ký doanh nghiệp lần đầu.",
+      "Chấm dứt việc thu, nộp lệ phí môn bài kể từ ngày 01/01/2026.",
+      "Từ ngày 01/01/2026, hộ kinh doanh và cá nhân kinh doanh không áp dụng phương pháp khoán thuế mà nộp thuế theo pháp luật quản lý thuế.",
+      "Hỗ trợ miễn phí nền tảng số, phần mềm kế toán dùng chung cho doanh nghiệp nhỏ, siêu nhỏ và hộ kinh doanh."
+    ],
+    "accountingTip": "Kiểm tra điều kiện miễn thuế TNDN 3 năm nếu công ty mới thành lập; với hộ kinh doanh, chuẩn bị chuyển đổi hoàn toàn từ thuế khoán sang kê khai sổ sách từ 01/01/2026.",
+    "diffs": [
+      {
+        "topic": "Lệ phí môn bài & Thuế khoán hộ kinh doanh",
+        "citation": "Điều 10 Nghị quyết 198/2025/QH15",
+        "oldRule": "Doanh nghiệp và hộ kinh doanh phải nộp lệ phí môn bài hàng năm (hạn 30/01); phần lớn hộ kinh doanh nộp thuế khoán.",
+        "newRule": "Từ 01/01/2026 chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nq198-1",
+        "text": "Rà soát điều kiện miễn thuế TNDN 3 năm đầu đối với doanh nghiệp SME mới thành lập"
+      },
+      {
+        "id": "nq198-2",
+        "text": "Lập kế hoạch chuyển đổi hộ kinh doanh từ thuế khoán sang kê khai trước 01/01/2026"
+      }
+    ],
+    "keywords": [
+      "198/2025",
+      "le phi mon bai",
+      "bo thue khoan",
+      "mien thue 3 nam",
+      "kinh te tu nhan",
+      "sme"
+    ]
+  },
+  {
+    "id": "luat88",
+    "code": "88/2015/QH13 & NĐ 174/2016",
+    "title": "Luật Kế toán 2015 và Nghị định 174/2016/NĐ-CP quy định chi tiết Luật Kế toán",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "20/11/2015",
+    "effectiveDate": "01/01/2017",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Kế toán 03/2003/QH11 (được sửa đổi một phần bởi Luật 56/2024/QH15)",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Đạo luật nền tảng quy định nguyên tắc kế toán, chứng từ, sổ kế toán, báo cáo tài chính, thời hạn lưu trữ tài liệu kế toán (5 năm, 10 năm, vĩnh viễn) và tiêu chuẩn bổ nhiệm Kế toán trưởng.",
+    "highlights": [
+      "Điều 41 Luật 88/2015 & NĐ 174/2016: Quy định 3 mốc lưu trữ tài liệu kế toán tối thiểu 5 năm (chứng từ quản lý điều hành), 10 năm (chứng từ, sổ sách, BCTC) và lưu trữ vĩnh viễn.",
+      "Quy định bắt buộc doanh nghiệp (trừ doanh nghiệp siêu nhỏ) phải bố trí người làm Kế toán trưởng hoặc thuê dịch vụ làm Kế toán trưởng.",
+      "Quy định rõ các hành vi bị nghiêm cấm (lập 2 hệ thống sổ kế toán, giả mạo/khai man chứng từ, để ngoài sổ sách tài sản)."
+    ],
+    "accountingTip": "Phân loại hồ sơ lưu trữ theo đúng mốc 5 năm / 10 năm (kể cả chứng từ điện tử XML/PDF) và rà soát quyết định bổ nhiệm Kế toán trưởng hợp lệ.",
+    "diffs": [
+      {
+        "topic": "Lưu trữ tài liệu kế toán & Bổ nhiệm Kế toán trưởng",
+        "citation": "Luật 88/2015 & NĐ 174/2016/NĐ-CP",
+        "oldRule": "Chưa tách bạch đầy đủ điều kiện lưu trữ chứng từ điện tử và ngoại lệ cho doanh nghiệp siêu nhỏ.",
+        "newRule": "Cho phép lưu trữ chứng từ điện tử đảm bảo an toàn, toàn vẹn; doanh nghiệp siêu nhỏ được bố trí phụ trách kế toán không bắt buộc Kế toán trưởng."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "luat88-1",
+        "text": "Kiểm tra quyết định bổ nhiệm Kế toán trưởng / Phụ trách kế toán và quy trình lưu trữ chứng từ 10 năm"
+      }
+    ],
+    "keywords": [
+      "88/2015",
+      "174/2016",
+      "luat ke toan",
+      "luu tru 10 nam",
+      "ke toan truong"
+    ]
+  },
+  {
+    "id": "nd41",
+    "code": "41/2018/NĐ-CP",
+    "title": "Nghị định 41/2018/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực kế toán, kiểm toán độc lập",
+    "issuer": "Chính phủ",
+    "category": "xu-phat",
+    "categoryLabel": "Xử phạt thuế & HĐ",
+    "issueDate": "12/03/2018",
+    "effectiveDate": "01/05/2018",
+    "impactLevel": "Cao",
+    "replaces": "Nghị định 105/2013/NĐ-CP",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định mức phạt tiền riêng cho các sai phạm về chứng từ kế toán, sổ kế toán, nộp chậm hoặc không nộp Báo cáo tài chính, không kiểm toán BCTC bắt buộc và không bổ nhiệm Kế toán trưởng.",
+    "highlights": [
+      "Điều 12: Phạt nộp chậm BCTC từ 5–10 triệu (dưới 3 tháng), 10–20 triệu (từ 3 tháng trở lên) và 40–50 triệu nếu không nộp BCTC (mức phạt đối với tổ chức gấp đôi cá nhân).",
+      "Phạt nặng hành vi không kiểm toán BCTC đối với doanh nghiệp thuộc diện bắt buộc kiểm toán (VD: doanh nghiệp FDI).",
+      "Phạt hành vi tẩy xóa chứng từ, không mở sổ kế toán hoặc không bảo quản, lưu trữ tài liệu kế toán đúng thời hạn."
+    ],
+    "accountingTip": "Lưu ý phân biệt: nộp chậm BCTC bị phạt theo NĐ 41/2018 (lĩnh vực kế toán), còn nộp chậm tờ khai quyết toán thuế bị phạt theo NĐ 125/2020 (lĩnh vực thuế).",
+    "diffs": [
+      {
+        "topic": "Xử phạt vi phạm nộp chậm Báo cáo tài chính",
+        "citation": "Điều 12 NĐ 41/2018/NĐ-CP",
+        "oldRule": "Mức phạt theo NĐ 105/2013 thấp hơn đáng kể.",
+        "newRule": "Tăng khung phạt tổ chức lên 10–50 triệu đồng khi chậm nộp, nộp sai mẫu hoặc không công khai/kiểm toán BCTC bắt buộc."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd41-1",
+        "text": "Đối chiếu hạn nộp BCTC 31/03 và nghĩa vụ kiểm toán bắt buộc để tránh xử phạt theo NĐ 41/2018"
+      }
+    ],
+    "keywords": [
+      "41/2018",
+      "xu phat ke toan",
+      "cham nop bctc",
+      "kiem toan bat buoc"
+    ]
+  },
+  {
+    "id": "tt45",
+    "code": "45/2013/TT-BTC",
+    "title": "Thông tư 45/2013/TT-BTC hướng dẫn chế độ quản lý, sử dụng và trích khấu hao Tài sản cố định",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "25/04/2013",
+    "effectiveDate": "10/06/2013",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 203/2009/TT-BTC (sửa đổi bởi TT 147/2016 & TT 28/2017)",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định tiêu chuẩn nhận biết Tài sản cố định (nguyên giá từ 30 triệu đồng trở lên và thời gian sử dụng trên 1 năm), cách xác định nguyên giá, phương pháp khấu hao và Phụ lục I khung thời gian trích khấu hao.",
+    "highlights": [
+      "Tiêu chuẩn TSCĐ: nguyên giá từ 30.000.000 đồng trở lên, thời gian sử dụng trên 1 năm và chắc chắn thu được lợi ích kinh tế.",
+      "Quy định 3 phương pháp khấu hao: đường thẳng, theo số dư giảm dần có điều chỉnh và theo số lượng/khối lượng sản phẩm.",
+      "Phụ lục I ban hành khung thời gian trích khấu hao tối thiểu – tối đa cho từng nhóm tài sản (nhà cửa, máy móc, phương tiện vận tải, thiết bị quản lý)."
+    ],
+    "accountingTip": "Chi phí khấu hao vượt khung tối thiểu của Phụ lục I TT 45/2013 sẽ bị loại khi tính thuế TNDN; cần đăng ký phương pháp khấu hao với cơ quan thuế trước khi thực hiện.",
+    "diffs": [
+      {
+        "topic": "Ngưỡng nguyên giá ghi nhận Tài sản cố định",
+        "citation": "Điều 3 TT 45/2013/TT-BTC",
+        "oldRule": "Thông tư 203/2009 quy định ngưỡng nguyên giá TSCĐ là 10 triệu đồng.",
+        "newRule": "Nâng ngưỡng nguyên giá ghi nhận TSCĐ lên từ 30 triệu đồng trở lên; tài sản dưới 30 triệu phân bổ CCDC (tối đa 3 năm)."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt45-1",
+        "text": "Đối chiếu bảng khấu hao TSCĐ hàng năm với khung thời gian tại Phụ lục I TT 45/2013/TT-BTC"
+      }
+    ],
+    "keywords": [
+      "45/2013",
+      "khau hao",
+      "tscd",
+      "tai san co dinh",
+      "30 trieu",
+      "ccdc"
+    ]
+  },
+  {
+    "id": "tt48",
+    "code": "48/2019/TT-BTC & TT 24/2022",
+    "title": "Thông tư 48/2019/TT-BTC (sửa bởi TT 24/2022) về trích lập và xử lý các khoản dự phòng",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "08/08/2019",
+    "effectiveDate": "10/10/2019",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 228/2009/TT-BTC",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Hướng dẫn điều kiện, mức trích lập và hồ sơ chứng từ cho 4 loại dự phòng được tính vào chi phí được trừ TNDN: giảm giá hàng tồn kho, tổn thất đầu tư, nợ phải thu khó đòi và bảo hành sản phẩm/công trình.",
+    "highlights": [
+      "Mức trích lập dự phòng nợ phải thu khó đòi theo tuổi nợ quá hạn: 30% (6 tháng đến <1 năm), 50% (1 đến <2 năm), 70% (2 đến <3 năm), 100% (từ 3 năm trở lên).",
+      "Thời điểm trích lập và hoàn nhập dự phòng là thời điểm lập Báo cáo tài chính năm.",
+      "Yêu cầu bắt buộc có đủ hồ sơ gốc (hợp đồng, biên bản đối chiếu công nợ, chứng từ chứng minh giá trị thuần có thể thực hiện được)."
+    ],
+    "accountingTip": "Trích lập dự phòng đúng hồ sơ theo TT 48/2019 giúp doanh nghiệp ghi nhận chi phí hợp lệ khi tính thuế TNDN; chú ý hoàn nhập nếu số phải trích năm nay nhỏ hơn số đã trích năm trước.",
+    "diffs": [
+      {
+        "topic": "Trích lập dự phòng tổn thất đầu tư & nợ khó đòi",
+        "citation": "TT 48/2019/TT-BTC & TT 24/2022/TT-BTC",
+        "oldRule": "TT 228/2009 có nhiều điểm chưa đồng nhất với thị trường trái phiếu và công nợ hiện đại.",
+        "newRule": "Chuẩn hóa công thức trích lập dự phòng đầu tư tài chính (loại trừ trái phiếu Chính phủ theo TT 24/2022) và hồ sơ chứng minh nợ quá hạn."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt48-1",
+        "text": "Lập bảng tuổi nợ quá hạn & biên bản đối chiếu công nợ trước 31/12 nếu trích lập dự phòng nợ khó đòi"
+      }
+    ],
+    "keywords": [
+      "48/2019",
+      "24/2022",
+      "du phong",
+      "no kho doi",
+      "giam gia hang ton kho",
+      "bao hanh"
+    ]
+  },
+  {
+    "id": "vas26",
+    "code": "26 Chuẩn mực VAS",
+    "title": "Hệ thống 26 Chuẩn mực Kế toán Việt Nam (VAS 01 đến VAS 30)",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "31/12/2001",
+    "effectiveDate": "01/01/2002",
+    "impactLevel": "Cao",
+    "replaces": "Khung chuẩn mực kế toán nền tảng tại Việt Nam",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Bộ chuẩn mực cốt lõi quy định nguyên tắc ghi nhận doanh thu, hàng tồn kho, tài sản cố định, thuế TNDN hoãn lại, hợp đồng xây dựng và trình bày Báo cáo tài chính (trọng tâm: VAS 01, 02, 03, 04, 14, 17, 21).",
+    "highlights": [
+      "VAS 01 (Chuẩn mực chung): 7 nguyên tắc kế toán cơ bản (cơ sở dồn tích, hoạt động liên tục, giá gốc, phù hợp, nhất quán, thận trọng, trọng yếu).",
+      "VAS 02 (Hàng tồn kho): Đánh giá theo giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được; 3 phương pháp tính giá xuất kho.",
+      "VAS 14 (Doanh thu & Thu nhập khác): 5 điều kiện ghi nhận doanh thu bán hàng và 4 điều kiện ghi nhận doanh thu cung cấp dịch vụ.",
+      "VAS 17 (Thuế TNDN): Xác định chênh lệch tạm thời chịu thuế/được khấu trừ để ghi nhận thuế TNDN hoãn lại."
+    ],
+    "accountingTip": "Khi có khác biệt giữa thời điểm ghi nhận doanh thu kế toán (VAS 14) và thời điểm xuất hóa đơn/tính thuế (NĐ 70/2025), phải theo dõi chênh lệch tạm thời theo VAS 17.",
+    "diffs": [
+      {
+        "topic": "Áp dụng VAS cùng Thông tư 99/2025",
+        "citation": "Hệ thống 26 Chuẩn mực VAS",
+        "oldRule": "Doanh nghiệp thường hạch toán thuần túy theo mẫu biểu TT 200 mà ít đối chiếu chuẩn mực.",
+        "newRule": "TT 99/2025 tăng quyền tự chủ thiết kế tài khoản nhưng yêu cầu tuân thủ chặt chẽ nguyên tắc của các chuẩn mực VAS."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "vas-1",
+        "text": "Đối chiếu điều kiện ghi nhận doanh thu cuối năm theo VAS 14 (bàn giao rủi ro & lợi ích)"
+      }
+    ],
+    "keywords": [
+      "vas",
+      "chuan muc ke toan",
+      "vas 14",
+      "vas 02",
+      "vas 17",
+      "doanh thu",
+      "hang ton kho"
+    ]
+  },
+  {
+    "id": "luat67kt",
+    "code": "67/2011/QH12 & NĐ 17/2012",
+    "title": "Luật Kiểm toán độc lập 2011 và Nghị định 17/2012/NĐ-CP về đối tượng bắt buộc kiểm toán BCTC",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "29/03/2011",
+    "effectiveDate": "01/01/2012",
+    "impactLevel": "Trung bình",
+    "replaces": "Nghị định 105/2004/NĐ-CP",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Xác định các doanh nghiệp, tổ chức bắt buộc phải kiểm toán Báo cáo tài chính hàng năm (doanh nghiệp có vốn đầu tư nước ngoài FDI, tổ chức tín dụng, doanh nghiệp bảo hiểm, công ty đại chúng, doanh nghiệp nhà nước...).",
+    "highlights": [
+      "Điều 15 NĐ 17/2012: 100% doanh nghiệp có vốn đầu tư nước ngoài (FDI) bắt buộc kiểm toán BCTC hàng năm không phân biệt quy mô.",
+      "Công ty đại chúng, tổ chức phát hành/kinh doanh chứng khoán, tổ chức tín dụng và doanh nghiệp bảo hiểm bắt buộc kiểm toán.",
+      "Doanh nghiệp quy mô lớn (theo dự thảo sửa đổi Luật 56/2024) cần theo dõi sát tiêu chí bổ sung diện kiểm toán bắt buộc."
+    ],
+    "accountingTip": "Nếu công ty thuộc diện bắt buộc kiểm toán, phải ký hợp đồng kiểm toán chậm nhất 30 ngày trước khi kết thúc năm tài chính để kịp đính kèm Báo cáo kiểm toán khi nộp BCTC ngày 31/03.",
+    "diffs": [
+      {
+        "topic": "Nghĩa vụ kiểm toán BCTC hàng năm",
+        "citation": "Điều 15 NĐ 17/2012/NĐ-CP",
+        "oldRule": "Nhiều doanh nghiệp FDI nhỏ bỏ sót nghĩa vụ kiểm toán BCTC dẫn đến bị phạt theo NĐ 41/2018.",
+        "newRule": "Khẳng định mọi doanh nghiệp FDI đều bắt buộc đính kèm Báo cáo kiểm toán độc lập khi nộp BCTC năm."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "kt67-1",
+        "text": "Xác nhận doanh nghiệp có thuộc diện bắt buộc kiểm toán BCTC hàng năm (FDI, đại chúng...) hay không"
+      }
+    ],
+    "keywords": [
+      "67/2011",
+      "17/2012",
+      "kiem toan doc lap",
+      "fdi",
+      "kiem toan bctc"
+    ]
+  },
+  {
+    "id": "nd126",
+    "code": "126/2020/NĐ-CP & NĐ 91/2022",
+    "title": "Nghị định 126/2020/NĐ-CP (sửa bởi NĐ 91/2022) hướng dẫn Luật Quản lý thuế 38/2019",
+    "issuer": "Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "19/10/2020",
+    "effectiveDate": "05/12/2020",
+    "impactLevel": "Rất cao",
+    "replaces": "Nghị định 83/2013/NĐ-CP",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định tiêu chí khai thuế GTGT/TNCN theo tháng (> 50 tỷ) hay theo quý (≤ 50 tỷ), nguyên tắc tạm nộp thuế TNDN 4 quý tối thiểu 80% số quyết toán năm (NĐ 91/2022) và trường hợp không phải nộp tờ khai TNCN.",
+    "highlights": [
+      "Điều 9 NĐ 126/2020: Doanh nghiệp có tổng doanh thu năm trước từ 50 tỷ đồng trở xuống được chọn khai thuế GTGT theo quý; trên 50 tỷ bắt buộc khai theo tháng.",
+      "NĐ 91/2022/NĐ-CP: Tổng số thuế TNDN đã tạm nộp của 4 quý không được thấp hơn 80% số thuế TNDN phải nộp theo quyết toán năm (hạn tạm nộp Quý IV là 30/01 năm sau).",
+      "NĐ 91/2022: Nếu trong tháng/quý doanh nghiệp không phát sinh khấu trừ thuế TNCN thì không phải nộp tờ khai 05/KK-TNCN của kỳ đó."
+    ],
+    "accountingTip": "Trước ngày 30/01 hàng năm, kế toán cần ước tính số thuế TNDN cả năm trước để tạm nộp bổ sung Quý IV đạt tối thiểu 80%, tránh bị tính tiền chậm nộp 0,03%/ngày.",
+    "diffs": [
+      {
+        "topic": "Tỷ lệ tạm nộp thuế TNDN trong năm",
+        "citation": "Nghị định 91/2022/NĐ-CP (sửa NĐ 126/2020)",
+        "oldRule": "NĐ 126/2020 ban đầu yêu cầu tạm nộp 3 quý đầu năm đạt tối thiểu 75% số quyết toán năm.",
+        "newRule": "NĐ 91/2022 sửa thành tổng tạm nộp 4 quý (chậm nhất 30/01 năm sau) đạt tối thiểu 80% số quyết toán năm."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd126-1",
+        "text": "Kiểm tra tổng doanh thu năm trước (mốc 50 tỷ) để xác định kỳ khai GTGT theo tháng hay quý"
+      },
+      {
+        "id": "nd126-2",
+        "text": "Đối chiếu tổng tạm nộp TNDN 4 quý đạt ≥ 80% số quyết toán trước ngày 30/01"
+      }
+    ],
+    "keywords": [
+      "126/2020",
+      "91/2022",
+      "tam nop 80%",
+      "khai quy",
+      "khai thang",
+      "50 ty",
+      "to khai tncn"
+    ]
+  },
+  {
+    "id": "tt96",
+    "code": "78/2014 & TT 96/2015/TT-BTC",
+    "title": "Thông tư 78/2014/TT-BTC và Thông tư 96/2015/TT-BTC hướng dẫn chi phí được trừ thuế TNDN",
+    "issuer": "Bộ Tài chính",
+    "category": "thue-tndn",
+    "categoryLabel": "Thuế TNDN",
+    "issueDate": "22/06/2015",
+    "effectiveDate": "06/08/2015",
+    "impactLevel": "Rất cao",
+    "replaces": "Khung hướng dẫn chi phí được trừ / không được trừ (đối chiếu cùng Luật 67/2025)",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định chi tiết 3 điều kiện để khoản chi được trừ khi tính thuế TNDN và danh mục các khoản chi bị khống chế / không được trừ (chi trang phục bằng tiền ≤ 5 triệu/người/năm, chi phúc lợi ≤ 1 tháng lương bình quân, tiền phạt hành chính...).",
+    "highlights": [
+      "Điều 4 TT 96/2015: Khoản chi được trừ phải thực tế phát sinh liên quan SXKD, có đủ hóa đơn chứng từ hợp pháp và có chứng từ thanh toán không dùng tiền mặt theo ngưỡng quy định.",
+      "Khống chế mức chi được trừ: trang phục bằng tiền tối đa 5 triệu/người/năm; chi có tính chất phúc lợi tối đa 1 tháng lương bình quân thực tế thực hiện trong năm.",
+      "Các khoản không được trừ phổ biến: tiền phạt vi phạm hành chính/thuế, tiền lương chủ DNTN/chủ công ty TNHH 1 thành viên do cá nhân làm chủ, phần khấu hao vượt mức."
+    ],
+    "accountingTip": "Luôn kết hợp đọc TT 96/2015 cùng Luật Thuế TNDN 67/2025 (bổ sung chi phí chuyển đổi số, R&D, thuế GTGT không được hoàn) và ngưỡng thanh toán 5 triệu tại NĐ 181/2025.",
+    "diffs": [
+      {
+        "topic": "Mở rộng chi phí được trừ so với khung TT 96/2015",
+        "citation": "TT 96/2015 & Luật Thuế TNDN 67/2025",
+        "oldRule": "Thuế GTGT đầu vào chưa khấu trừ hết nhưng không được hoàn và nhiều khoản chi R&D/giảm phát thải chưa có quy định rõ.",
+        "newRule": "Luật 67/2025 bổ sung chi phí được trừ cho thuế GTGT không được hoàn, R&D, chuyển đổi số và giảm phát thải."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt96-1",
+        "text": "Rà soát mức trần chi phúc lợi (≤ 1 tháng lương BQ), chi trang phục tiền mặt (≤ 5tr) và loại các khoản phạt hành chính ở chỉ tiêu B4"
+      }
+    ],
+    "keywords": [
+      "96/2015",
+      "78/2014",
+      "chi phi duoc tru",
+      "chi phi khong duoc tru",
+      "phuc loi",
+      "trang phuc",
+      "b4"
+    ]
+  },
+  {
+    "id": "tt40",
+    "code": "40/2021/TT-BTC",
+    "title": "Thông tư 40/2021/TT-BTC hướng dẫn thuế GTGT, TNCN và quản lý thuế đối với Hộ kinh doanh",
+    "issuer": "Bộ Tài chính",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "01/06/2021",
+    "effectiveDate": "01/08/2021",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 92/2015/TT-BTC (phần thuế hộ kinh doanh)",
+    "affectedTypes": [
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "hkd"
+    ],
+    "summary": "Ban hành Phụ lục I biểu tỷ lệ % tính thuế GTGT và TNCN theo từng nhóm ngành nghề (phân phối hàng hóa 1% + 0,5%; dịch vụ 5% + 2%; sản xuất/vận tải/ăn uống 3% + 1,5%) và mẫu tờ khai 01/CNKD.",
+    "highlights": [
+      "Phụ lục I: Quy định rõ 4 nhóm ngành nghề tính thuế trực tiếp trên doanh thu cho hộ kinh doanh và cá nhân kinh doanh.",
+      "Ban hành mẫu tờ khai 01/CNKD và phụ lục bảng kê hoạt động kinh doanh 01-2/BK-HĐKD cho hộ nộp thuế theo phương pháp kê khai.",
+      "Cần đọc kết hợp với Luật 48/2024 (nâng ngưỡng miễn thuế lên 200 triệu/năm từ 2026), NQ 198/2025 (bỏ thuế khoán) và NĐ 117/2025 (sàn TMĐT khấu trừ thay)."
+    ],
+    "accountingTip": "Phân tách rõ doanh thu theo từng nhóm ngành nghề (bán hàng 1,5% khác với dịch vụ 7%) để tránh bị cơ quan thuế ấn định theo tỷ lệ cao nhất.",
+    "diffs": [
+      {
+        "topic": "Ngưỡng miễn thuế & Phương pháp tính thuế HKD",
+        "citation": "TT 40/2021, Luật 48/2024 & NQ 198/2025",
+        "oldRule": "Ngưỡng doanh thu không phải nộp thuế là 100 triệu đồng/năm; phổ biến hình thức thuế khoán.",
+        "newRule": "Từ 01/01/2026 nâng ngưỡng lên 200 triệu đồng/năm và bãi bỏ hoàn toàn thuế khoán."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt40-1",
+        "text": "Đối chiếu đúng tỷ lệ % GTGT + TNCN theo Phụ lục I TT 40/2021 cho từng ngành nghề của Hộ kinh doanh"
+      }
+    ],
+    "keywords": [
+      "40/2021",
+      "ho kinh doanh",
+      "01/cnkd",
+      "ty le thue",
+      "1.5%",
+      "4.5%",
+      "7%"
+    ]
+  },
+  {
+    "id": "nq954",
+    "code": "954/2020/UBTVQH14 & TT 92/2015",
+    "title": "Nghị quyết 954/2020/UBTVQH14 về mức giảm trừ gia cảnh & Thông tư 92/2015/TT-BTC sửa đổi thuế TNCN",
+    "issuer": "Ủy ban Thường vụ QH / BTC",
+    "category": "thue-tncn",
+    "categoryLabel": "Thuế TNCN",
+    "issueDate": "02/06/2020",
+    "effectiveDate": "01/07/2020",
+    "impactLevel": "Cao",
+    "replaces": "Điều chỉnh mức giảm trừ gia cảnh tại Luật Thuế TNCN",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định mức giảm trừ gia cảnh bản thân người nộp thuế (11 triệu đồng/tháng) và mỗi người phụ thuộc (4,4 triệu đồng/tháng), đồng thời hướng dẫn bổ sung một số khoản thu nhập không tính vào thu nhập chịu thuế TNCN (TT 92/2015).",
+    "highlights": [
+      "Mức giảm trừ bản thân: 11 triệu đồng/tháng (132 triệu đồng/năm); mỗi người phụ thuộc: 4,4 triệu đồng/tháng.",
+      "TT 92/2015 bổ sung miễn thuế đối với khoản hỗ trợ đám hiếu/hỉ, khoản chi khám chữa bệnh hiểm nghèo cho bản thân và thân nhân người lao động.",
+      "Quy định rõ điều kiện ủy quyền quyết toán thuế TNCN cho doanh nghiệp chi trả thu nhập."
+    ],
+    "accountingTip": "Cập nhật hồ sơ đăng ký người phụ thuộc kèm CCCD 12 số (TT 86/2024) và theo dõi sát các nghị quyết điều chỉnh mức giảm trừ gia cảnh mới nếu được Quốc hội thông qua.",
+    "diffs": [
+      {
+        "topic": "Mức giảm trừ gia cảnh thuế TNCN",
+        "citation": "Nghị quyết 954/2020/UBTVQH14",
+        "oldRule": "Bản thân 9 triệu đồng/tháng, người phụ thuộc 3,6 triệu đồng/tháng.",
+        "newRule": "Nâng lên 11 triệu đồng/tháng cho bản thân và 4,4 triệu đồng/tháng cho mỗi người phụ thuộc."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nq954-1",
+        "text": "Kiểm tra giấy ủy quyền quyết toán TNCN và mã số/CCCD người phụ thuộc trước kỳ quyết toán 31/03"
+      }
+    ],
+    "keywords": [
+      "954/2020",
+      "92/2015",
+      "giam tru gia canh",
+      "11 trieu",
+      "4.4 trieu",
+      "tncn"
+    ]
+  },
+  {
+    "id": "bll45",
+    "code": "45/2019/QH14 & NĐ 145/2020",
+    "title": "Bộ luật Lao động 2019 và Nghị định 145/2020/NĐ-CP hướng dẫn quản lý lao động & tiền lương",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "20/11/2019",
+    "effectiveDate": "01/01/2021",
+    "impactLevel": "Cao",
+    "replaces": "Bộ luật Lao động 10/2012/QH13",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Khung pháp lý cốt lõi về hợp đồng lao động (chỉ còn 2 loại xác định và không xác định thời hạn), giới hạn làm thêm giờ, tiền lương làm thêm (150%, 200%, 300%) và nghĩa vụ nộp Báo cáo tình hình sử dụng lao động 6 tháng (05/06) và cả năm (05/12).",
+    "highlights": [
+      "Điều 4 NĐ 145/2020: Bắt buộc nộp Báo cáo tình hình sử dụng lao động (Mẫu 01/PLI) định kỳ 6 tháng (trước 05/06) và cả năm (trước 05/12) qua Cổng Dịch vụ công Quốc gia.",
+      "Quy định trả lương làm thêm giờ tối thiểu 150% (ngày thường), 200% (ngày nghỉ tuần), 300% (ngày lễ/tết); phần trả cao hơn mức bình thường được miễn thuế TNCN.",
+      "Doanh nghiệp có từ 10 lao động trở lên bắt buộc ban hành Nội quy lao động bằng văn bản và đăng ký với cơ quan lao động."
+    ],
+    "accountingTip": "Phối hợp chặt giữa HCNS và Kế toán tiền lương để tách riêng phần tiền lương làm thêm giờ cao hơn mức bình thường (được miễn thuế TNCN) và nộp đúng hạn Mẫu 01/PLI ngày 05/06 & 05/12.",
+    "diffs": [
+      {
+        "topic": "Báo cáo sử dụng lao động & Hợp đồng lao động",
+        "citation": "Bộ luật 45/2019 & Điều 4 NĐ 145/2020",
+        "oldRule": "Có thêm loại hợp đồng thời vụ dưới 12 tháng; báo cáo lao động nộp thủ công nhiều đầu mối.",
+        "newRule": "Bỏ hợp đồng thời vụ (chỉ còn 2 loại HĐLĐ); nộp Mẫu 01/PLI trực tuyến qua Cổng DVC Quốc gia trước 05/06 và 05/12."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "bll45-1",
+        "text": "Nộp Báo cáo tình hình sử dụng lao động Mẫu 01/PLI trước 05/06 và 05/12 hàng năm"
+      }
+    ],
+    "keywords": [
+      "45/2019",
+      "145/2020",
+      "bo luat lao dong",
+      "01/pli",
+      "lam them gio",
+      "hop dong lao dong"
+    ]
+  },
+  {
+    "id": "nd74",
+    "code": "74/2024/NĐ-CP",
+    "title": "Nghị định 74/2024/NĐ-CP quy định mức lương tối thiểu đối với người lao động",
+    "issuer": "Chính phủ",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "30/06/2024",
+    "effectiveDate": "01/07/2024",
+    "impactLevel": "Cao",
+    "replaces": "Nghị định 38/2022/NĐ-CP",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Điều chỉnh tăng bình quân 6% mức lương tối thiểu tháng và tối thiểu giờ theo 4 vùng (Vùng I: 4.960.000đ, Vùng II: 4.410.000đ, Vùng III: 3.860.000đ, Vùng IV: 3.450.000đ), trực tiếp làm sàn đóng BHXH và trần đóng BHTN.",
+    "highlights": [
+      "Mức lương tối thiểu tháng: Vùng I = 4.960.000đ; Vùng II = 4.410.000đ; Vùng III = 3.860.000đ; Vùng IV = 3.450.000đ.",
+      "Mức lương tối thiểu giờ: Vùng I = 23.800đ/giờ; Vùng II = 21.200đ/giờ; Vùng III = 18.600đ/giờ; Vùng IV = 16.600đ/giờ.",
+      "Tác động trực tiếp đến mức lương đóng BHXH thấp nhất và mức trần đóng BHTN (20 lần lương tối thiểu vùng = 99,2 triệu tại Vùng I)."
+    ],
+    "accountingTip": "Kiểm tra thang bảng lương và mức lương đóng BHXH của toàn bộ nhân viên để đảm bảo không thấp hơn lương tối thiểu vùng tại địa bàn đơn vị hoạt động.",
+    "diffs": [
+      {
+        "topic": "Mức lương tối thiểu vùng",
+        "citation": "Điều 3 NĐ 74/2024/NĐ-CP",
+        "oldRule": "NĐ 38/2022 quy định Vùng I: 4,68tr; Vùng II: 4,16tr; Vùng III: 3,64tr; Vùng IV: 3,25tr.",
+        "newRule": "Tăng lên Vùng I: 4,96tr; Vùng II: 4,41tr; Vùng III: 3,86tr; Vùng IV: 3,45tr (hiệu lực từ 01/07/2024)."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd74-1",
+        "text": "Đối chiếu mức lương đóng BHXH tối thiểu của nhân sự không thấp hơn lương tối thiểu vùng theo NĐ 74/2024"
+      }
+    ],
+    "keywords": [
+      "74/2024",
+      "luong toi thieu vung",
+      "4.960.000",
+      "san bhxh",
+      "tran bhtn"
+    ]
+  },
+  {
+    "id": "ldn59",
+    "code": "59/2020/QH15",
+    "title": "Luật Doanh nghiệp 2020 (quy định về vốn điều lệ, giao dịch liên quan & phân phối lợi nhuận)",
+    "issuer": "Quốc hội",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "17/06/2020",
+    "effectiveDate": "01/01/2021",
+    "impactLevel": "Cao",
+    "replaces": "Luật Doanh nghiệp 68/2014/QH13",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định các mốc pháp lý gắn chặt với kế toán vốn chủ sở hữu: thời hạn góp đủ vốn điều lệ trong 90 ngày, xử lý khi góp thiếu vốn, phê duyệt hợp đồng với người có liên quan và điều kiện chia lợi nhuận/cổ tức.",
+    "highlights": [
+      "Thành viên/cổ đông phải góp đủ vốn điều lệ trong thời hạn 90 ngày kể từ ngày cấp Giấy chứng nhận ĐKDN; nếu góp thiếu phải đăng ký điều chỉnh giảm vốn trong 30 ngày.",
+      "Rủi ro thuế lớn: nếu doanh nghiệp chưa góp đủ vốn điều lệ theo tiến độ mà phát sinh đi vay, phần chi phí lãi vay tương ứng với vốn điều lệ còn thiếu sẽ bị loại khi tính thuế TNDN.",
+      "Chỉ được chia lợi nhuận/cổ tức sau khi đã hoàn thành nghĩa vụ thuế, bù đắp lỗ lũy kế và đảm bảo thanh toán đủ các khoản nợ đến hạn."
+    ],
+    "accountingTip": "Kiểm tra số dư TK 411 so với Giấy chứng nhận ĐKDN; tránh để tình trạng tồn quỹ tiền mặt ảo lớn nhưng vẫn vay ngân hàng dẫn đến bị loại chi phí lãi vay.",
+    "diffs": [
+      {
+        "topic": "Góp vốn điều lệ & Ảnh hưởng chi phí lãi vay",
+        "citation": "Luật Doanh nghiệp 59/2020 & TT 96/2015",
+        "oldRule": "Nhiều doanh nghiệp để vốn điều lệ ảo lớn nhưng góp thiếu hoặc góp bằng tiền mặt không có chứng từ ngân hàng.",
+        "newRule": "Siết chặt hạn góp vốn 90 ngày; tổ chức góp vốn bắt buộc không dùng tiền mặt (NĐ 222/2013) và lãi vay phần vốn góp thiếu bị loại khỏi chi phí TNDN."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ldn59-1",
+        "text": "Kiểm tra tiến độ góp đủ vốn điều lệ (90 ngày) và biên bản phê duyệt trước khi chia cổ tức/lợi nhuận"
+      }
+    ],
+    "keywords": [
+      "59/2020",
+      "luat doanh nghiep",
+      "von dieu le",
+      "90 ngay",
+      "chia co tuc",
+      "lai vay von thieu"
+    ]
+  },
+  {
+    "id": "cd2024",
+    "code": "50/2024/QH15 & NĐ 191/2013",
+    "title": "Luật Công đoàn 2024 và quy định đóng Kinh phí Công đoàn 2%",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "27/11/2024",
+    "effectiveDate": "01/07/2025",
+    "impactLevel": "Trung bình",
+    "replaces": "Luật Công đoàn 12/2012/QH13",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Tiếp tục duy trì nghĩa vụ đóng Kinh phí Công đoàn bằng 2% quỹ tiền lương làm căn cứ đóng BHXH bắt buộc đối với mọi doanh nghiệp (kể cả doanh nghiệp chưa thành lập công đoàn cơ sở), đồng thời bổ sung các trường hợp được miễn, giảm, tạm dừng đóng khi gặp khó khăn.",
+    "highlights": [
+      "Mức đóng 2% quỹ tiền lương làm căn cứ đóng BHXH bắt buộc do doanh nghiệp chi trả (được tính vào chi phí được trừ TNDN).",
+      "Áp dụng bắt buộc với mọi doanh nghiệp có sử dụng lao động thuộc diện đóng BHXH, không phân biệt đã có tổ chức công đoàn cơ sở hay chưa.",
+      "Luật Công đoàn 2024 (hiệu lực 01/07/2025) bổ sung cơ chế xem xét miễn, giảm, tạm dừng đóng KPCĐ đối với doanh nghiệp gặp khó khăn phải thu hẹp sản xuất/tạm ngừng hoạt động."
+    ],
+    "accountingTip": "Hạch toán Kinh phí Công đoàn 2% vào TK 3382 cùng kỳ trích BHXH hàng tháng và nộp đúng hạn cho Liên đoàn Lao động quận/huyện.",
+    "diffs": [
+      {
+        "topic": "Miễn, giảm, tạm dừng đóng Kinh phí Công đoàn 2%",
+        "citation": "Luật Công đoàn 50/2024/QH15",
+        "oldRule": "Luật 2012 chưa quy định cơ chế miễn, giảm hoặc tạm dừng đóng KPCĐ 2% khi doanh nghiệp gặp khó khăn.",
+        "newRule": "Từ 01/07/2025 cho phép xem xét miễn, giảm hoặc tạm dừng đóng KPCĐ khi doanh nghiệp gặp khó khăn theo quy định."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "cd2024-1",
+        "text": "Đối chiếu nghĩa vụ trích và nộp Kinh phí Công đoàn 2% hàng tháng trên quỹ lương đóng BHXH"
+      }
+    ],
+    "keywords": [
+      "50/2024",
+      "191/2013",
+      "cong doan",
+      "kinh phi cong doan",
+      "2%",
+      "3382"
+    ]
+  },
+  {
+    "id": "tt07",
+    "code": "07/2016 & TT 28/2015/TT-BLĐTBXH",
+    "title": "Thông tư 07/2016 (Báo cáo ATVSLĐ) và Thông tư 28/2015 (Báo cáo Bảo hiểm thất nghiệp)",
+    "issuer": "Bộ LĐTBXH (nay là Bộ Nội vụ)",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "15/05/2016",
+    "effectiveDate": "01/07/2016",
+    "impactLevel": "Trung bình",
+    "replaces": "Quy định báo cáo định kỳ đầu năm về lao động & an toàn vệ sinh lao động",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định 2 báo cáo định kỳ đầu năm mà bộ phận HCNS/An toàn lao động thường bỏ sót: Báo cáo công tác An toàn, vệ sinh lao động (trước 10/01 hàng năm) và Báo cáo tình hình tham gia Bảo hiểm thất nghiệp (trước 15/01 hàng năm).",
+    "highlights": [
+      "Thông tư 07/2016/TT-BLĐTBXH: Doanh nghiệp nộp Báo cáo công tác ATVSLĐ (Phụ lục II) trước ngày 10/01 năm sau.",
+      "Thông tư 28/2015/TT-BLĐTBXH: Nộp Báo cáo tình hình tham gia Bảo hiểm thất nghiệp (Mẫu số 33) trước ngày 15/01 năm sau.",
+      "Nếu không nộp hoặc nộp chậm có thể bị xử phạt vi phạm hành chính trong lĩnh vực lao động."
+    ],
+    "accountingTip": "Phân công rõ cho bộ phận HCNS / HSE lập và nộp 2 báo cáo đầu năm này trước ngày 10/01 và 15/01 để tránh chồng chéo với lịch quyết toán của phòng Kế toán.",
+    "diffs": [
+      {
+        "topic": "Báo cáo định kỳ lao động đầu năm",
+        "citation": "TT 07/2016 & TT 28/2015/TT-BLĐTBXH",
+        "oldRule": "Thường bị bỏ sót do không nằm trong hệ thống tờ khai thuế điện tử eTax.",
+        "newRule": "Được tích hợp sẵn vào Lịch báo cáo cả năm (12 tháng) trên Kế toán Gil và gắn trực tiếp cho bộ phận HCNS / HSE."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt07-1",
+        "text": "Phối hợp HCNS nộp Báo cáo ATVSLĐ (trước 10/01) và Báo cáo BHTN (trước 15/01) hàng năm"
+      }
+    ],
+    "keywords": [
+      "07/2016",
+      "28/2015",
+      "atvsld",
+      "an toan lao dong",
+      "bhtn",
+      "bao cao dau nam"
+    ]
   }
 ]

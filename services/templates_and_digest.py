@@ -48,8 +48,26 @@ DOCUMENT_LINEAGES: list[dict[str, Any]] = [
     {
         "domain": "Bảo hiểm xã hội & Tiền lương",
         "chain": [
-            {"level": "Luật cũ", "code": "58/2014/QH13", "note": "Hết hiệu lực từ 01/07/2025"},
-            {"level": "Luật thay thế", "code": "41/2024/QH15", "note": "Mở rộng BHXH bắt buộc (Giám đốc không hưởng lương, chủ hộ KD, part-time)"},
+            {"level": "Bộ luật nền", "code": "45/2019/QH14 & NĐ 145/2020", "note": "HĐLĐ, làm thêm giờ, báo cáo lao động 05/06 & 05/12"},
+            {"level": "Lương tối thiểu", "code": "74/2024/NĐ-CP", "note": "Sàn đóng BHXH & trần đóng BHTN theo 4 vùng"},
+            {"level": "Luật BHXH mới", "code": "41/2024/QH15", "note": "Mở rộng BHXH bắt buộc (Giám đốc không hưởng lương, chủ hộ KD, part-time)"},
+            {"level": "Công đoàn", "code": "50/2024/QH15 & NĐ 191/2013", "note": "Kinh phí Công đoàn 2% quỹ lương đóng BHXH"},
+        ],
+    },
+    {
+        "domain": "Khấu hao TSCĐ, Dự phòng & Xử phạt Kế toán",
+        "chain": [
+            {"level": "Khấu hao TSCĐ", "code": "45/2013/TT-BTC", "note": "Nguyên giá ≥ 30 triệu & khung thời gian khấu hao Phụ lục I"},
+            {"level": "Dự phòng", "code": "48/2019 & TT 24/2022/TT-BTC", "note": "Trích lập dự phòng hàng tồn kho, nợ khó đòi, bảo hành"},
+            {"level": "Xử phạt kế toán", "code": "41/2018/NĐ-CP", "note": "Phạt chậm nộp BCTC, không kiểm toán bắt buộc (khác NĐ 125 về thuế)"},
+        ],
+    },
+    {
+        "domain": "Chính sách SME, Doanh nghiệp & Miễn giảm 2025–2026",
+        "chain": [
+            {"level": "Luật Doanh nghiệp", "code": "59/2020/QH15", "note": "Góp đủ vốn điều lệ trong 90 ngày, điều kiện chia lợi nhuận"},
+            {"level": "Quản lý thuế", "code": "126/2020 & NĐ 91/2022/NĐ-CP", "note": "Tạm nộp TNDN 4 quý ≥ 80%, tiêu chí khai tháng/quý mốc 50 tỷ"},
+            {"level": "Chính sách mới", "code": "198/2025/QH15", "note": "Miễn TNDN 3 năm cho SME mới thành lập, bỏ lệ phí môn bài & thuế khoán từ 01/01/2026"},
         ],
     },
 ]
