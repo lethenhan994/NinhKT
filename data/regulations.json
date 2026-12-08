@@ -1,5 +1,299 @@
 [
   {
+    "id": "doc-8e48bab1a6",
+    "code": "TIN-27112026-348",
+    "title": "Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp",
+    "issuer": "BHXH Việt Nam / Chính phủ",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "27/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Công báo Chính phủ — Văn bản mới ban hành",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp",
+    "highlights": [
+      "Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp"
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-8e48bab1a6-1",
+        "text": "Rà soát nội dung mới: Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp"
+      }
+    ],
+    "keywords": [
+      "tin-27112026-348",
+      "lao-dong-bhxh",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-424-2026-nd-cp-472055.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-4ffe779988",
+    "code": "181/2025/NĐ-CP",
+    "title": "Thay thế Phụ lục II ban hành kèm theo Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng được",
+    "issuer": "Chính phủ",
+    "category": "thue-gtgt",
+    "categoryLabel": "Thuế GTGT",
+    "issueDate": "26/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Cao",
+    "replaces": "Cập nhật từ Công báo Chính phủ — Văn bản mới ban hành",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Thay thế Phụ lục II ban hành kèm theo Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng được sửa đổi, bổ sung bởi Nghị định số 359/2025/NĐ-CP và Nghị định số 144/2026/NĐ-CP",
+    "highlights": [
+      "Thay thế Phụ lục II ban hành kèm theo Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng được sửa đổi, bổ sung bởi Nghị định số 359/2025/NĐ-CP và Nghị định số 144/2026/NĐ-CP"
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-4ffe779988-1",
+        "text": "Rà soát nội dung mới: Thay thế Phụ lục II ban hành kèm theo Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy đ"
+      }
+    ],
+    "keywords": [
+      "181/2025/nđ-cp",
+      "thue-gtgt",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-421-2026-nd-cp-471997.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-bb01947f49",
+    "code": "TIN-07122026-036",
+    "title": "Thương mại điện tử Việt Nam dự kiến vượt 37 tỷ USD năm nay",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "07/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Quy mô thị trường thương mại điện tử dự kiến tăng gần 21% năm nay, vượt 37 tỷ USD, theo Bộ Công Thương.",
+    "highlights": [
+      "Quy mô thị trường thương mại điện tử dự kiến tăng gần 21% năm nay, vượt 37 tỷ USD, theo Bộ Công Thương."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-bb01947f49-1",
+        "text": "Rà soát nội dung mới: Thương mại điện tử Việt Nam dự kiến vượt 37 tỷ USD năm nay"
+      }
+    ],
+    "keywords": [
+      "tin-07122026-036",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/thuong-mai-dien-tu-viet-nam-du-kien-vuot-37-ty-usd-nam-nay-5153422.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-e49cfdcc28",
+    "code": "TIN-07122026-471",
+    "title": "VCCI: Doanh nghiệp làm đúng hướng dẫn vẫn bị truy thu thuế, chịu phạt",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "xu-phat",
+    "categoryLabel": "Xử phạt thuế & HĐ",
+    "issueDate": "07/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Cùng một quy định nhưng mỗi địa phương hiểu một kiểu khiến nhiều doanh nghiệp dù làm đúng hướng dẫn thuế vẫn bị truy thu, xử phạt, theo ông Đậu Anh Tuấn.",
+    "highlights": [
+      "Cùng một quy định nhưng mỗi địa phương hiểu một kiểu khiến nhiều doanh nghiệp dù làm đúng hướng dẫn thuế vẫn bị truy thu, xử phạt, theo ông Đậu Anh Tuấn."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-e49cfdcc28-1",
+        "text": "Rà soát nội dung mới: VCCI: Doanh nghiệp làm đúng hướng dẫn vẫn bị truy thu thuế, chịu phạt"
+      }
+    ],
+    "keywords": [
+      "tin-07122026-471",
+      "xu-phat",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/vcci-doanh-nghiep-lam-dung-huong-dan-van-bi-truy-thu-thue-chiu-phat-5153164.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-534fa6e081",
+    "code": "TIN-12082026-378",
+    "title": "Hàng Việt bán sang Mỹ, châu Âu: Phải xây dựng mạng lưới phân phối chuyên nghiệp thay vì gửi từng bưu kiện",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/08/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Tại Diễn đàn cấp cao Thương mại điện tử xuyên biên giới và kết nối hệ sinh thái toàn cầu (GCBES 2026) diễn ra sáng 8-12 ở Đà Nẵng, nhiều chuyên gia đã chỉ ra những thay đổi trong cách thức hàng Việt qua Mỹ, châu Âu và các nước.",
+    "highlights": [
+      "Tại Diễn đàn cấp cao Thương mại điện tử xuyên biên giới và kết nối hệ sinh thái toàn cầu (GCBES 2026) diễn ra sáng 8-12 ở Đà Nẵng, nhiều chuyên gia đã chỉ ra những thay đổi trong cách thức hàng Việt qua Mỹ, châu Âu và các nước."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-534fa6e081-1",
+        "text": "Rà soát nội dung mới: Hàng Việt bán sang Mỹ, châu Âu: Phải xây dựng mạng lưới phân phối chuyên nghiệp thay vì gửi từng bưu kiện"
+      }
+    ],
+    "keywords": [
+      "tin-12082026-378",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/hang-viet-ban-sang-my-chau-au-phai-xay-dung-mang-luoi-phan-phoi-chuyen-nghiep-thay-vi-gui-tung-buu-kien-100261208105613055.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-2ff06fd246",
+    "code": "TIN-12072026-743",
+    "title": "Bị tạm hoãn xuất cảnh, kiều bào liên hệ ngay cán bộ thuế ghi trong thông báo",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/07/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Nếu bị tạm hoãn xuất cảnh, bà con có thể liên hệ trực tiếp với cán bộ thuế có thông tin trong thông báo để được hỗ trợ.",
+    "highlights": [
+      "Nếu bị tạm hoãn xuất cảnh, bà con có thể liên hệ trực tiếp với cán bộ thuế có thông tin trong thông báo để được hỗ trợ."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-2ff06fd246-1",
+        "text": "Rà soát nội dung mới: Bị tạm hoãn xuất cảnh, kiều bào liên hệ ngay cán bộ thuế ghi trong thông báo"
+      }
+    ],
+    "keywords": [
+      "tin-12072026-743",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/bi-tam-hoan-xuat-canh-kieu-bao-lien-he-ngay-can-bo-thue-ghi-trong-thong-bao-100261207161342786.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-a57770b8f1",
+    "code": "TIN-12072026-518",
+    "title": "Đừng để doanh nghiệp phải chờ hưởng ưu đãi thuế",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/07/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Chỉ còn chưa đầy một tháng nữa là bước sang năm 2027, VCCI kiến nghị sớm có hướng dẫn về tiêu chí hưởng ưu đãi thuế, tránh để doanh nghiệp lúng túng khi chính sách mới có hiệu lực từ đầu năm.",
+    "highlights": [
+      "Chỉ còn chưa đầy một tháng nữa là bước sang năm 2027, VCCI kiến nghị sớm có hướng dẫn về tiêu chí hưởng ưu đãi thuế, tránh để doanh nghiệp lúng túng khi chính sách mới có hiệu lực từ đầu năm."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-a57770b8f1-1",
+        "text": "Rà soát nội dung mới: Đừng để doanh nghiệp phải chờ hưởng ưu đãi thuế"
+      }
+    ],
+    "keywords": [
+      "tin-12072026-518",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/dung-de-doanh-nghiep-phai-cho-huong-uu-dai-thue-100261207145114851.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-d892334d33",
     "code": "TIN-12062026-385",
     "title": "Thịt bò giả được bỏ sỉ cho doanh nghiệp, tuồn vào quán ăn ở TP.HCM",
