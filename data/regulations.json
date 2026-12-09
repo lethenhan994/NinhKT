@@ -14,7 +14,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -56,7 +57,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -98,7 +100,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -140,7 +143,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -182,7 +186,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -224,7 +229,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -266,7 +272,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -308,7 +315,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -350,7 +358,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -392,7 +401,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -434,7 +444,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -476,7 +487,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -518,7 +530,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -560,7 +573,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -602,7 +616,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -644,7 +659,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -686,7 +702,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -714,6 +731,295 @@
     "isAutoSynced": true
   },
   {
+    "id": "datdai2024",
+    "code": "31/2024/QH15 & NĐ 103/2024",
+    "title": "Luật Đất đai 2024 và Nghị định 103/2024/NĐ-CP về tiền sử dụng đất, tiền thuê đất KCN",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "30/07/2024",
+    "effectiveDate": "01/08/2024",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Đất đai 45/2013/QH13 & Nghị định 46/2014/NĐ-CP",
+    "affectedTypes": [
+      "kcn-ha-tang"
+    ],
+    "affectedRegimes": [
+      "tt99"
+    ],
+    "summary": "Quy định hình thức thuê đất trả tiền hàng năm và trả tiền một lần cho cả thời gian thuê đối với chủ đầu tư hạ tầng KCN; nguyên tắc xác định giá đất, miễn tiền thuê đất trong thời gian XDCB cơ bản (tối đa 3 năm) và miễn giảm theo địa bàn/lĩnh vực ưu đãi.",
+    "highlights": [
+      "Điều 202 Luật Đất đai 2024: Chủ đầu tư KCN được cho thuê lại đất gắn với hạ tầng theo hình thức trả tiền 1 lần (nếu thuê Nhà nước trả tiền 1 lần) hoặc trả tiền hàng năm.",
+      "NĐ 103/2024/NĐ-CP: Quy định hồ sơ, trình tự tính và miễn tiền thuê đất trong thời gian xây dựng cơ bản (tối đa 3 năm kể từ ngày có quyết định cho thuê đất).",
+      "Thời hạn nộp tiền thuê đất hàng năm chia 2 kỳ: kỳ 1 chậm nhất ngày 31/05 (50%) và kỳ 2 chậm nhất ngày 31/10 (50%)."
+    ],
+    "accountingTip": "Theo dõi chặt ngày quyết định giao/cho thuê đất từng đợt giải phóng mặt bằng để nộp hồ sơ miễn tiền thuê đất XDCB kịp thời và hạch toán đúng chi phí thuê đất vào giá vốn hạ tầng KCN.",
+    "diffs": [
+      {
+        "topic": "Quyền cho thuê lại đất & Bảng giá đất KCN",
+        "citation": "Điều 202 Luật Đất đai 31/2024 & NĐ 103/2024",
+        "oldRule": "Khung giá đất 5 năm theo Luật Đất đai 2013 thường chênh lớn với giá thị trường và thủ tục miễn tiền thuê đất kéo dài.",
+        "newRule": "Bỏ khung giá đất, áp dụng Bảng giá đất sát thị trường từ 01/01/2026; chuẩn hóa quy trình khấu trừ tiền bồi thường GPMB vào tiền thuê đất phải nộp."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "datdai-1",
+        "text": "Đối chiếu quyết định cho thuê đất, số tiền bồi thường GPMB được khấu trừ và thông báo nộp tiền thuê đất (31/05 & 31/10)"
+      }
+    ],
+    "keywords": [
+      "31/2024",
+      "103/2024",
+      "luat dat dai",
+      "tien thue dat",
+      "kcn",
+      "gpmb",
+      "khau tru gpmb"
+    ]
+  },
+  {
+    "id": "nd35kcn",
+    "code": "35/2022/NĐ-CP",
+    "title": "Nghị định 35/2022/NĐ-CP quy định về quản lý Khu công nghiệp và Khu kinh tế",
+    "issuer": "Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "28/05/2022",
+    "effectiveDate": "15/07/2022",
+    "impactLevel": "Rất cao",
+    "replaces": "Nghị định 82/2018/NĐ-CP",
+    "affectedTypes": [
+      "kcn-ha-tang"
+    ],
+    "affectedRegimes": [
+      "tt99"
+    ],
+    "summary": "Khung pháp lý trực tiếp điều chỉnh hoạt động của Chủ đầu tư hạ tầng KCN (như KCN Gilimex Bắc Ninh): nghĩa vụ đầu tư đồng bộ hạ tầng kỹ thuật, trạm xử lý nước thải tập trung, quỹ đất cho thuê lại, tỷ lệ lấp đầy và chế độ báo cáo gửi Ban Quản lý các KCN tỉnh.",
+    "highlights": [
+      "Quy định điều kiện đầu tư xây dựng hạ tầng KCN, quỹ đất dành cho doanh nghiệp nhỏ và vừa / công nghiệp hỗ trợ theo quy hoạch được duyệt.",
+      "Chủ đầu tư phải thực hiện chế độ báo cáo định kỳ (6 tháng và hàng năm) về tiến độ hạ tầng, diện tích GPMB, diện tích cho thuê lại và tỷ lệ lấp đầy gửi Ban Quản lý các KCN tỉnh Bắc Ninh.",
+      "Đồng bộ số liệu diện tích đất cho thuê lại giữa Ban Quản lý KCN, Sở NN&MT và Cơ quan Thuế."
+    ],
+    "accountingTip": "Luôn đối chiếu diện tích đất thương phẩm đã bàn giao cho nhà đầu tư thứ cấp giữa Phòng Kinh doanh KCN, Ban QLDA và Phòng Kế toán trước khi gửi báo cáo Ban Quản lý các KCN tỉnh Bắc Ninh.",
+    "diffs": [
+      {
+        "topic": "Quản lý vận hành & Báo cáo Chủ đầu tư KCN",
+        "citation": "Nghị định 35/2022/NĐ-CP",
+        "oldRule": "NĐ 82/2018 chưa phân tách rõ các mô hình KCN sinh thái, KCN hỗ trợ, KCN chuyên ngành.",
+        "newRule": "Mở rộng mô hình KCN đa ngành/sinh thái/công nghệ cao và chuẩn hóa nghĩa vụ báo cáo tiến độ hạ tầng, tỷ lệ lấp đầy."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd35-1",
+        "text": "Gửi báo cáo tiến độ hạ tầng, diện tích cho thuê lại & tỷ lệ lấp đầy KCN cho Ban Quản lý các KCN tỉnh Bắc Ninh (20/06 & 20/12)"
+      }
+    ],
+    "keywords": [
+      "35/2022",
+      "khu cong nghiep",
+      "kcn",
+      "ban quan ly kcn",
+      "ty le lap day",
+      "ha tang kcn"
+    ]
+  },
+  {
+    "id": "dt61nd29",
+    "code": "61/2020/QH14 & NĐ 29/2021",
+    "title": "Luật Đầu tư 2020 và Nghị định 29/2021/NĐ-CP về giám sát, đánh giá đầu tư dự án KCN",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "26/03/2021",
+    "effectiveDate": "26/03/2021",
+    "impactLevel": "Rất cao",
+    "replaces": "Luật Đầu tư 67/2014 & NĐ 84/2015",
+    "affectedTypes": [
+      "kcn-ha-tang"
+    ],
+    "affectedRegimes": [
+      "tt99"
+    ],
+    "summary": "Quy định nghĩa vụ lập và nộp Báo cáo tình hình thực hiện dự án đầu tư hàng quý/năm trên Hệ thống thông tin quốc gia về đầu tư (TT 03/2021/TT-BKHĐT) và Báo cáo giám sát, đánh giá đầu tư định kỳ 6 tháng (10/07) và cả năm (10/02 năm sau).",
+    "highlights": [
+      "Báo cáo tình hình thực hiện dự án đầu tư hàng quý (trước ngày 10 tháng đầu quý sau: 10/01, 10/04, 10/07, 10/10) gửi Ban Quản lý các KCN tỉnh.",
+      "NĐ 29/2021/NĐ-CP: Nộp Báo cáo giám sát, đánh giá đầu tư 6 tháng trước ngày 10/07 và cả năm trước ngày 10/02 năm sau.",
+      "Theo dõi sát tiến độ giải ngân vốn đầu tư (vốn chủ sở hữu & vốn vay) so với tiến độ cam kết trên Giấy chứng nhận đăng ký đầu tư."
+    ],
+    "accountingTip": "Số liệu vốn đầu tư thực hiện lũy kế trên báo cáo giám sát đầu tư phải khớp với số dư TK 2412 (XDCB dở dang) và giá trị hạ tầng đã hoàn thành trên sổ kế toán.",
+    "diffs": [
+      {
+        "topic": "Báo cáo giám sát đánh giá đầu tư dự án hạ tầng",
+        "citation": "Luật Đầu tư 61/2020 & NĐ 29/2021/NĐ-CP",
+        "oldRule": "Báo cáo giấy dễ trễ hạn và không đồng bộ với dữ liệu Cổng thông tin quốc gia về đầu tư.",
+        "newRule": "Thực hiện báo cáo trực tuyến theo kỳ quý (ngày 10 đầu quý sau) và báo cáo GSĐGĐT định kỳ 6 tháng/năm."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd29-1",
+        "text": "Nộp Báo cáo tình hình thực hiện dự án đầu tư hàng quý (ngày 10 đầu quý sau) & Báo cáo GSĐGĐT (10/02 & 10/07)"
+      }
+    ],
+    "keywords": [
+      "61/2020",
+      "29/2021",
+      "luat dau tu",
+      "giam sat dau tu",
+      "bao cao du an",
+      "kcn"
+    ]
+  },
+  {
+    "id": "bvmt2020",
+    "code": "72/2020/QH14 & NĐ 08/2022",
+    "title": "Luật Bảo vệ Môi trường 2020 và Nghị định 08/2022 (sửa bởi NĐ 05/2025) đối với KCN",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "17/11/2020",
+    "effectiveDate": "01/01/2022",
+    "impactLevel": "Cao",
+    "replaces": "Luật BVMT 55/2014/QH13",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "san-xuat"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định yêu cầu bắt buộc về hạ tầng bảo vệ môi trường KCN (hệ thống thu gom nước mưa tách biệt nước thải, trạm xử lý nước thải tập trung, hệ thống quan trắc tự động liên tục) và nộp Báo cáo công tác bảo vệ môi trường hàng năm trước ngày 15/01 năm sau.",
+    "highlights": [
+      "Chủ đầu tư hạ tầng KCN chỉ được tiếp nhận dự án thứ cấp khi đã hoàn thành hạ tầng bảo vệ môi trường và có Giấy phép môi trường theo quy định.",
+      "Lập và nộp Báo cáo công tác bảo vệ môi trường định kỳ hàng năm trước ngày 15/01 năm sau (TT 02/2022/TT-BTNMT).",
+      "Hạch toán riêng doanh thu, chi phí dịch vụ xử lý nước thải tập trung và phí bảo vệ môi trường thu từ nhà đầu tư thứ cấp."
+    ],
+    "accountingTip": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và phí BVMT.",
+    "diffs": [
+      {
+        "topic": "Giấy phép môi trường & Báo cáo môi trường KCN",
+        "citation": "Luật 72/2020 & NĐ 08/2022 (sửa bởi NĐ 05/2025)",
+        "oldRule": "Tách rời nhiều loại giấy phép xả thải, xác nhận hoàn thành công trình BVMT riêng lẻ.",
+        "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; yêu cầu quan trắc tự động truyền số liệu về Sở NN&MT và báo cáo trước 15/01."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "bvmt-1",
+        "text": "Nộp Báo cáo công tác Bảo vệ môi trường KCN năm trước hạn 15/01 & đối chiếu phí xử lý nước thải"
+      }
+    ],
+    "keywords": [
+      "72/2020",
+      "08/2022",
+      "05/2025",
+      "moi truong",
+      "xu ly nuoc thai",
+      "giay phep moi truong",
+      "kcn"
+    ]
+  },
+  {
+    "id": "sddpnn",
+    "code": "48/2010/QH12 & TT 153/2011",
+    "title": "Luật Thuế Sử dụng đất phi nông nghiệp & Thông tư 153/2011/TT-BTC (đất sản xuất kinh doanh KCN)",
+    "issuer": "Quốc hội / Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "17/06/2010",
+    "effectiveDate": "01/01/2012",
+    "impactLevel": "Cao",
+    "replaces": "Pháp lệnh Thuế nhà, đất",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "san-xuat"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133"
+    ],
+    "summary": "Quy định kê khai (Mẫu 02/TK-SDDPNN trong 30 ngày kể từ ngày phát sinh biến động đất) và nộp Thuế sử dụng đất phi nông nghiệp hàng năm (thuế suất 0,03% đối với đất SXKD, hạn nộp chậm nhất ngày 31/10 hàng năm).",
+    "highlights": [
+      "Đất sản xuất, kinh doanh phi nông nghiệp áp dụng mức thuế suất 0,03% trên giá tính thuế theo bảng giá đất ổn định chu kỳ 5 năm.",
+      "Chủ đầu tư KCN có trách nhiệm kê khai lần đầu hoặc khai lại khi có thay đổi diện tích đất được giao/cho thuê lại.",
+      "Thời hạn nộp tiền thuế sử dụng đất phi nông nghiệp hàng năm chậm nhất là ngày 31/10 (trừ trường hợp thuộc diện miễn giảm theo địa bàn ưu đãi)."
+    ],
+    "accountingTip": "Kiểm tra thông báo thuế đất phi nông nghiệp hàng năm (hạn 31/10) và đối chiếu diện tích đất công cộng/hạ tầng dùng chung được miễn thuế so với diện tích đất thương phẩm.",
+    "diffs": [
+      {
+        "topic": "Kê khai & Nộp thuế đất phi nông nghiệp KCN",
+        "citation": "Luật 48/2010/QH12 & TT 153/2011/TT-BTC",
+        "oldRule": "Dễ kê khai nhầm cả phần diện tích đất giao thông, cây xanh công cộng vào diện tích chịu thuế.",
+        "newRule": "Rà soát tách rõ diện tích đất sản xuất kinh doanh chịu thuế suất 0,03% và phần diện tích miễn thuế theo quy hoạch 1/500."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "sddpnn-1",
+        "text": "Đối chiếu thông báo và nộp Thuế sử dụng đất phi nông nghiệp hàng năm trước ngày 31/10"
+      }
+    ],
+    "keywords": [
+      "48/2010",
+      "153/2011",
+      "dat phi nong nghiep",
+      "02/tk-sddpnn",
+      "0.03%",
+      "31/10"
+    ]
+  },
+  {
+    "id": "dtkcn99",
+    "code": "TT 99/2025 (Doanh thu KCN)",
+    "title": "Quy định hạch toán Doanh thu nhận trước cho thuê lại đất KCN theo Thông tư 99/2025/TT-BTC",
+    "issuer": "Bộ Tài chính",
+    "category": "ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "27/10/2025",
+    "effectiveDate": "01/01/2026",
+    "impactLevel": "Rất cao",
+    "replaces": "Điểm ghi nhận doanh thu 1 lần cũ tại Thông tư 200/2014/TT-BTC",
+    "affectedTypes": [
+      "kcn-ha-tang"
+    ],
+    "affectedRegimes": [
+      "tt99"
+    ],
+    "summary": "Thay đổi trọng yếu nhất đối với Chủ đầu tư hạ tầng KCN từ năm 2026: khoản tiền cho thuê lại đất KCN nhận trước cho nhiều năm (30–50 năm) phải hạch toán vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ dần theo thời gian thuê, đồng thời tách biệt với cách tính thuế TNDN (phát sinh thuế TNDN hoãn lại theo VAS 17).",
+    "highlights": [
+      "Bắt buộc ghi nhận tiền thuê lại đất KCN nhận trước nhiều năm vào TK 3387 và phân bổ doanh thu, giá vốn tương ứng hàng năm theo thời hạn hợp đồng thuê lại đất.",
+      "Chú ý chênh lệch tạm thời giữa kế toán (phân bổ dần theo TT 99/2025) và thuế TNDN (nếu doanh nghiệp chọn nộp thuế TNDN 1 lần khi nhận tiền hoặc phân bổ theo số năm trả tiền trước) → hạch toán Tài sản thuế TNDN hoãn lại (TK 243).",
+      "Ảnh hưởng trực tiếp đến chỉ tiêu Doanh thu, Lợi nhuận trên BCTC riêng và BCTC hợp nhất của Công ty mẹ niêm yết (GIL)."
+    ],
+    "accountingTip": "Xây dựng bảng theo dõi phân bổ TK 3387 và TK 242/giá vốn đất KCN chi tiết theo từng hợp đồng khách hàng thứ cấp và làm việc sớm với đơn vị kiểm toán hợp nhất GIL cho kỳ 2026.",
+    "diffs": [
+      {
+        "topic": "Ghi nhận doanh thu cho thuê lại đất KCN trả tiền 1 lần",
+        "citation": "Thông tư 99/2025/TT-BTC (so với TT 200/2014)",
+        "oldRule": "TT 200/2014 từng cho phép ghi nhận doanh thu 1 lần nếu đáp ứng đủ 4 điều kiện (thời gian thuê > 90% thời gian hữu ích, không hủy ngang, thu tiền ≥ 90%...).",
+        "newRule": "Từ 01/01/2026 theo TT 99/2025, doanh thu nhận trước cho thuê đất KCN nhiều năm phải ghi nhận vào Doanh thu chưa thực hiện (TK 3387) và phân bổ đều theo thời hạn thuê."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "dtkcn-1",
+        "text": "Thiết lập sổ chi tiết phân bổ TK 3387 & chênh lệch tạm thời TK 243 theo từng hợp đồng thuê lại đất KCN từ 01/01/2026"
+      }
+    ],
+    "keywords": [
+      "3387",
+      "doanh thu kcn",
+      "cho thue lai dat",
+      "phan bo 50 nam",
+      "tt99 kcn",
+      "thue hoan lai",
+      "243"
+    ]
+  },
+  {
     "id": "tt99",
     "code": "99/2025/TT-BTC",
     "title": "Thông tư 99/2025/TT-BTC hướng dẫn Chế độ kế toán doanh nghiệp",
@@ -727,7 +1033,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99"
@@ -793,7 +1100,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt133"
@@ -888,7 +1196,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -952,7 +1261,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1002,7 +1312,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1065,7 +1376,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1122,7 +1434,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1175,7 +1488,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1228,7 +1542,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1280,7 +1595,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1331,7 +1647,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1434,7 +1751,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1486,7 +1804,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1539,7 +1858,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1605,7 +1925,8 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd"
+      "tmdt-hkd",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1661,7 +1982,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1710,7 +2032,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1758,7 +2081,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1808,7 +2132,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1858,7 +2183,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1910,7 +2236,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -1959,7 +2286,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2014,7 +2342,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2113,7 +2442,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2163,7 +2493,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2213,7 +2544,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2262,7 +2594,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2312,7 +2645,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
@@ -2362,7 +2696,8 @@
     "affectedTypes": [
       "thuong-mai",
       "san-xuat",
-      "xnk"
+      "xnk",
+      "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",

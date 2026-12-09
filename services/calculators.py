@@ -626,6 +626,114 @@ def generate_annual_company_reports(
                 "Luật BHXH 41/2024 mở rộng đối tượng đóng bắt buộc (Giám đốc không hưởng lương, part-time) và nới hạn đóng thêm 1 tháng.",
             )
 
+        # 7. Báo cáo đặc thù bắt buộc cho Chủ đầu tư Hạ tầng KCN (VD: KCN Gilimex Bắc Ninh)
+        if profile.get("businessType") == "kcn-ha-tang":
+            add_rep(
+                "kcn-bvmt",
+                date(year, 1, 15),
+                f"Báo cáo công tác Bảo vệ Môi trường KCN năm {year - 1} (Trạm XLNT & quan trắc tự động)",
+                "Mẫu 05A (TT 02/2022/TT-BTNMT)",
+                "Sở NN&MT & Ban Quản lý các KCN tỉnh Bắc Ninh",
+                "Luật BVMT 72/2020 & NĐ 08/2022 (sửa bởi NĐ 05/2025)",
+                "Hạ tầng KCN & Môi trường",
+                "Ban Quản lý Hạ tầng / Môi trường KCN",
+                "Bắt buộc nộp hàng năm trước ngày 15/01; khớp số liệu phí xử lý nước thải tập trung với Phòng Kế toán.",
+            )
+            add_rep(
+                "kcn-gsdgdt-nam",
+                date(year, 2, 10),
+                f"Báo cáo Giám sát, đánh giá đầu tư cả năm {year - 1} (Dự án hạ tầng KCN)",
+                "Mẫu 01/GSĐGĐT (NĐ 29/2021)",
+                "Ban Quản lý các KCN tỉnh Bắc Ninh",
+                "Luật Đầu tư 61/2020 & NĐ 29/2021/NĐ-CP",
+                "Đầu tư & Dự án KCN",
+                "Phòng Đầu tư / Kế toán dự án",
+                "Khớp số liệu vốn giải ngân lũy kế với TK 2412 (XDCB dở dang) trên BCTC năm.",
+            )
+            add_rep(
+                "kcn-gsdgdt-6t",
+                date(year, 7, 10),
+                f"Báo cáo Giám sát, đánh giá đầu tư 6 tháng đầu năm {year} (Dự án hạ tầng KCN)",
+                "Mẫu 01/GSĐGĐT (NĐ 29/2021)",
+                "Ban Quản lý các KCN tỉnh Bắc Ninh",
+                "Luật Đầu tư 61/2020 & NĐ 29/2021/NĐ-CP",
+                "Đầu tư & Dự án KCN",
+                "Phòng Đầu tư / Kế toán dự án",
+                "Đối chiếu tiến độ hạ tầng kỹ thuật và vốn thực hiện 6 tháng với tiến độ trên Giấy chứng nhận ĐKĐT.",
+            )
+            for slug_q, d_q, q_lbl in [
+                ("q4-prev", date(year, 1, 10), f"Quý IV/{year - 1}"),
+                ("q1", date(year, 4, 10), f"Quý I/{year}"),
+                ("q2", date(year, 7, 10), f"Quý II/{year}"),
+                ("q3", date(year, 10, 10), f"Quý III/{year}"),
+            ]:
+                add_rep(
+                    f"kcn-dautu-{slug_q}",
+                    d_q,
+                    f"Báo cáo tình hình thực hiện dự án đầu tư KCN {q_lbl} (Cổng thông tin quốc gia về đầu tư)",
+                    "Mẫu A.I.11g (TT 03/2021/TT-BKHĐT)",
+                    "Ban Quản lý các KCN tỉnh Bắc Ninh",
+                    "Luật Đầu tư 61/2020 & TT 03/2021",
+                    "Đầu tư & Dự án KCN",
+                    "Phòng Đầu tư / Kế hoạch & Kế toán dự án",
+                    "Nộp trực tuyến trước ngày 10 của tháng đầu quý sau.",
+                )
+            add_rep(
+                "kcn-thuedat-k1",
+                date(year, 5, 31),
+                f"Nộp tiền thuê đất trả hàng năm Kỳ 1/{year} (50% số phải nộp theo thông báo thuế)",
+                "Thông báo nộp tiền thuê đất",
+                "Cơ quan Thuế tỉnh Bắc Ninh",
+                "Luật Đất đai 31/2024 & NĐ 103/2024/NĐ-CP",
+                "Thuế đất đai KCN",
+                "Kế toán thuế & Tài chính",
+                "Đối chiếu số tiền bồi thường GPMB được khấu trừ & hồ sơ miễn tiền thuê đất thời gian XDCB cơ bản.",
+            )
+            add_rep(
+                "kcn-thuedat-k2",
+                date(year, 10, 31),
+                f"Nộp tiền thuê đất Kỳ 2/{year} (50% còn lại) & Thuế Sử dụng đất phi nông nghiệp năm {year}",
+                "02/TK-SDDPNN & Giấy nộp tiền",
+                "Cơ quan Thuế tỉnh Bắc Ninh",
+                "NĐ 103/2024 & Luật 48/2010/QH12",
+                "Thuế đất đai KCN",
+                "Kế toán thuế & Tài chính",
+                "Tách rõ diện tích đất SXKD chịu thuế suất 0,03% và phần diện tích hạ tầng công cộng miễn thuế.",
+            )
+            add_rep(
+                "kcn-ha-tang-6t",
+                date(year, 6, 20),
+                f"Báo cáo tiến độ hạ tầng, quỹ đất cho thuê lại & tỷ lệ lấp đầy KCN 6 tháng đầu năm {year}",
+                "Biểu mẫu Ban QLKCN Bắc Ninh",
+                "Ban Quản lý các KCN tỉnh Bắc Ninh",
+                "Nghị định 35/2022/NĐ-CP",
+                "Hạ tầng KCN & Môi trường",
+                "Phòng Kinh doanh KCN & Ban QLDA",
+                "Đồng bộ số liệu diện tích đất đã cho thuê lại giữa Phòng Kinh doanh, Ban QLDA và Phòng Kế toán.",
+            )
+            add_rep(
+                "kcn-ha-tang-nam",
+                date(year, 12, 20),
+                f"Báo cáo tiến độ hạ tầng, quỹ đất cho thuê lại & tỷ lệ lấp đầy KCN cả năm {year}",
+                "Biểu mẫu Ban QLKCN Bắc Ninh",
+                "Ban Quản lý các KCN tỉnh Bắc Ninh",
+                "Nghị định 35/2022/NĐ-CP",
+                "Hạ tầng KCN & Môi trường",
+                "Phòng Kinh doanh KCN & Ban QLDA",
+                "Khớp diện tích bàn giao khách thuê thứ cấp với doanh thu nhận trước TK 3387 trên sổ sách.",
+            )
+            add_rep(
+                "kcn-bctc-bannien",
+                date(year, 8, 15),
+                f"Báo cáo tài chính bán niên soát xét 6 tháng/{year} (phục vụ hợp nhất Công ty mẹ niêm yết GIL)",
+                "BCTC bán niên (TT 99/2025)",
+                "Công ty mẹ (GIL) & Kiểm toán độc lập",
+                "TT 99/2025/TT-BTC & TT 96/2020/TT-BTC",
+                "Quyết toán & Hợp nhất",
+                "Kế toán trưởng / Kế toán tổng hợp",
+                "Kiểm tra đối chiếu giao dịch nội bộ tập đoàn, phân bổ TK 3387 và thuế TNDN hoãn lại TK 243.",
+            )
+
     reports.sort(key=lambda r: (r["deadline"], r["name"]))
     return reports
 

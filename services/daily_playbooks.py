@@ -4,6 +4,7 @@ from services.search_utils import strip_accents
 
 PLAYBOOK_DOMAINS = [
     "Tất cả phần hành",
+    "Hạ tầng KCN & Đất đai",
     "Mua hàng & Chi phí",
     "Bán hàng & Hóa đơn",
     "Lương, TNCN & BHXH",
@@ -12,6 +13,114 @@ PLAYBOOK_DOMAINS = [
 ]
 
 DAILY_PLAYBOOKS: list[dict[str, Any]] = [
+    {
+        "id": "pb-kcn-rev-3387",
+        "domain": "Hạ tầng KCN & Đất đai",
+        "title": "Hạch toán tiền cho thuê lại đất KCN nhận trước 1 lần (30–50 năm) theo Thông tư 99/2025",
+        "verdict": "Từ 01/01/2026 theo TT 99/2025: ghi nhận vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ dần theo thời hạn thuê; theo dõi chênh lệch thuế TNDN hoãn lại (TK 243).",
+        "doc_code": "99/2025/TT-BTC",
+        "legal_excerpt": (
+            "Thông tư 99/2025/TT-BTC (hiệu lực 01/01/2026) & VAS 17: Tiền cho thuê lại đất gắn với hạ tầng KCN nhận trước cho nhiều năm "
+            "phải phản ánh vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ dần vào doanh thu (TK 5113/5117) tương ứng với giá vốn đất/hạ tầng phân bổ hàng năm. "
+            "Nếu doanh nghiệp chọn nộp thuế TNDN 1 lần theo doanh thu nhận trước thì phát sinh chênh lệch tạm thời được khấu trừ (ghi nhận Tài sản thuế TNDN hoãn lại TK 243)."
+        ),
+        "explanation_template": (
+            "Căn cứ Thông tư 99/2025/TT-BTC (áp dụng từ 01/01/2026) và Chuẩn mực VAS 17, khoản tiền khách hàng thứ cấp trả trước một lần cho hợp đồng thuê lại đất KCN nhiều năm "
+            "được hạch toán vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ đều theo thời hạn thuê trên BCTC, đồng thời theo dõi tách biệt với nghĩa vụ thuế TNDN (ghi nhận thuế TNDN hoãn lại TK 243 nếu nộp thuế TNDN 1 lần)."
+        ),
+        "required_docs": [
+            "Hợp đồng nguyên tắc & Hợp đồng cho thuê lại đất gắn với cơ sở hạ tầng KCN",
+            "Biên bản bàn giao đất thực địa & Giấy chứng nhận quyền sử dụng đất (hoặc hồ sơ cấp sổ cho khách thứ cấp)",
+            "Hóa đơn GTGT điện tử xuất theo tiến độ thu tiền / bàn giao đất (NĐ 70/2025)",
+            "Bảng tính phân bổ TK 3387, giá vốn hạ tầng (TK 242/154) và thuế TNDN hoãn lại (TK 243) theo từng lô đất",
+        ],
+        "accounting_entry": (
+            "• Khi nhận tiền thuê đất trả trước: Nợ TK 112 / Có TK 3387 (chưa VAT), Có TK 33311 (thuế GTGT).\n"
+            "• Hàng năm phân bổ doanh thu & giá vốn: Nợ TK 3387 / Có TK 511; đồng thời Nợ TK 632 / Có TK 242 (hoặc chi phí hạ tầng chờ phân bổ).\n"
+            "• Nếu nộp thuế TNDN 1 lần năm nhận tiền: ghi nhận Tài sản thuế TNDN hoãn lại Nợ TK 243 / Có TK 8212."
+        ),
+        "keywords": ["3387", "doanh thu kcn", "cho thue lai dat", "kcn", "tt99", "243", "thue hoan lai", "50 nam"],
+    },
+    {
+        "id": "pb-kcn-cost-2412",
+        "domain": "Hạ tầng KCN & Đất đai",
+        "title": "Tập hợp chi phí đầu tư xây dựng hạ tầng KCN (GPMB, san nền, đường nội bộ, trạm XLNT) & phân bổ giá vốn",
+        "verdict": "Tập hợp toàn bộ vào TK 2412 (XDCB dở dang) theo từng hạng mục; khi hoàn thành/bàn giao đất thương phẩm thì phân bổ giá vốn theo m² đất cho thuê lại.",
+        "doc_code": "99/2025/TT-BTC",
+        "legal_excerpt": (
+            "Thông tư 99/2025/TT-BTC & TT 96/2015/TT-BTC: Chi phí bồi thường GPMB (phần không được khấu trừ vào tiền thuê đất), san nền, giao thông nội bộ, "
+            "cấp thoát nước, trạm XLNT tập trung và chi phí lãi vay đủ điều kiện vốn hóa (VAS 16) được tập hợp vào TK 2412. "
+            "Giá vốn của diện tích đất thương phẩm đã bàn giao được phân bổ theo tỷ lệ diện tích thương phẩm (không tính diện tích đường/cây xanh dùng chung vào mẫu số)."
+        ),
+        "explanation_template": (
+            "Toàn bộ chi phí đầu tư hạ tầng kỹ thuật KCN (GPMB, san nền, đường giao thông, cấp thoát nước, trạm XLNT và lãi vay vốn hóa theo VAS 16) "
+            "được tập hợp chi tiết theo từng hạng mục trên TK 2412, sau đó phân bổ giá vốn trên m² đất thương phẩm thực tế cho thuê lại theo quy hoạch chi tiết 1/500 đã được phê duyệt."
+        ),
+        "required_docs": [
+            "Quyết định phê duyệt Quy hoạch chi tiết 1/500 & Tổng dự toán dự án đầu tư hạ tầng KCN",
+            "Hồ sơ nghiệm thu khối lượng hoàn thành từng giai đoạn, Hợp đồng thi công, Hóa đơn GTGT & Chứng từ chuyển khoản",
+            "Phương án bồi thường GPMB được UBND tỉnh phê duyệt & chứng từ chi trả bồi thường",
+            "Bảng tổng hợp phân bổ giá vốn hạ tầng/m² đất thương phẩm (phục vụ kiểm toán hợp nhất GIL)",
+        ],
+        "accounting_entry": (
+            "• Tập hợp chi phí XDCB hạ tầng: Nợ TK 2412 (chi tiết hạng mục), Nợ TK 1332 / Có TK 331 / 112.\n"
+            "• Vốn hóa chi phí lãi vay dự án (VAS 16): Nợ TK 2412 / Có TK 112 / 335.\n"
+            "• Khi hoàn thành hạng mục dùng chung / đất thương phẩm bàn giao: kết chuyển từ TK 2412 sang TK 211 (trạm XLNT/tài sản dùng chung) hoặc TK 154/242 (giá vốn đất KCN chờ phân bổ)."
+        ),
+        "keywords": ["2412", "xdcb", "ha tang kcn", "gpmb", "san nen", "gia von dat kcn", "von hoa lai vay"],
+    },
+    {
+        "id": "pb-kcn-vat-refund",
+        "domain": "Hạ tầng KCN & Đất đai",
+        "title": "Hoàn thuế GTGT dự án đầu tư xây dựng hạ tầng KCN (Tờ khai 02/GTGT, ngưỡng ≥ 300 triệu)",
+        "verdict": "ĐƯỢC HOÀN THUẾ GTGT trong giai đoạn đầu tư khi số thuế đầu vào dự án lũy kế ≥ 300 triệu, kê khai riêng trên Mẫu 02/GTGT và đã góp đủ vốn điều lệ.",
+        "doc_code": "48/2024/QH15",
+        "legal_excerpt": (
+            "Điều 15 Luật Thuế GTGT 48/2024/QH15, NĐ 181/2025/NĐ-CP & TT 69/2025/TT-BTC: Cơ sở kinh doanh có dự án đầu tư mới đang trong giai đoạn đầu tư "
+            "có số thuế GTGT đầu vào chưa khấu trừ từ 300 triệu đồng trở lên được hoàn thuế GTGT. Điều kiện bắt buộc: đã góp đủ số vốn điều lệ như đã đăng ký, "
+            "chứng từ thanh toán không dùng tiền mặt cho hóa đơn ≥ 5 triệu và người bán đã kê khai, nộp thuế."
+        ),
+        "explanation_template": (
+            "Căn cứ Điều 15 Luật Thuế GTGT 48/2024/QH15 và Nghị định 181/2025/NĐ-CP, dự án đầu tư xây dựng hạ tầng KCN trong giai đoạn đầu tư được đề nghị hoàn thuế GTGT "
+            "khi kê khai riêng trên tờ khai 02/GTGT, có số thuế GTGT đầu vào lũy kế từ 300 triệu đồng trở lên, đã góp đủ vốn điều lệ theo tiến độ và đáp ứng đầy đủ điều kiện chứng từ không dùng tiền mặt."
+        ),
+        "required_docs": [
+            "Tờ khai thuế GTGT dành cho dự án đầu tư (Mẫu 02/GTGT) & Giấy đề nghị hoàn trả khoản thu NSNN (Mẫu 01/ĐNHT)",
+            "Giấy chứng nhận đăng ký đầu tư, Quyết định chủ trương đầu tư & Giấy phép xây dựng hạ tầng KCN",
+            "Chứng từ chứng minh đã góp đủ vốn điều lệ theo đăng ký (Ủy nhiệm chi / Báo cáo kiểm toán vốn góp)",
+            "Bảng kê hóa đơn đầu vào dự án kèm 100% chứng từ thanh toán không dùng tiền mặt (≥ 5 triệu)",
+        ],
+        "accounting_entry": (
+            "• Theo dõi riêng thuế GTGT dự án: Nợ TK 1332 / Có TK 331 / 112.\n"
+            "• Khi nhận tiền hoàn thuế GTGT từ Kho bạc: Nợ TK 112 / Có TK 1332."
+        ),
+        "keywords": ["hoan thue du an", "02/gtgt", "01/dnht", "300 trieu", "du an kcn", "48/2024"],
+    },
+    {
+        "id": "pb-kcn-land-rent",
+        "domain": "Hạ tầng KCN & Đất đai",
+        "title": "Nghĩa vụ tiền thuê đất KCN, khấu trừ tiền bồi thường GPMB & miễn tiền thuê đất thời gian XDCB",
+        "verdict": "Được khấu trừ tiền bồi thường GPMB đã ứng trước vào tiền thuê đất phải nộp và miễn tiền thuê đất trong thời gian XDCB cơ bản (tối đa 3 năm) theo NĐ 103/2024.",
+        "doc_code": "103/2024/NĐ-CP",
+        "legal_excerpt": (
+            "Luật Đất đai 31/2024/QH15 & Nghị định 103/2024/NĐ-CP: Chủ đầu tư KCN ứng trước kinh phí bồi thường, hỗ trợ, tái định cư theo phương án được duyệt "
+            "được trừ vào tiền thuê đất phải nộp; đồng thời được miễn tiền thuê đất trong thời gian xây dựng cơ bản (tối đa 03 năm kể từ ngày có quyết định cho thuê đất)."
+        ),
+        "explanation_template": (
+            "Căn cứ Luật Đất đai 31/2024/QH15 và Nghị định 103/2024/NĐ-CP, Công ty TNHH KCN Gilimex Bắc Ninh cần nộp hồ sơ đề nghị xác nhận số tiền bồi thường GPMB được khấu trừ "
+            "và hồ sơ miễn tiền thuê đất trong thời gian XDCB cơ bản ngay sau mỗi đợt có quyết định giao/cho thuê đất để tối ưu dòng tiền và tránh tính tiền chậm nộp."
+        ),
+        "required_docs": [
+            "Quyết định cho thuê đất của UBND tỉnh Bắc Ninh & Hợp đồng thuê đất với Sở NN&MT",
+            "Quyết định phê duyệt phương án bồi thường GPMB & chứng từ đã chi trả bồi thường thực tế",
+            "Quyết định miễn tiền thuê đất thời gian XDCB cơ bản & Thông báo nộp tiền thuê đất của Cơ quan Thuế",
+        ],
+        "accounting_entry": (
+            "• Ứng trước tiền bồi thường GPMB: Nợ TK 1388 / 2412 / Có TK 112.\n"
+            "• Khi có thông báo khấu trừ vào tiền thuê đất: Nợ TK 3337 (Tiền thuê đất phải nộp) / Có TK 1388 (phần được khấu trừ)."
+        ),
+        "keywords": ["tien thue dat", "mien thue dat xdcb", "khau tru gpmb", "103/2024", "31/2024", "kcn"],
+    },
     {
         "id": "pb-vat-5m-cash",
         "domain": "Mua hàng & Chi phí",

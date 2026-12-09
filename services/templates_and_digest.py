@@ -6,6 +6,15 @@ from typing import Any
 
 DOCUMENT_LINEAGES: list[dict[str, Any]] = [
     {
+        "domain": "Đầu tư & Kinh doanh Hạ tầng KCN (Gilimex Bắc Ninh)",
+        "chain": [
+            {"level": "Đất đai & Tiền thuê đất", "code": "31/2024/QH15 & NĐ 103/2024", "note": "Thuê đất trả 1 lần/hàng năm, khấu trừ GPMB, miễn tiền thuê đất XDCB"},
+            {"level": "Quản lý KCN", "code": "35/2022/NĐ-CP", "note": "Nghĩa vụ hạ tầng kỹ thuật & báo cáo Ban Quản lý các KCN tỉnh Bắc Ninh"},
+            {"level": "Đầu tư & Môi trường", "code": "61/2020, NĐ 29/2021 & Luật 72/2020", "note": "Báo cáo dự án hàng quý (A.I.11g), GSĐGĐT (10/02, 10/07) & BVMT (15/01)"},
+            {"level": "Kế toán Doanh thu KCN", "code": "99/2025/TT-BTC (TK 3387 & TK 243)", "note": "Phân bổ dần tiền thuê đất nhận trước & ghi nhận thuế TNDN hoãn lại"},
+        ],
+    },
+    {
         "domain": "Chế độ kế toán doanh nghiệp",
         "chain": [
             {"level": "Luật gốc", "code": "88/2015/QH13 & 56/2024/QH15", "note": "Luật Kế toán (sửa đổi bởi Luật 56/2024)"},

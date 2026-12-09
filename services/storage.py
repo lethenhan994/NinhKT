@@ -18,28 +18,28 @@ CATEGORY_LABELS = {
 }
 
 DEFAULT_PROFILE = {
-    "id": "co-minh-anh",
-    "companyName": "Công ty TNHH Thương mại Minh Anh",
-    "businessType": "thuong-mai",
-    "revenueTier": "3-50ty",
+    "id": "co-gilimex-bn",
+    "companyName": "Công ty TNHH KCN Gilimex Bắc Ninh",
+    "businessType": "kcn-ha-tang",
+    "revenueTier": "tren-50ty",
     "regime": "tt99",
 }
 
 DEFAULT_COMPANIES = [
     DEFAULT_PROFILE,
     {
+        "id": "co-minh-anh",
+        "companyName": "Công ty TNHH Thương mại Minh Anh",
+        "businessType": "thuong-mai",
+        "revenueTier": "3-50ty",
+        "regime": "tt99",
+    },
+    {
         "id": "co-viet-hung",
         "companyName": "Công ty TNHH Sản xuất Việt Hưng",
         "businessType": "san-xuat",
         "revenueTier": "duoi-3ty",
         "regime": "tt133",
-    },
-    {
-        "id": "co-hoang-nam",
-        "companyName": "Hộ kinh doanh Gia dụng Hoàng Nam",
-        "businessType": "tmdt-hkd",
-        "revenueTier": "duoi-3ty",
-        "regime": "hkd",
     },
 ]
 
@@ -87,7 +87,7 @@ def normalize_regulation(raw: dict[str, Any]) -> dict[str, Any]:
 
     affected_types = raw.get("affectedTypes")
     if not isinstance(affected_types, list) or not affected_types:
-        affected_types = ["thuong-mai", "san-xuat", "xnk", "tmdt-hkd"]
+        affected_types = ["kcn-ha-tang", "thuong-mai", "san-xuat", "xnk", "tmdt-hkd"]
 
     affected_regimes = raw.get("affectedRegimes")
     if not isinstance(affected_regimes, list) or not affected_regimes:
@@ -261,6 +261,10 @@ class AppStorage:
     def load_companies(self) -> list[dict[str, Any]]:
         companies = self.load_state("companies", None)
         if isinstance(companies, list) and companies:
+            # Đảm bảo Công ty TNHH KCN Gilimex Bắc Ninh luôn có mặt ở đầu danh sách
+            if not any(c.get("id") == DEFAULT_PROFILE["id"] for c in companies):
+                companies = [dict(DEFAULT_PROFILE)] + companies
+                self.save_state("companies", companies)
             return companies
         self.save_state("companies", DEFAULT_COMPANIES)
         return [dict(c) for c in DEFAULT_COMPANIES]

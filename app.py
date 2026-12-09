@@ -602,6 +602,7 @@ def get_storage() -> AppStorage:
 storage = get_storage()
 
 BUSINESS_TYPE_LABELS = {
+    "kcn-ha-tang": "Đầu tư & Kinh doanh Hạ tầng KCN",
     "thuong-mai": "Thương mại & Dịch vụ",
     "san-xuat": "Sản xuất & Chế biến",
     "xnk": "Xuất nhập khẩu",
