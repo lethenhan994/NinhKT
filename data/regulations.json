@@ -1,5 +1,349 @@
 [
   {
+    "id": "doc-cc8056db9e",
+    "code": "TIN-08122026-819",
+    "title": "Kiều bào có thể tra cứu tạm hoãn xuất cảnh bằng số hộ chiếu",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "08/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Cục Thuế dự kiến bổ sung chức năng tra cứu bằng số hộ chiếu, giúp kiều bào kiểm tra việc tạm hoãn xuất cảnh khi không nhớ số chứng minh nhân dân hoặc căn cước.",
+    "highlights": [
+      "Cục Thuế dự kiến bổ sung chức năng tra cứu bằng số hộ chiếu, giúp kiều bào kiểm tra việc tạm hoãn xuất cảnh khi không nhớ số chứng minh nhân dân hoặc căn cước."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-cc8056db9e-1",
+        "text": "Rà soát nội dung mới: Kiều bào có thể tra cứu tạm hoãn xuất cảnh bằng số hộ chiếu"
+      }
+    ],
+    "keywords": [
+      "tin-08122026-819",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/kieu-bao-co-the-tra-cuu-tam-hoan-xuat-canh-bang-so-ho-chieu-5153898.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-1fb421c19e",
+    "code": "TIN-09122026-698",
+    "title": "Tôi 55 tuổi, mới đóng BHXH 12 năm, bao giờ được hưởng lương hưu?",
+    "issuer": "BHXH Việt Nam / Chính phủ",
+    "category": "lao-dong-bhxh",
+    "categoryLabel": "Lao động & BHXH",
+    "issueDate": "09/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Pháp luật",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Nhiều năm nghỉ việc chăm con, quá trình đóng BHXH bị gián đoạn, nay đã 55 tuổi, tôi mới tích lũy được 12 năm đóng bảo hiểm.",
+    "highlights": [
+      "Nhiều năm nghỉ việc chăm con, quá trình đóng BHXH bị gián đoạn, nay đã 55 tuổi, tôi mới tích lũy được 12 năm đóng bảo hiểm."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-1fb421c19e-1",
+        "text": "Rà soát nội dung mới: Tôi 55 tuổi, mới đóng BHXH 12 năm, bao giờ được hưởng lương hưu?"
+      }
+    ],
+    "keywords": [
+      "tin-09122026-698",
+      "lao-dong-bhxh",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/toi-55-tuoi-moi-dong-bhxh-12-nam-bao-gio-duoc-huong-luong-huu-5153876.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-d479365cf5",
+    "code": "TIN-12092026-804",
+    "title": "Cục Thuế lý giải chuyện ra đến sân bay mới biết bị tạm hoãn xuất cảnh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/09/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Không ít người dân ra đến sân bay mới biết mình bị tạm hoãn xuất cảnh, thậm chí trước đó đã tra cứu thông tin trên website của cơ quan thuế. Cục Thuế cho biết đã xác định được nguyên nhân và triển khai các giải pháp khắc phục.",
+    "highlights": [
+      "Không ít người dân ra đến sân bay mới biết mình bị tạm hoãn xuất cảnh, thậm chí trước đó đã tra cứu thông tin trên website của cơ quan thuế. Cục Thuế cho biết đã xác định được nguyên nhân và triển khai các giải pháp khắc phục."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-d479365cf5-1",
+        "text": "Rà soát nội dung mới: Cục Thuế lý giải chuyện ra đến sân bay mới biết bị tạm hoãn xuất cảnh"
+      }
+    ],
+    "keywords": [
+      "tin-12092026-804",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/cuc-thue-ly-giai-chuyen-ra-den-san-bay-moi-biet-bi-tam-hoan-xuat-canh-100261209141701724.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-db37004081",
+    "code": "TIN-12092026-622",
+    "title": "Hiến kế phát triển TP.HCM: Tự động cập nhật giấy phép, cấp thẻ xanh cho doanh nghiệp tuân thủ",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/09/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Trực tiếp đồng hành cùng nhiều doanh nghiệp nhỏ và siêu nhỏ trong suốt hàng chục năm qua, tôi nhận thấy nếu cải cách chế độ đăng ký kinh doanh và quản lý thuế theo hướng thực chất sẽ tạo nền tảng vững chắc và đòn bẩy bứt phá cho TP.HCM.",
+    "highlights": [
+      "Trực tiếp đồng hành cùng nhiều doanh nghiệp nhỏ và siêu nhỏ trong suốt hàng chục năm qua, tôi nhận thấy nếu cải cách chế độ đăng ký kinh doanh và quản lý thuế theo hướng thực chất sẽ tạo nền tảng vững chắc và đòn bẩy bứt phá cho TP.HCM."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-db37004081-1",
+        "text": "Rà soát nội dung mới: Hiến kế phát triển TP.HCM: Tự động cập nhật giấy phép, cấp thẻ xanh cho doanh nghiệp tuân thủ"
+      }
+    ],
+    "keywords": [
+      "tin-12092026-622",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/hien-ke-phat-trien-tphcm-tu-dong-cap-nhat-giay-phep-cap-the-xanh-cho-doanh-nghiep-tuan-thu-10026120910123617.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-857b19a0cb",
+    "code": "TIN-12092026-472",
+    "title": "Quản lý thuế từ xa để đường về quê hương thông suốt",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/09/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Với người Việt xa xứ, mỗi chuyến trở về đều được chuẩn bị chu đáo với kỳ vọng trọn vẹn và thông suốt, bởi hầu như không ai cố tình để phát sinh những khoản nợ thuế ngoài ý muốn.",
+    "highlights": [
+      "Với người Việt xa xứ, mỗi chuyến trở về đều được chuẩn bị chu đáo với kỳ vọng trọn vẹn và thông suốt, bởi hầu như không ai cố tình để phát sinh những khoản nợ thuế ngoài ý muốn."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-857b19a0cb-1",
+        "text": "Rà soát nội dung mới: Quản lý thuế từ xa để đường về quê hương thông suốt"
+      }
+    ],
+    "keywords": [
+      "tin-12092026-472",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/quan-ly-thue-tu-xa-de-duong-ve-que-huong-thong-suot-100261208222259306.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-fcc7e291e7",
+    "code": "TIN-12082026-750",
+    "title": "Kiều bào về ăn Tết, mở luồng xanh hỗ trợ gỡ tạm hoãn xuất cảnh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/08/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Trước lo lắng của kiều bào về nguy cơ bị tạm hoãn xuất cảnh do vướng nghĩa vụ thuế khi về nước đón Tết, Cục Thuế cam kết ưu tiên bố trí đầu mối thường trực hỗ trợ bà con tháo gỡ vướng mắc, kể cả trong những ngày Tết.",
+    "highlights": [
+      "Trước lo lắng của kiều bào về nguy cơ bị tạm hoãn xuất cảnh do vướng nghĩa vụ thuế khi về nước đón Tết, Cục Thuế cam kết ưu tiên bố trí đầu mối thường trực hỗ trợ bà con tháo gỡ vướng mắc, kể cả trong những ngày Tết."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-fcc7e291e7-1",
+        "text": "Rà soát nội dung mới: Kiều bào về ăn Tết, mở luồng xanh hỗ trợ gỡ tạm hoãn xuất cảnh"
+      }
+    ],
+    "keywords": [
+      "tin-12082026-750",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/kieu-bao-ve-an-tet-mo-luong-xanh-ho-tro-go-tam-hoan-xuat-canh-100261208185727118.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-a0b4f1cdc9",
+    "code": "TIN-12082026-453",
+    "title": "Không còn chỗ cho suy nghĩ ‘bán online thì cơ quan thuế không biết’",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/08/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Đó là khẳng định của ông Đồng Minh Hồng, Trưởng Ban Chính sách, Hội Tư vấn và Đại lý Thuế TP.HCM (HTCAA) tại Tọa đàm “Kinh doanh thương mại điện tử - Nhận diện rủi ro và giải pháp tuân thủ về thuế”, do Tạp chí Kinh tế - Tài chính phối hợp với Thuế TP.HCM và HTCAA tổ chức hôm nay, 8-12.",
+    "highlights": [
+      "Đó là khẳng định của ông Đồng Minh Hồng, Trưởng Ban Chính sách, Hội Tư vấn và Đại lý Thuế TP.HCM (HTCAA) tại Tọa đàm “Kinh doanh thương mại điện tử - Nhận diện rủi ro và giải pháp tuân thủ về thuế”, do Tạp chí Kinh tế - Tài chính phối hợp với Thuế TP.HCM và HTCAA tổ chức hôm nay, 8-12."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-a0b4f1cdc9-1",
+        "text": "Rà soát nội dung mới: Không còn chỗ cho suy nghĩ ‘bán online thì cơ quan thuế không biết’"
+      }
+    ],
+    "keywords": [
+      "tin-12082026-453",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/khong-con-cho-cho-suy-nghi-ban-online-thi-co-quan-thue-khong-biet-100261208191309708.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-73e1b95ba9",
+    "code": "TIN-12082026-026",
+    "title": "Tiểu thương TP.HCM được ‘cầm tay chỉ việc’ chuyển đổi số miễn phí",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "hoa-don",
+    "categoryLabel": "Hóa đơn điện tử",
+    "issueDate": "12/08/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Trước quy định minh bạch doanh thu và xuất hóa đơn điện tử từ máy tính tiền, không ít tiểu thương lớn tuổi loay hoay vì quen ghi chép tay.",
+    "highlights": [
+      "Trước quy định minh bạch doanh thu và xuất hóa đơn điện tử từ máy tính tiền, không ít tiểu thương lớn tuổi loay hoay vì quen ghi chép tay."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-73e1b95ba9-1",
+        "text": "Rà soát nội dung mới: Tiểu thương TP.HCM được ‘cầm tay chỉ việc’ chuyển đổi số miễn phí"
+      }
+    ],
+    "keywords": [
+      "tin-12082026-026",
+      "hoa-don",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/tieu-thuong-tphcm-duoc-cam-tay-chi-viec-chuyen-doi-so-mien-phi-100261208170930351.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-8e48bab1a6",
     "code": "TIN-27112026-348",
     "title": "Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp",
