@@ -749,3 +749,68 @@ def build_annual_reports_ics(reports: list[dict[str, Any]], company_name: str = 
         for r in reports
     ]
     return build_tax_calendar_ics(events, company_name=company_name)
+
+
+def calc_non_agri_land_tax(
+    total_area_ha: float,
+    exempt_public_ratio_pct: float,
+    land_price_vnd_per_m2: float,
+    exemption_pct: float = 0.0,
+) -> dict[str, Any]:
+    """Tính Thuế Sử dụng đất phi nông nghiệp cho đất SXKD KCN (Luật 48/2010/QH12 & TT 153/2011/TT-BTC).
+
+    Thuế suất đất SXKD phi nông nghiệp = 0,03%.
+    """
+    total_m2 = max(0.0, total_area_ha) * 10_000.0
+    exempt_ratio = min(max(0.0, exempt_public_ratio_pct), 100.0) / 100.0
+    taxable_m2 = total_m2 * (1.0 - exempt_ratio)
+    gross_tax_vnd = taxable_m2 * max(0.0, land_price_vnd_per_m2) * 0.0003
+    net_tax_vnd = gross_tax_vnd * (1.0 - min(max(0.0, exemption_pct), 100.0) / 100.0)
+
+    return {
+        "total_m2": total_m2,
+        "taxable_m2": taxable_m2,
+        "gross_tax_million": gross_tax_vnd / 1_000_000.0,
+        "net_tax_million": net_tax_vnd / 1_000_000.0,
+    }
+
+
+def calc_ip_land_rent_and_gpmb(
+    leased_area_ha: float,
+    annual_unit_rent_vnd_per_m2: float,
+    gpmb_deductible_billion: float = 0.0,
+    in_construction_exemption: bool = False,
+) -> dict[str, Any]:
+    """Tính tiền thuê đất KCN trả hàng năm, khấu trừ bồi thường GPMB và phân kỳ 31/05 – 31/10 (NĐ 103/2024)."""
+    leased_m2 = max(0.0, leased_area_ha) * 10_000.0
+    annual_rent_billion = (leased_m2 * max(0.0, annual_unit_rent_vnd_per_m2)) / 1_000_000_000.0
+
+    if in_construction_exemption:
+        payable_this_year = 0.0
+        gpmb_years = (gpmb_deductible_billion / annual_rent_billion) if annual_rent_billion > 0 else 0.0
+        note = (
+            "Đang trong thời gian miễn tiền thuê đất XDCB cơ bản (tối đa 3 năm theo NĐ 103/2024/NĐ-CP) → "
+            "số tiền thuê đất phải nộp năm nay = 0 đồng. Tiền bồi thường GPMB được bảo lưu khấu trừ sau khi hết thời gian miễn."
+        )
+    else:
+        gpmb_used = min(max(0.0, gpmb_deductible_billion), annual_rent_billion)
+        payable_this_year = max(0.0, annual_rent_billion - gpmb_used)
+        gpmb_years = (gpmb_deductible_billion / annual_rent_billion) if annual_rent_billion > 0 else 0.0
+        if payable_this_year == 0 and annual_rent_billion > 0:
+            note = (
+                f"Tiền bồi thường GPMB ứng trước đủ khấu trừ toàn bộ tiền thuê đất năm nay (ước tính quy đổi khoảng {gpmb_years:,.1f} năm tiền thuê đất)."
+            )
+        else:
+            note = (
+                f"Nộp 2 kỳ theo quy định: Kỳ 1 chậm nhất 31/05 ({payable_this_year / 2:,.2f} tỷ đồng) "
+                f"và Kỳ 2 chậm nhất 31/10 ({payable_this_year / 2:,.2f} tỷ đồng)."
+            )
+
+    return {
+        "leased_m2": leased_m2,
+        "annual_rent_billion": annual_rent_billion,
+        "payable_this_year_billion": payable_this_year,
+        "installment_50pct_billion": payable_this_year / 2.0,
+        "gpmb_equivalent_years": gpmb_years,
+        "note": note,
+    }

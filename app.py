@@ -32,7 +32,9 @@ from services.calculators import (
     calc_cit,
     calc_ebitda_interest_cap,
     calc_fct,
+    calc_ip_land_rent_and_gpmb,
     calc_late_payment_and_penalty,
+    calc_non_agri_land_tax,
     calc_pit_and_insurance,
     check_vat_deduction,
     generate_annual_company_reports,
@@ -1701,9 +1703,10 @@ elif nav_page == "Công cụ & Quét hóa đơn":
         "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh TNDN, GTGT, Nhà thầu, TNCN, EBITDA và Tiền chậm nộp.",
     )
 
-    t_audit, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_hkd, t_vatrate = st.tabs(
+    t_audit, t_land, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_hkd, t_vatrate = st.tabs(
         [
             "Quét hóa đơn",
+            "Thuế đất & Thuê đất KCN",
             "TNDN",
             "Khấu trừ GTGT",
             "Nhà thầu",
@@ -1782,6 +1785,54 @@ elif nav_page == "Công cụ & Quét hóa đơn":
                 st.error(f"Lỗi phân tích bảng kê: {exc}")
         else:
             st.info("Bấm **Nạp bảng kê mẫu (12 HĐ)** để chạy thử ngay hoặc tải lên file bảng kê Excel/CSV của đơn vị.")
+
+    with t_land:
+        st.markdown('<div class="gil-section-lbl">1. Tính Thuế Sử dụng đất phi nông nghiệp (Luật 48/2010 & TT 153/2011 · Thuế suất 0,03%)</div>', unsafe_allow_html=True)
+        ld1, ld2 = st.columns([1.1, 1.1], gap="large")
+        with ld1:
+            l_area_ha = st.number_input("Tổng diện tích đất KCN (ha)", min_value=0.0, value=196.0, step=5.0)
+            l_exempt_pub = st.number_input("Tỷ lệ đất công cộng / giao thông / cây xanh miễn thuế (%)", min_value=0.0, max_value=100.0, value=30.0, step=1.0)
+            l_price = st.number_input("Giá đất SXKD theo Bảng giá đất địa phương (đồng/m²)", min_value=0.0, value=1_500_000.0, step=100_000.0)
+            l_disc = st.number_input("Tỷ lệ miễn giảm theo ưu đãi đầu tư (%, để 0 nếu không miễn)", min_value=0.0, max_value=100.0, value=0.0, step=10.0)
+        with ld2:
+            l_res = calc_non_agri_land_tax(l_area_ha, l_exempt_pub, l_price, exemption_pct=l_disc)
+            st.markdown(
+                f"""
+                <div class="gil-term-ok">
+                  <div class="gil-term-kicker">Mẫu 02/TK-SDDPNN · Hạn nộp 31/10 hàng năm</div>
+                  <div class="gil-term-big">{l_res['net_tax_million']:,.1f} triệu đồng/năm</div>
+                  <div class="gil-term-row"><span>Tổng diện tích dự án</span><strong>{l_res['total_m2']:,.0f} m²</strong></div>
+                  <div class="gil-term-row"><span>Diện tích chịu thuế (sau trừ đất công cộng)</span><strong>{l_res['taxable_m2']:,.0f} m²</strong></div>
+                  <div class="gil-term-row"><span>Thuế phát sinh (0,03%) trước miễn giảm</span><strong>{l_res['gross_tax_million']:,.1f} trđ</strong></div>
+                  <div class="gil-term-foot">Khai bổ sung Mẫu 02/TK-SDDPNN trong 30 ngày khi có biến động diện tích đất được giao/cho thuê lại.</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        st.divider()
+        st.markdown('<div class="gil-section-lbl">2. Tính Tiền thuê đất KCN hàng năm & Khấu trừ bồi thường GPMB (Luật Đất đai 31/2024 & NĐ 103/2024)</div>', unsafe_allow_html=True)
+        lr1, lr2 = st.columns([1.1, 1.1], gap="large")
+        with lr1:
+            r_area_ha = st.number_input("Diện tích thuê đất trả tiền hàng năm (ha)", min_value=0.0, value=137.0, step=5.0)
+            r_unit = st.number_input("Đơn giá thuê đất hàng năm (đồng/m²/năm)", min_value=0.0, value=18_000.0, step=1_000.0)
+            r_gpmb = st.number_input("Tiền bồi thường GPMB được duyệt khấu trừ còn lại (tỷ đồng)", min_value=0.0, value=120.0, step=10.0)
+            r_xdcb = st.checkbox("Đang trong thời gian miễn tiền thuê đất XDCB cơ bản (tối đa 3 năm)", value=False)
+        with lr2:
+            r_res = calc_ip_land_rent_and_gpmb(r_area_ha, r_unit, gpmb_deductible_billion=r_gpmb, in_construction_exemption=r_xdcb)
+            st.markdown(
+                f"""
+                <div class="gil-term-ok">
+                  <div class="gil-term-kicker">NĐ 103/2024/NĐ-CP · Tiền thuê đất phải nộp năm nay</div>
+                  <div class="gil-term-big">{r_res['payable_this_year_billion']:,.2f} tỷ đồng</div>
+                  <div class="gil-term-row"><span>Tiền thuê đất phát sinh/năm</span><strong>{r_res['annual_rent_billion']:,.2f} tỷ đồng</strong></div>
+                  <div class="gil-term-row"><span>Số năm quy đổi khấu trừ GPMB</span><strong>{r_res['gpmb_equivalent_years']:,.1f} năm</strong></div>
+                  <div class="gil-term-row"><span>Mỗi kỳ nộp (31/05 &amp; 31/10 — 50%/kỳ)</span><strong>{r_res['installment_50pct_billion']:,.2f} tỷ đồng</strong></div>
+                  <div class="gil-term-foot">{esc(r_res['note'])}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     with t_cit:
         l_col, r_col = st.columns([1.1, 1.1], gap="large")

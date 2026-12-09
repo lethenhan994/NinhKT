@@ -23,7 +23,9 @@ from services.calculators import (
     calc_cit,
     calc_ebitda_interest_cap,
     calc_fct,
+    calc_ip_land_rent_and_gpmb,
     calc_late_payment_and_penalty,
+    calc_non_agri_land_tax,
     calc_pit_and_insurance,
     check_vat_deduction,
     generate_annual_company_reports,
@@ -141,6 +143,15 @@ class TestCoreServices(unittest.TestCase):
         self.assertTrue(eb_rel["subject_to_cap"])
         self.assertAlmostEqual(eb_rel["cap_30pct"], 600.0, places=2)
         self.assertAlmostEqual(eb_rel["non_deductible"], 300.0, places=2)
+
+        # Thuế sử dụng đất phi nông nghiệp (0.03%) & Tiền thuê đất KCN khấu trừ GPMB
+        land_tax = calc_non_agri_land_tax(100.0, 30.0, 1_000_000.0)
+        self.assertAlmostEqual(land_tax["taxable_m2"], 700_000.0, places=1)
+        self.assertAlmostEqual(land_tax["net_tax_million"], 210.0, places=2)
+        rent = calc_ip_land_rent_and_gpmb(100.0, 20_000.0, gpmb_deductible_billion=100.0, in_construction_exemption=False)
+        self.assertAlmostEqual(rent["annual_rent_billion"], 20.0, places=2)
+        self.assertEqual(rent["payable_this_year_billion"], 0.0)
+        self.assertAlmostEqual(rent["gpmb_equivalent_years"], 5.0, places=2)
 
     def test_tax_calendar_and_ics(self):
         events = generate_tax_calendar(ref_date=date(2026, 3, 1), revenue_tier="tren-50ty")
