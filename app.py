@@ -12,47 +12,75 @@ import pandas as pd
 import streamlit as st
 from pypdf import PdfReader
 
-from services.accounting_addons import (
-    COMPLIANCE_QUESTIONS,
-    HKD_INDUSTRY_RATES,
-    JOURNAL_ENTRIES,
-    VAT_RATE_CHANGES_2025,
-    calc_hkd_ecommerce_tax,
-    check_vat_refund_eligibility,
-    compute_text_diff_html,
-    evaluate_compliance_health,
-)
-from services.ai_helper import answer_question_with_ai, summarize_text_to_regulation
-from services.auto_sync import article_to_regulation, sync_all_feeds_into_regulations
-from services.calculators import (
-    FCT_INDUSTRY_RATES,
-    TT200_TO_TT99_MAPPING,
-    build_annual_reports_ics,
-    build_tax_calendar_ics,
-    calc_cit,
-    calc_ebitda_interest_cap,
-    calc_fct,
-    calc_ip_land_rent_and_gpmb,
-    calc_late_payment_and_penalty,
-    calc_non_agri_land_tax,
-    calc_pit_and_insurance,
-    check_vat_deduction,
-    generate_annual_company_reports,
-    generate_tax_calendar,
-)
-from services.daily_playbooks import PLAYBOOK_DOMAINS, search_playbooks
-from services.invoice_auditor import audit_invoice_dataframe, build_sample_invoice_df
-from services.rss_fetcher import DEFAULT_FEEDS, fetch_rss_articles, sanitize_link
+from services import accounting_addons as _addons
+from services import ai_helper as _ai_helper
+from services import auto_sync as _auto_sync
+from services import calculators as _calculators
+from services import daily_playbooks as _playbooks
 from services import decision_trees as _dt
+from services import invoice_auditor as _inv_auditor
 from services import notifier as _notifier
+from services import rss_fetcher as _rss_fetcher
 from services import search_utils as _search_utils
+from services import storage as _storage
+from services import templates_and_digest as _templates
 
-if not hasattr(_search_utils, "build_official_fulltext_links") or not hasattr(_search_utils, "truncate_clean"):
-    _search_utils = importlib.reload(_search_utils)
-if not hasattr(_dt, "decide_expense_approval"):
-    _dt = importlib.reload(_dt)
-if not hasattr(_notifier, "send_telegram_visit_alert_async"):
-    _notifier = importlib.reload(_notifier)
+# Tự động reload toàn bộ services.* khi Streamlit Cloud hot-reload app.py
+for _mod_name, _mod in [
+    ("search_utils", _search_utils),
+    ("storage", _storage),
+    ("rss_fetcher", _rss_fetcher),
+    ("auto_sync", _auto_sync),
+    ("ai_helper", _ai_helper),
+    ("calculators", _calculators),
+    ("accounting_addons", _addons),
+    ("daily_playbooks", _playbooks),
+    ("decision_trees", _dt),
+    ("invoice_auditor", _inv_auditor),
+    ("notifier", _notifier),
+    ("templates_and_digest", _templates),
+]:
+    importlib.reload(_mod)
+
+COMPLIANCE_QUESTIONS = _addons.COMPLIANCE_QUESTIONS
+HKD_INDUSTRY_RATES = _addons.HKD_INDUSTRY_RATES
+JOURNAL_ENTRIES = _addons.JOURNAL_ENTRIES
+VAT_RATE_CHANGES_2025 = _addons.VAT_RATE_CHANGES_2025
+calc_hkd_ecommerce_tax = _addons.calc_hkd_ecommerce_tax
+check_vat_refund_eligibility = _addons.check_vat_refund_eligibility
+compute_text_diff_html = _addons.compute_text_diff_html
+evaluate_compliance_health = _addons.evaluate_compliance_health
+
+answer_question_with_ai = _ai_helper.answer_question_with_ai
+summarize_text_to_regulation = _ai_helper.summarize_text_to_regulation
+
+article_to_regulation = _auto_sync.article_to_regulation
+sync_all_feeds_into_regulations = _auto_sync.sync_all_feeds_into_regulations
+
+FCT_INDUSTRY_RATES = _calculators.FCT_INDUSTRY_RATES
+TT200_TO_TT99_MAPPING = _calculators.TT200_TO_TT99_MAPPING
+build_annual_reports_ics = _calculators.build_annual_reports_ics
+build_tax_calendar_ics = _calculators.build_tax_calendar_ics
+calc_cit = _calculators.calc_cit
+calc_ebitda_interest_cap = _calculators.calc_ebitda_interest_cap
+calc_fct = _calculators.calc_fct
+calc_ip_land_rent_and_gpmb = _calculators.calc_ip_land_rent_and_gpmb
+calc_late_payment_and_penalty = _calculators.calc_late_payment_and_penalty
+calc_non_agri_land_tax = _calculators.calc_non_agri_land_tax
+calc_pit_and_insurance = _calculators.calc_pit_and_insurance
+check_vat_deduction = _calculators.check_vat_deduction
+generate_annual_company_reports = _calculators.generate_annual_company_reports
+generate_tax_calendar = _calculators.generate_tax_calendar
+
+PLAYBOOK_DOMAINS = _playbooks.PLAYBOOK_DOMAINS
+search_playbooks = _playbooks.search_playbooks
+
+audit_invoice_dataframe = _inv_auditor.audit_invoice_dataframe
+build_sample_invoice_df = _inv_auditor.build_sample_invoice_df
+
+DEFAULT_FEEDS = _rss_fetcher.DEFAULT_FEEDS
+fetch_rss_articles = _rss_fetcher.fetch_rss_articles
+sanitize_link = _rss_fetcher.sanitize_link
 
 decide_expense_approval = _dt.decide_expense_approval
 decide_hr_payroll_tax = _dt.decide_hr_payroll_tax
@@ -66,17 +94,15 @@ parse_vn_date = _search_utils.parse_vn_date
 regulation_matches_query = _search_utils.regulation_matches_query
 strip_accents = _search_utils.strip_accents
 truncate_clean = _search_utils.truncate_clean
-from services.storage import (
-    CATEGORY_LABELS,
-    AppStorage,
-    normalize_regulation,
-)
-from services.templates_and_digest import (
-    DOCUMENT_LINEAGES,
-    build_docx_from_template,
-    build_executive_digest_html,
-    generate_internal_template,
-)
+
+CATEGORY_LABELS = _storage.CATEGORY_LABELS
+AppStorage = _storage.AppStorage
+normalize_regulation = _storage.normalize_regulation
+
+DOCUMENT_LINEAGES = _templates.DOCUMENT_LINEAGES
+build_docx_from_template = _templates.build_docx_from_template
+build_executive_digest_html = _templates.build_executive_digest_html
+generate_internal_template = _templates.generate_internal_template
 
 st.set_page_config(
     page_title="Kế toán Gil — Cổng Pháp chế Kế toán & Thuế",
