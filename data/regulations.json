@@ -1,5 +1,263 @@
 [
   {
+    "id": "doc-3cd6318e19",
+    "code": "TIN-09122026-617",
+    "title": "Ngành thuế tìm cách gỡ vướng về thuế cho kiều bào về quê đón Tết",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "09/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Ngành thuế đưa ra giải pháp tháo gỡ khi nhiều kiều bào không còn số điện thoại Việt Nam hay chưa có tài khoản VNeID lo lắng bị tạm hoãn xuất cảnh khi về quê đón Tết do vướng nợ thuế cũ.",
+    "highlights": [
+      "Ngành thuế đưa ra giải pháp tháo gỡ khi nhiều kiều bào không còn số điện thoại Việt Nam hay chưa có tài khoản VNeID lo lắng bị tạm hoãn xuất cảnh khi về quê đón Tết do vướng nợ thuế cũ."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-3cd6318e19-1",
+        "text": "Rà soát nội dung mới: Ngành thuế tìm cách gỡ vướng về thuế cho kiều bào về quê đón Tết"
+      }
+    ],
+    "keywords": [
+      "tin-09122026-617",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/nganh-thue-tim-cach-go-vuong-ve-thue-cho-kieu-bao-ve-que-don-tet-5154386.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-7856415d87",
+    "code": "TIN-12102026-467",
+    "title": "Áo dài Tết vào 'cuộc đua' sớm, chợ mạng bắt đầu nóng",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/10/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Còn hơn hai tháng nữa mới đến Tết Nguyên đán Đinh Mùi 2027, nhiều thương hiệu đã tung bộ sưu tập áo dài mới, bạn trẻ cũng tranh thủ săn hàng, săn sale và đặt mua từ sớm trên các sàn thương mại điện tử.",
+    "highlights": [
+      "Còn hơn hai tháng nữa mới đến Tết Nguyên đán Đinh Mùi 2027, nhiều thương hiệu đã tung bộ sưu tập áo dài mới, bạn trẻ cũng tranh thủ săn hàng, săn sale và đặt mua từ sớm trên các sàn thương mại điện tử."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-7856415d87-1",
+        "text": "Rà soát nội dung mới: Áo dài Tết vào 'cuộc đua' sớm, chợ mạng bắt đầu nóng"
+      }
+    ],
+    "keywords": [
+      "tin-12102026-467",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/ao-dai-tet-vao-cuoc-dua-som-cho-mang-bat-dau-nong-100261210160032997.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-ff2222318d",
+    "code": "TIN-12102026-924",
+    "title": "Cục Thuế hướng dẫn: Không có VNeID, số điện thoại Việt Nam, tra cứu thông tin tạm hoãn xuất cảnh thế nào?",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/10/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Không có VNeID, không còn số điện thoại Việt Nam, thậm chí không nhớ mã số thuế cũ, kiều bào vẫn có thể tra cứu thông tin tạm hoãn xuất cảnh thông qua cổng thông tin điện tử của cơ quan thuế.",
+    "highlights": [
+      "Không có VNeID, không còn số điện thoại Việt Nam, thậm chí không nhớ mã số thuế cũ, kiều bào vẫn có thể tra cứu thông tin tạm hoãn xuất cảnh thông qua cổng thông tin điện tử của cơ quan thuế."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-ff2222318d-1",
+        "text": "Rà soát nội dung mới: Cục Thuế hướng dẫn: Không có VNeID, số điện thoại Việt Nam, tra cứu thông tin tạm hoãn xuất cảnh thế nào?"
+      }
+    ],
+    "keywords": [
+      "tin-12102026-924",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/cuc-thue-huong-dan-khong-co-vneid-so-dien-thoai-viet-nam-tra-cuu-thong-tin-tam-hoan-xuat-canh-the-nao-100261210140023365.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-2d6bfd098f",
+    "code": "TIN-12102026-634",
+    "title": "Cục Thuế thông tin về việc 52 công dân Singapore bị tạm hoãn xuất cảnh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/10/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Cục trưởng Cục Thuế Mai Xuân Thành đã có văn bản gửi đến Đại sứ quán Singapore tại Việt Nam để cung cấp thông tin về các trường hợp bị tạm hoãn xuất cảnh do liên quan đến nghĩa vụ thuế.",
+    "highlights": [
+      "Cục trưởng Cục Thuế Mai Xuân Thành đã có văn bản gửi đến Đại sứ quán Singapore tại Việt Nam để cung cấp thông tin về các trường hợp bị tạm hoãn xuất cảnh do liên quan đến nghĩa vụ thuế."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-2d6bfd098f-1",
+        "text": "Rà soát nội dung mới: Cục Thuế thông tin về việc 52 công dân Singapore bị tạm hoãn xuất cảnh"
+      }
+    ],
+    "keywords": [
+      "tin-12102026-634",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/cuc-thue-thong-tin-ve-viec-52-cong-dan-singapore-bi-tam-hoan-xuat-canh-10026121000060821.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-aceea6cb92",
+    "code": "TIN-12092026-616",
+    "title": "Cục Thuế đề xuất gỡ tạm hoãn xuất cảnh do bị mạo danh, không chờ xác minh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/09/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Người bị mạo danh lập doanh nghiệp có thể được gỡ tạm hoãn xuất cảnh mà không phải chờ kết luận xác minh của cơ quan công an. Đây là giải pháp Cục Thuế đang đề xuất, nhằm tháo gỡ vướng mắc cho người dân, kiều bào.",
+    "highlights": [
+      "Người bị mạo danh lập doanh nghiệp có thể được gỡ tạm hoãn xuất cảnh mà không phải chờ kết luận xác minh của cơ quan công an. Đây là giải pháp Cục Thuế đang đề xuất, nhằm tháo gỡ vướng mắc cho người dân, kiều bào."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-aceea6cb92-1",
+        "text": "Rà soát nội dung mới: Cục Thuế đề xuất gỡ tạm hoãn xuất cảnh do bị mạo danh, không chờ xác minh"
+      }
+    ],
+    "keywords": [
+      "tin-12092026-616",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/cuc-thue-de-xuat-go-tam-hoan-xuat-canh-do-bi-mao-danh-khong-cho-xac-minh-100261209222325136.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-c0a309e154",
+    "code": "TIN-12092026-201",
+    "title": "KOL, KOC, người làm tiếp thị liên kết lưu ý gì để tránh bị truy thu, xử phạt thuế?",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "xu-phat",
+    "categoryLabel": "Xử phạt thuế & HĐ",
+    "issueDate": "12/09/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Với KOL, KOC và người làm tiếp thị liên kết, sai sót lớn nhất là chưa tách bạch doanh thu bán hàng với hoa hồng, tiền booking, quà tặng livestream, và bỏ sót thu nhập từ nền tảng nước ngoài.",
+    "highlights": [
+      "Với KOL, KOC và người làm tiếp thị liên kết, sai sót lớn nhất là chưa tách bạch doanh thu bán hàng với hoa hồng, tiền booking, quà tặng livestream, và bỏ sót thu nhập từ nền tảng nước ngoài."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-c0a309e154-1",
+        "text": "Rà soát nội dung mới: KOL, KOC, người làm tiếp thị liên kết lưu ý gì để tránh bị truy thu, xử phạt thuế?"
+      }
+    ],
+    "keywords": [
+      "tin-12092026-201",
+      "xu-phat",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/kol-koc-lam-gi-de-tranh-bi-truy-thu-xu-phat-thue-100261209213520208.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-cc8056db9e",
     "code": "TIN-08122026-819",
     "title": "Kiều bào có thể tra cứu tạm hoãn xuất cảnh bằng số hộ chiếu",
