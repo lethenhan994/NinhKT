@@ -1,5 +1,263 @@
 [
   {
+    "id": "doc-78177f0c2a",
+    "code": "TIN-12112026-548",
+    "title": "Dỡ lệnh tạm hoãn xuất cảnh từ hôm nay, ông Lê Trường Anh nói rất vui mừng, cảm ơn cơ quan thuế",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Chiều 11-12, Thuế cơ sở 15 thuộc Thuế TP.HCM đã ký thông báo hủy bỏ tạm hoãn xuất cảnh đối với ông Lê Trường Anh, sau khi ông trình báo Công an phường An Nhơn, TP.HCM.",
+    "highlights": [
+      "Chiều 11-12, Thuế cơ sở 15 thuộc Thuế TP.HCM đã ký thông báo hủy bỏ tạm hoãn xuất cảnh đối với ông Lê Trường Anh, sau khi ông trình báo Công an phường An Nhơn, TP.HCM."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-78177f0c2a-1",
+        "text": "Rà soát nội dung mới: Dỡ lệnh tạm hoãn xuất cảnh từ hôm nay, ông Lê Trường Anh nói rất vui mừng, cảm ơn cơ quan thuế"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-548",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/co-quan-thue-do-lenh-tam-hoan-xuat-canh-voi-ong-le-truong-anh-tu-hom-nay-100261211163352143.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-cb7ebe0c62",
+    "code": "TIN-12112026-523",
+    "title": "Biện pháp tạm hoãn xuất cảnh do nợ thuế 'hiệu quả chưa cao'",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Dù cơ quan thuế đã ban hành hơn 91.600 thông báo tạm hoãn xuất cảnh với số tiền thuế nợ hơn 97.600 tỉ đồng, số tiền thuế thu được mới hơn 6.000 tỉ đồng.",
+    "highlights": [
+      "Dù cơ quan thuế đã ban hành hơn 91.600 thông báo tạm hoãn xuất cảnh với số tiền thuế nợ hơn 97.600 tỉ đồng, số tiền thuế thu được mới hơn 6.000 tỉ đồng."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-cb7ebe0c62-1",
+        "text": "Rà soát nội dung mới: Biện pháp tạm hoãn xuất cảnh do nợ thuế 'hiệu quả chưa cao'"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-523",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/kiem-toan-nha-nuoc-hieu-qua-bien-phap-tam-hoan-xuat-canh-chua-cao-100261211161714686.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-4175c6b04b",
+    "code": "TIN-12112026-874",
+    "title": "Thị trường trực tuyến 37 tỉ USD bước vào tuần lễ mua sắm lớn nhất năm",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Lễ kích hoạt Ngày Thương mại điện tử quốc gia 12-12 và Tuần lễ Thương mại điện tử Việt Nam (Online Friday 2026) vừa được Bộ Công Thương tổ chức.",
+    "highlights": [
+      "Lễ kích hoạt Ngày Thương mại điện tử quốc gia 12-12 và Tuần lễ Thương mại điện tử Việt Nam (Online Friday 2026) vừa được Bộ Công Thương tổ chức."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-4175c6b04b-1",
+        "text": "Rà soát nội dung mới: Thị trường trực tuyến 37 tỉ USD bước vào tuần lễ mua sắm lớn nhất năm"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-874",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/thi-truong-truc-tuyen-37-ti-usd-buoc-vao-tuan-le-mua-sam-lon-nhat-nam-100261211133304385.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-0715f5ddc1",
+    "code": "TIN-12112026-433",
+    "title": "Về Việt Nam chữa ho, ra sân bay về Úc mới biết bị tạm hoãn xuất cảnh, Thuế TP.HCM chỉ đạo xử lý ngay",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Sang Úc sinh sống và làm việc từ năm 2011, giữa tháng 11 năm nay, do bị ho kéo dài, ông Lê Trường Anh trở về Việt Nam để khám bệnh vì đăng ký chờ lịch khám tại Úc rất lâu. Hết bệnh, ông mua vé máy bay trở lại Úc nhưng ra đến sân bay mới biết tin bị tạm hoãn xuất cảnh.",
+    "highlights": [
+      "Sang Úc sinh sống và làm việc từ năm 2011, giữa tháng 11 năm nay, do bị ho kéo dài, ông Lê Trường Anh trở về Việt Nam để khám bệnh vì đăng ký chờ lịch khám tại Úc rất lâu. Hết bệnh, ông mua vé máy bay trở lại Úc nhưng ra đến sân bay mới biết tin bị tạm hoãn xuất cảnh."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-0715f5ddc1-1",
+        "text": "Rà soát nội dung mới: Về Việt Nam chữa ho, ra sân bay về Úc mới biết bị tạm hoãn xuất cảnh, Thuế TP.HCM chỉ đạo xử lý ngay"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-433",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/ve-viet-nam-chua-ho-ra-san-bay-ve-uc-moi-biet-bi-tam-hoan-xuat-canh-thue-tphcm-chi-dao-xu-ly-ngay-10026120915453043.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-191b1b361e",
+    "code": "TIN-12112026-758",
+    "title": "Thuế TP Cần Thơ công bố đường dây nóng giải đáp thắc mắc tạm hoãn xuất cảnh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Đường dây nóng tiếp nhận và giải đáp các vấn đề liên quan đến tình trạng nghĩa vụ thuế, thông tin về tạm hoãn xuất cảnh, hạn chế ảnh hưởng kế hoạch cá nhân của người dân.",
+    "highlights": [
+      "Đường dây nóng tiếp nhận và giải đáp các vấn đề liên quan đến tình trạng nghĩa vụ thuế, thông tin về tạm hoãn xuất cảnh, hạn chế ảnh hưởng kế hoạch cá nhân của người dân."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-191b1b361e-1",
+        "text": "Rà soát nội dung mới: Thuế TP Cần Thơ công bố đường dây nóng giải đáp thắc mắc tạm hoãn xuất cảnh"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-758",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/thue-tp-can-tho-cong-bo-duong-day-nong-giai-dap-thac-mac-tam-hoan-xuat-canh-100261211090557559.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-c80c370f2a",
+    "code": "TIN-12102026-767",
+    "title": "Vietjet tung vé 0 đồng, giảm 25% giá vé Deluxe dịp 12-12",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/10/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Nhân dịp 12-12 và mùa lễ hội cuối năm, Vietjet triển khai chương trình ưu đãi với hàng triệu vé Eco từ 0 đồng (chưa bao gồm thuế, phí) và giảm 25% giá vé Deluxe trên các đường bay nội địa, quốc tế, áp dụng cho thời gian bay từ tháng 4 đến tháng 10-2027.",
+    "highlights": [
+      "Nhân dịp 12-12 và mùa lễ hội cuối năm, Vietjet triển khai chương trình ưu đãi với hàng triệu vé Eco từ 0 đồng (chưa bao gồm thuế, phí) và giảm 25% giá vé Deluxe trên các đường bay nội địa, quốc tế, áp dụng cho thời gian bay từ tháng 4 đến tháng 10-2027."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-c80c370f2a-1",
+        "text": "Rà soát nội dung mới: Vietjet tung vé 0 đồng, giảm 25% giá vé Deluxe dịp 12-12"
+      }
+    ],
+    "keywords": [
+      "tin-12102026-767",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/vietjet-tung-ve-0-dong-giam-25-gia-ve-deluxe-dip-12-12-100261210183654179.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-3cd6318e19",
     "code": "TIN-09122026-617",
     "title": "Ngành thuế tìm cách gỡ vướng về thuế cho kiều bào về quê đón Tết",
