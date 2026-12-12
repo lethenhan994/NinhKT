@@ -1,5 +1,220 @@
 [
   {
+    "id": "doc-ae99030e39",
+    "code": "TIN-12122026-118",
+    "title": "'Hiệu quả thu nợ thuế qua tạm hoãn xuất cảnh chưa cao'",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Ngành thuế ban hành gần 91.700 thông báo tạm hoãn xuất cảnh với tổng nợ hơn 97.600 tỷ đồng, nhưng mới thu hồi được 6,1%, theo Kiểm toán Nhà nước.",
+    "highlights": [
+      "Ngành thuế ban hành gần 91.700 thông báo tạm hoãn xuất cảnh với tổng nợ hơn 97.600 tỷ đồng, nhưng mới thu hồi được 6,1%, theo Kiểm toán Nhà nước."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-ae99030e39-1",
+        "text": "Rà soát nội dung mới: 'Hiệu quả thu nợ thuế qua tạm hoãn xuất cảnh chưa cao'"
+      }
+    ],
+    "keywords": [
+      "tin-12122026-118",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/hieu-qua-thu-no-thue-qua-tam-hoan-xuat-canh-chua-cao-5155231.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-86c7a4bcdd",
+    "code": "TIN-12122026-176",
+    "title": "Bộ Tài chính không đồng ý tăng giá vé số lên 50.000 đồng",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính không đồng tình với đề xuất tăng mệnh giá vé xổ số truyền thống lên 20.000-50.000 đồng, do lo ngại người thu nhập thấp gia tăng chi tiêu dự thưởng.",
+    "highlights": [
+      "Bộ Tài chính không đồng tình với đề xuất tăng mệnh giá vé xổ số truyền thống lên 20.000-50.000 đồng, do lo ngại người thu nhập thấp gia tăng chi tiêu dự thưởng."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-86c7a4bcdd-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính không đồng ý tăng giá vé số lên 50.000 đồng"
+      }
+    ],
+    "keywords": [
+      "tin-12122026-176",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/bo-tai-chinh-khong-dong-y-tang-gia-ve-so-len-50-000-dong-5155188.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-830dcf1db3",
+    "code": "TIN-12122026-233",
+    "title": "Bộ Tài chính bác đề xuất vé số 50.000 đồng, chưa cho xổ số kiến thiết online",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Lo ngại gia tăng chi tiêu cho xổ số, nhất là ở những người có thu nhập thấp, Bộ Tài chính chưa đồng tình với đề xuất nâng mệnh giá vé số lên đến 50.000 đồng. Cơ quan này cũng chưa tiếp thu đề xuất bán vé số truyền thống qua điện thoại, Internet.",
+    "highlights": [
+      "Lo ngại gia tăng chi tiêu cho xổ số, nhất là ở những người có thu nhập thấp, Bộ Tài chính chưa đồng tình với đề xuất nâng mệnh giá vé số lên đến 50.000 đồng. Cơ quan này cũng chưa tiếp thu đề xuất bán vé số truyền thống qua điện thoại, Internet."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-830dcf1db3-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính bác đề xuất vé số 50.000 đồng, chưa cho xổ số kiến thiết online"
+      }
+    ],
+    "keywords": [
+      "tin-12122026-233",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/bo-tai-chinh-bac-de-xuat-ve-so-50000-dong-chua-cho-xo-so-kien-thiet-online-100261212113144094.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-f15fdebc75",
+    "code": "TIN-12112026-743",
+    "title": "Gỡ tạm hoãn xuất cảnh: Có thể nộp tiền vào tài khoản tạm thu hoặc có bên đứng ra bảo lãnh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Cho phép người nộp thuế nộp một khoản tiền vào tài khoản tạm thu hoặc có bên thứ ba đứng ra bảo lãnh nộp thuế là hai phương án đang được Cục Thuế nghiên cứu, nhằm tháo gỡ vướng mắc cho người dân có nhu cầu xuất cảnh cấp bách.",
+    "highlights": [
+      "Cho phép người nộp thuế nộp một khoản tiền vào tài khoản tạm thu hoặc có bên thứ ba đứng ra bảo lãnh nộp thuế là hai phương án đang được Cục Thuế nghiên cứu, nhằm tháo gỡ vướng mắc cho người dân có nhu cầu xuất cảnh cấp bách."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-f15fdebc75-1",
+        "text": "Rà soát nội dung mới: Gỡ tạm hoãn xuất cảnh: Có thể nộp tiền vào tài khoản tạm thu hoặc có bên đứng ra bảo lãnh"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-743",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/go-tam-hoan-xuat-canh-co-the-nop-tien-vao-tai-khoan-tam-thu-hoac-co-ben-dung-ra-bao-lanh-100261211214246153.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-dbca41d5ef",
+    "code": "TIN-12112026-258",
+    "title": "Doanh nghiệp Nhật muốn rà soát diện tạm hoãn xuất cảnh do nợ thuế trước Tết",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Đại diện cộng đồng doanh nghiệp Nhật Bản cho biết các doanh nghiệp đặc biệt quan tâm đến việc tạm hoãn xuất cảnh do nợ thuế khi các kỳ nghỉ lễ, Tết đang đến gần.",
+    "highlights": [
+      "Đại diện cộng đồng doanh nghiệp Nhật Bản cho biết các doanh nghiệp đặc biệt quan tâm đến việc tạm hoãn xuất cảnh do nợ thuế khi các kỳ nghỉ lễ, Tết đang đến gần."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-dbca41d5ef-1",
+        "text": "Rà soát nội dung mới: Doanh nghiệp Nhật muốn rà soát diện tạm hoãn xuất cảnh do nợ thuế trước Tết"
+      }
+    ],
+    "keywords": [
+      "tin-12112026-258",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/doanh-nghiep-nhat-muon-ra-soat-dien-tam-hoan-xuat-canh-do-no-thue-truoc-tet-100261211170811249.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-78177f0c2a",
     "code": "TIN-12112026-548",
     "title": "Dỡ lệnh tạm hoãn xuất cảnh từ hôm nay, ông Lê Trường Anh nói rất vui mừng, cảm ơn cơ quan thuế",
