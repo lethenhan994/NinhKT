@@ -1,5 +1,91 @@
 [
   {
+    "id": "doc-e5ebbf2e79",
+    "code": "TIN-13122026-000",
+    "title": "Bộ Tài chính lo nhà đầu tư khó tính phương án làm trạm sạc xe điện",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "13/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính cho rằng nhà đầu tư trạm sạc xe điện có thể khó tính toán phương án tài chính, thời gian hoàn vốn do chưa rõ giá điện sau 3 năm.",
+    "highlights": [
+      "Bộ Tài chính cho rằng nhà đầu tư trạm sạc xe điện có thể khó tính toán phương án tài chính, thời gian hoàn vốn do chưa rõ giá điện sau 3 năm."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-e5ebbf2e79-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính lo nhà đầu tư khó tính phương án làm trạm sạc xe điện"
+      }
+    ],
+    "keywords": [
+      "tin-13122026-000",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/bo-tai-chinh-lo-nha-dau-tu-kho-tinh-phuong-an-lam-tram-sac-xe-dien-5155644.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-fb6710d879",
+    "code": "TIN-12132026-571",
+    "title": "Vụ ‘về Việt Nam chữa ho, ra sân bay về Úc mới biết bị tạm hoãn xuất cảnh’: Làm sao chặn nạn mạo danh?",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/13/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Nhiều bạn đọc cho rằng cần bịt những “lỗ hổng” trong đăng ký doanh nghiệp, ngăn tình trạng mạo danh người khác đứng tên chủ doanh nghiệp, khiến người vô can bị tạm hoãn xuất cảnh vì những khoản nợ thuế không phải của mình.",
+    "highlights": [
+      "Nhiều bạn đọc cho rằng cần bịt những “lỗ hổng” trong đăng ký doanh nghiệp, ngăn tình trạng mạo danh người khác đứng tên chủ doanh nghiệp, khiến người vô can bị tạm hoãn xuất cảnh vì những khoản nợ thuế không phải của mình."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-fb6710d879-1",
+        "text": "Rà soát nội dung mới: Vụ ‘về Việt Nam chữa ho, ra sân bay về Úc mới biết bị tạm hoãn xuất cảnh’: Làm sao chặn nạn mạo danh?"
+      }
+    ],
+    "keywords": [
+      "tin-12132026-571",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/vu-ve-viet-nam-chua-ho-ra-san-bay-ve-uc-moi-biet-bi-tam-hoan-xuat-canh-lam-sao-chan-nan-mao-danh-100261212201208745.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-ae99030e39",
     "code": "TIN-12122026-118",
     "title": "'Hiệu quả thu nợ thuế qua tạm hoãn xuất cảnh chưa cao'",
