@@ -1,5 +1,177 @@
 [
   {
+    "id": "doc-8bc1f9198a",
+    "code": "19/2023/NĐ-C",
+    "title": "Sửa đổi, bổ sung một số điều của Nghị định số 19/2023/NĐ-CР ngày 28 tháng 4 năm 2023 của Chính phủ quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
+    "issuer": "Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "30/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Cao",
+    "replaces": "Cập nhật từ Công báo Chính phủ — Văn bản mới ban hành",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Sửa đổi, bổ sung một số điều của Nghị định số 19/2023/NĐ-CР ngày 28 tháng 4 năm 2023 của Chính phủ quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
+    "highlights": [
+      "Sửa đổi, bổ sung một số điều của Nghị định số 19/2023/NĐ-CР ngày 28 tháng 4 năm 2023 của Chính phủ quy định chi tiết một số điều của Luật Phòng, chống rửa tiền"
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-8bc1f9198a-1",
+        "text": "Rà soát nội dung mới: Sửa đổi, bổ sung một số điều của Nghị định số 19/2023/NĐ-CР ngày 28 tháng 4 năm 2023 của Chính phủ quy định ch"
+      }
+    ],
+    "keywords": [
+      "19/2023/nđ-c",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-427-2026-nd-cp-472056.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-8dc2a4f825",
+    "code": "TIN-14122026-126",
+    "title": "Khó cho vay vì lãi suất cao, nhân viên ngân hàng chật vật chạy KPI",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "thue-gtgt",
+    "categoryLabel": "Thuế GTGT",
+    "issueDate": "14/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Vay mua nhà, xe ảm đạm vì lãi suất cao, nhân viên tín dụng cá nhân tìm cách xoay xở chạy KPI bằng mở tài khoản hộ kinh doanh, thẻ tín dụng và bảo hiểm.",
+    "highlights": [
+      "Vay mua nhà, xe ảm đạm vì lãi suất cao, nhân viên tín dụng cá nhân tìm cách xoay xở chạy KPI bằng mở tài khoản hộ kinh doanh, thẻ tín dụng và bảo hiểm."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-8dc2a4f825-1",
+        "text": "Rà soát nội dung mới: Khó cho vay vì lãi suất cao, nhân viên ngân hàng chật vật chạy KPI"
+      }
+    ],
+    "keywords": [
+      "tin-14122026-126",
+      "thue-gtgt",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/kho-cho-vay-vi-lai-suat-cao-nhan-vien-ngan-hang-chat-vat-chay-kpi-5154790.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-5360848e5c",
+    "code": "TIN-13122026-341",
+    "title": "Bộ Tài chính lo nhà đầu tư trạm sạc xe điện khó tính thời gian hoàn vốn",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "13/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính cho rằng nhà đầu tư trạm sạc xe điện có thể khó xây dựng phương án tài chính, tính thời gian hoàn vốn khi chưa rõ giá điện sau 3 năm.",
+    "highlights": [
+      "Bộ Tài chính cho rằng nhà đầu tư trạm sạc xe điện có thể khó xây dựng phương án tài chính, tính thời gian hoàn vốn khi chưa rõ giá điện sau 3 năm."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-5360848e5c-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính lo nhà đầu tư trạm sạc xe điện khó tính thời gian hoàn vốn"
+      }
+    ],
+    "keywords": [
+      "tin-13122026-341",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/bo-tai-chinh-lo-nha-dau-tu-tram-sac-xe-dien-kho-tinh-thoi-gian-hoan-von-5155644.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-521ae5388e",
+    "code": "TIN-12132026-311",
+    "title": "Ấn Độ giải phóng 1 triệu lít rượu whisky bị tạm giữ vì tranh chấp thuế với Anh",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/13/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Thủ tướng Anh cho biết Ấn Độ đã giải phóng 1 triệu lít rượu whisky Scotch bị tạm giữ do bất đồng về thuế quan giữa hai nước.",
+    "highlights": [
+      "Thủ tướng Anh cho biết Ấn Độ đã giải phóng 1 triệu lít rượu whisky Scotch bị tạm giữ do bất đồng về thuế quan giữa hai nước."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-521ae5388e-1",
+        "text": "Rà soát nội dung mới: Ấn Độ giải phóng 1 triệu lít rượu whisky bị tạm giữ vì tranh chấp thuế với Anh"
+      }
+    ],
+    "keywords": [
+      "tin-12132026-311",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/an-do-giai-phong-1-trieu-lit-ruou-whisky-bi-tam-giu-vi-tranh-chap-thue-voi-anh-100261213233956376.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-e5ebbf2e79",
     "code": "TIN-13122026-000",
     "title": "Bộ Tài chính lo nhà đầu tư khó tính phương án làm trạm sạc xe điện",
