@@ -1,5 +1,392 @@
 [
   {
+    "id": "doc-6d474b5523",
+    "code": "TIN-15122026-785",
+    "title": "Việt Nam đề nghị Citigroup tư vấn khả năng phát hành trái phiếu quốc tế",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "15/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính đề nghị Citigroup tư vấn khả năng phát hành trái phiếu quốc tế, trong bối cảnh nhu cầu vốn đầu tư giai đoạn 2026-2030 dự kiến khoảng 1.480 tỷ USD.",
+    "highlights": [
+      "Bộ Tài chính đề nghị Citigroup tư vấn khả năng phát hành trái phiếu quốc tế, trong bối cảnh nhu cầu vốn đầu tư giai đoạn 2026-2030 dự kiến khoảng 1.480 tỷ USD."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-6d474b5523-1",
+        "text": "Rà soát nội dung mới: Việt Nam đề nghị Citigroup tư vấn khả năng phát hành trái phiếu quốc tế"
+      }
+    ],
+    "keywords": [
+      "tin-15122026-785",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/viet-nam-de-nghi-citigroup-tu-van-kha-nang-phat-hanh-trai-phieu-quoc-te-5156353.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-3c1d2a282a",
+    "code": "TIN-12152026-658",
+    "title": "Thủy sản vượt khó, xuất khẩu đạt 12,5 tỉ USD, cao nhất từ trước đến nay",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Dù đối mặt với nhiều thách thức từ các biện pháp thuế quan của Mỹ và sự cạnh tranh ngày càng gay gắt về giá với các nước khác song ngành thủy sản vẫn 'vượt khó' để thu về 12,5 tỉ USD, cao nhất từ trước đến nay.",
+    "highlights": [
+      "Dù đối mặt với nhiều thách thức từ các biện pháp thuế quan của Mỹ và sự cạnh tranh ngày càng gay gắt về giá với các nước khác song ngành thủy sản vẫn 'vượt khó' để thu về 12,5 tỉ USD, cao nhất từ trước đến nay."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-3c1d2a282a-1",
+        "text": "Rà soát nội dung mới: Thủy sản vượt khó, xuất khẩu đạt 12,5 tỉ USD, cao nhất từ trước đến nay"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-658",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/thuy-san-vuot-kho-xuat-khau-dat-125-ti-usd-cao-nhat-tu-truoc-den-nay-100261215204504299.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-99b4c71d15",
+    "code": "TIN-12152026-002",
+    "title": "Chỉ 17% xe máy có bảo hiểm bắt buộc, Bộ Tài chính nói gì?",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Cả nước có khoảng 72 triệu xe máy đang lưu hành, nhưng chỉ khoảng 17% tham gia bảo hiểm trách nhiệm dân sự bắt buộc. Bộ Tài chính đang rà soát chính sách đối với loại hình bảo hiểm này.",
+    "highlights": [
+      "Cả nước có khoảng 72 triệu xe máy đang lưu hành, nhưng chỉ khoảng 17% tham gia bảo hiểm trách nhiệm dân sự bắt buộc. Bộ Tài chính đang rà soát chính sách đối với loại hình bảo hiểm này."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-99b4c71d15-1",
+        "text": "Rà soát nội dung mới: Chỉ 17% xe máy có bảo hiểm bắt buộc, Bộ Tài chính nói gì?"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-002",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/chi-17-xe-may-co-bao-hiem-bat-buoc-bo-tai-chinh-noi-gi-100261215203842809.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-661df8573b",
+    "code": "TIN-12152026-264",
+    "title": "Việt Nam - Hoa Kỳ thúc đẩy sửa đổi hiệp định tránh đánh thuế hai lần",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Việt Nam - Hoa Kỳ đã thống nhất về nguyên tắc dự thảo nghị định thư sửa đổi Hiệp định tránh đánh thuế hai lần. Đây là bước tiến quan trọng để sớm đưa hiệp định vào thực thi, tạo thuận lợi cho hoạt động đầu tư, kinh doanh giữa hai nước.",
+    "highlights": [
+      "Việt Nam - Hoa Kỳ đã thống nhất về nguyên tắc dự thảo nghị định thư sửa đổi Hiệp định tránh đánh thuế hai lần. Đây là bước tiến quan trọng để sớm đưa hiệp định vào thực thi, tạo thuận lợi cho hoạt động đầu tư, kinh doanh giữa hai nước."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-661df8573b-1",
+        "text": "Rà soát nội dung mới: Việt Nam - Hoa Kỳ thúc đẩy sửa đổi hiệp định tránh đánh thuế hai lần"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-264",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/viet-nam-hoa-ky-thuc-day-sua-doi-hiep-dinh-tranh-danh-thue-hai-lan-10026121519374683.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-5d40d30a10",
+    "code": "TIN-12152026-048",
+    "title": "Tạm giữ hơn 1,6 tấn táo không rõ nguồn gốc tại một vựa trái cây ở Đồng Nai",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "hoa-don",
+    "categoryLabel": "Hóa đơn điện tử",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Kiểm tra một vựa trái cây ở Đồng Nai, lực lượng quản lý thị trường phát hiện 218 thùng táo với tổng trọng lượng hơn 1,6 tấn không có hóa đơn, chứng từ chứng minh nguồn gốc, xuất xứ.",
+    "highlights": [
+      "Kiểm tra một vựa trái cây ở Đồng Nai, lực lượng quản lý thị trường phát hiện 218 thùng táo với tổng trọng lượng hơn 1,6 tấn không có hóa đơn, chứng từ chứng minh nguồn gốc, xuất xứ."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-5d40d30a10-1",
+        "text": "Rà soát nội dung mới: Tạm giữ hơn 1,6 tấn táo không rõ nguồn gốc tại một vựa trái cây ở Đồng Nai"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-048",
+      "hoa-don",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/tam-giu-hon-16-tan-tao-khong-ro-nguon-goc-tai-mot-vua-trai-cay-o-dong-nai-100261215143836633.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-92d8039175",
+    "code": "TIN-12152026-534",
+    "title": "Hiến kế phát triển TP.HCM: Đưa chợ truyền thống vào hệ sinh thái bán lẻ mới",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "tmdt-nha-thau",
+    "categoryLabel": "TMĐT & Nhà thầu",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Hơn 200 chợ truyền thống tại TP.HCM đang chịu sức ép cạnh tranh ngày càng lớn từ siêu thị và thương mại điện tử, kéo theo nguy cơ thu hẹp sinh kế của hàng chục nghìn hộ tiểu thương.",
+    "highlights": [
+      "Hơn 200 chợ truyền thống tại TP.HCM đang chịu sức ép cạnh tranh ngày càng lớn từ siêu thị và thương mại điện tử, kéo theo nguy cơ thu hẹp sinh kế của hàng chục nghìn hộ tiểu thương."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-92d8039175-1",
+        "text": "Rà soát nội dung mới: Hiến kế phát triển TP.HCM: Đưa chợ truyền thống vào hệ sinh thái bán lẻ mới"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-534",
+      "tmdt-nha-thau",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/hien-ke-phat-trien-tphcm-dua-cho-truyen-thong-vao-he-sinh-thai-ban-le-moi-100261215120022497.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-aed0d2eb9b",
+    "code": "TIN-12152026-146",
+    "title": "Thủ tướng Lê Minh Hưng: Mức thuế dành cho Việt Nam sẽ thấp hơn rất nhiều so với mức vừa qua Mỹ công bố",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Thủ tướng Lê Minh Hưng đánh giá việc hoàn tất đàm phán Hiệp định thương mại với Mỹ sẽ mang lại mức thuế ưu đãi, thấp hơn rất nhiều so với mức vừa qua Mỹ công bố.",
+    "highlights": [
+      "Thủ tướng Lê Minh Hưng đánh giá việc hoàn tất đàm phán Hiệp định thương mại với Mỹ sẽ mang lại mức thuế ưu đãi, thấp hơn rất nhiều so với mức vừa qua Mỹ công bố."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-aed0d2eb9b-1",
+        "text": "Rà soát nội dung mới: Thủ tướng Lê Minh Hưng: Mức thuế dành cho Việt Nam sẽ thấp hơn rất nhiều so với mức vừa qua Mỹ công bố"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-146",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/thu-tuong-le-minh-hung-muc-thue-danh-cho-viet-nam-se-thap-hon-rat-nhieu-so-voi-muc-vua-qua-my-cong-bo-100261215120912393.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-d0c6c8ede4",
+    "code": "TIN-12152026-194",
+    "title": "Bộ Tài chính: Không để người vô can bị tạm hoãn xuất cảnh phải chứng minh qua nhiều cửa",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính yêu cầu cơ quan thuế phối hợp với cơ quan đăng ký kinh doanh, công an xác minh các trường hợp bị mạo danh. Trước Tết, ưu tiên gỡ vướng tạm hoãn xuất cảnh do nợ thuế cho người có lịch xuất cảnh gấp, người cao tuổi, người đi khám chữa bệnh.",
+    "highlights": [
+      "Bộ Tài chính yêu cầu cơ quan thuế phối hợp với cơ quan đăng ký kinh doanh, công an xác minh các trường hợp bị mạo danh. Trước Tết, ưu tiên gỡ vướng tạm hoãn xuất cảnh do nợ thuế cho người có lịch xuất cảnh gấp, người cao tuổi, người đi khám chữa bệnh."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-d0c6c8ede4-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính: Không để người vô can bị tạm hoãn xuất cảnh phải chứng minh qua nhiều cửa"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-194",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/bo-tai-chinh-khong-de-nguoi-vo-can-bi-tam-hoan-xuat-canh-phai-chung-minh-qua-nhieu-cua-100261215103521455.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-51be9a04a1",
+    "code": "TIN-12152026-159",
+    "title": "Bộ Tài chính: Vân Đồn phù hợp với tiêu chí xem xét công nhận khu kinh tế đặc biệt",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/15/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ Tài chính đánh giá Vân Đồn phù hợp với các tiêu chí xem xét công nhận khu kinh tế đặc biệt. Tuy nhiên, việc thành lập cần đặt trong tổng thể và có lộ trình phù hợp.",
+    "highlights": [
+      "Bộ Tài chính đánh giá Vân Đồn phù hợp với các tiêu chí xem xét công nhận khu kinh tế đặc biệt. Tuy nhiên, việc thành lập cần đặt trong tổng thể và có lộ trình phù hợp."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-51be9a04a1-1",
+        "text": "Rà soát nội dung mới: Bộ Tài chính: Vân Đồn phù hợp với tiêu chí xem xét công nhận khu kinh tế đặc biệt"
+      }
+    ],
+    "keywords": [
+      "tin-12152026-159",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/bo-tai-chinh-van-don-phu-hop-voi-tieu-chi-xem-xet-cong-nhan-khu-kinh-te-dac-biet-100261215082535634.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-8bc1f9198a",
     "code": "19/2023/NĐ-C",
     "title": "Sửa đổi, bổ sung một số điều của Nghị định số 19/2023/NĐ-CР ngày 28 tháng 4 năm 2023 của Chính phủ quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
