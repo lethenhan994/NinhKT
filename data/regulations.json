@@ -1,5 +1,134 @@
 [
   {
+    "id": "doc-a1b37dc707",
+    "code": "TIN-16122026-168",
+    "title": "Brazil, Canada, Mexico bắt tay trước sức ép thuế quan Mỹ",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "16/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Brazil, Canada và Mexico công bố khuôn khổ hợp tác mới về thương mại, đầu tư, nhưng khẳng định \"không nhằm chống lại\" Mỹ.",
+    "highlights": [
+      "Brazil, Canada và Mexico công bố khuôn khổ hợp tác mới về thương mại, đầu tư, nhưng khẳng định \"không nhằm chống lại\" Mỹ."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-a1b37dc707-1",
+        "text": "Rà soát nội dung mới: Brazil, Canada, Mexico bắt tay trước sức ép thuế quan Mỹ"
+      }
+    ],
+    "keywords": [
+      "tin-16122026-168",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/brazil-canada-mexico-bat-tay-truoc-suc-ep-thue-quan-my-5156617.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-2ea5919d89",
+    "code": "TIN-16122026-548",
+    "title": "Các nước làm gì để gỡ khó cho bất động sản?",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "16/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Pháp, Mỹ tăng nguồn cung nhà giá phải chăng, Anh giảm thuế trước bạ, còn Hàn Quốc hỗ trợ tài chính cho cả người mua và dự án nhằm vực dậy thị trường.",
+    "highlights": [
+      "Pháp, Mỹ tăng nguồn cung nhà giá phải chăng, Anh giảm thuế trước bạ, còn Hàn Quốc hỗ trợ tài chính cho cả người mua và dự án nhằm vực dậy thị trường."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-2ea5919d89-1",
+        "text": "Rà soát nội dung mới: Các nước làm gì để gỡ khó cho bất động sản?"
+      }
+    ],
+    "keywords": [
+      "tin-16122026-548",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/cac-nuoc-lam-gi-de-go-kho-cho-bat-dong-san-5153936.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-2e79716d4d",
+    "code": "TIN-12162026-375",
+    "title": "Bảo hiểm bắt buộc với xe máy: Cần công khai số tiền thu phí và bồi thường",
+    "issuer": "Bộ Tài chính",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/16/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Thủ tục bồi thường đối với bảo hiểm bắt buộc với xe máy phức tạp, mất nhiều thời gian. Trước những bất cập này, phản hồi với Tuổi Trẻ, nhiều bạn đọc đề nghị Bộ Tài chính công khai số tiền thu phí và bồi thường.",
+    "highlights": [
+      "Thủ tục bồi thường đối với bảo hiểm bắt buộc với xe máy phức tạp, mất nhiều thời gian. Trước những bất cập này, phản hồi với Tuổi Trẻ, nhiều bạn đọc đề nghị Bộ Tài chính công khai số tiền thu phí và bồi thường."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-2e79716d4d-1",
+        "text": "Rà soát nội dung mới: Bảo hiểm bắt buộc với xe máy: Cần công khai số tiền thu phí và bồi thường"
+      }
+    ],
+    "keywords": [
+      "tin-12162026-375",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/bao-hiem-bat-buoc-voi-xe-may-can-cong-khai-so-tien-thu-phi-va-boi-thuong-100261216144803561.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-6d474b5523",
     "code": "TIN-15122026-785",
     "title": "Việt Nam đề nghị Citigroup tư vấn khả năng phát hành trái phiếu quốc tế",
