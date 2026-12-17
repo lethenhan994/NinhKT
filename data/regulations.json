@@ -131,22 +131,22 @@
   },
   {
     "id": "bvmt2020",
-    "code": "72/2020/QH14, NĐ 05/2025 & TT 07/2025",
-    "title": "Luật Bảo vệ Môi trường 2020, NĐ 08/2022 (sửa bởi NĐ 05/2025) & TT 07/2025 đối với KCN",
+    "code": "72/2020/QH14, NĐ 05/2025, TT 07/2025 & NĐ 346/2025",
+    "title": "Luật BVMT 2020, NĐ 05/2025, TT 07/2025 & Phí BVMT nước thải công nghiệp (NĐ 346/2025) tại KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
     "categoryLabel": "Quản lý thuế",
     "issueDate": "17/11/2020",
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
-    "replaces": "Luật BVMT 55/2014/QH13",
-    "summary": "Quy định yêu cầu bắt buộc về hạ tầng bảo vệ môi trường KCN (hệ thống thu gom nước mưa tách biệt nước thải, trạm xử lý nước thải tập trung, quan trắc tự động liên tục) và thời hạn nộp Báo cáo công tác bảo vệ môi trường hằng năm: DN thứ cấp trong KCN nộp trước 15/01, Chủ đầu tư hạ tầng KCN tổng hợp và nộp theo Mẫu 06 trước ngày 20/01 năm sau.",
+    "replaces": "Luật BVMT 55/2014/QH13 & NĐ 53/2020/NĐ-CP",
+    "summary": "Quy định yêu cầu hạ tầng bảo vệ môi trường KCN (trạm xử lý nước thải tập trung, quan trắc tự động), hạn nộp Báo cáo công tác BVMT hằng năm (DN thứ cấp trước 15/01; Chủ đầu tư KCN nộp Mẫu 06 trước 20/01) và nghĩa vụ kê khai, nộp Phí BVMT đối với nước thải công nghiệp hàng quý chậm nhất ngày 20 tháng đầu quý sau theo Nghị định 346/2025/NĐ-CP (hiệu lực từ 01/01/2026).",
     "highlights": [
       "Chủ đầu tư hạ tầng KCN chỉ được tiếp nhận dự án thứ cấp khi đã hoàn thành hạ tầng bảo vệ môi trường và có Giấy phép môi trường theo quy định.",
       "Chủ đầu tư hạ tầng KCN nộp Báo cáo công tác bảo vệ môi trường hằng năm (Mẫu 06) trước ngày 20/01 năm sau; các DN thứ cấp trong KCN nộp trước ngày 15/01 (NĐ 05/2025 & TT 07/2025/TT-BTNMT).",
-      "Hạch toán riêng doanh thu, chi phí dịch vụ xử lý nước thải tập trung (Trạm XLNT 4.400 m3/ngày đêm) và phí bảo vệ môi trường thu từ nhà đầu tư thứ cấp."
+      "Theo Điều 8 NĐ 346/2025/NĐ-CP (hiệu lực 01/01/2026, thay NĐ 53/2020), Trạm XLNT tập trung KCN (4.400 m3/ngày đêm) phải kê khai và nộp Phí BVMT đối với nước thải công nghiệp theo quý, chậm nhất ngày 20/01, 20/04, 20/07, 20/10."
     ],
-    "accountingTip": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và phí BVMT.",
+    "accountingTip": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và kê khai Phí BVMT nước thải công nghiệp đúng hạn ngày 20 đầu quý sau.",
     "diffs": [
       {
         "topic": "Giấy phép môi trường & Báo cáo BVMT định kỳ KCN",
@@ -154,18 +154,33 @@
         "oldRule": "Tách rời nhiều loại giấy phép xả thải; dễ nhầm lẫn hạn nộp báo cáo BVMT giữa DN thứ cấp và Chủ đầu tư KCN.",
         "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; DN thứ cấp trong KCN nộp báo cáo BVMT trước 15/01, Chủ đầu tư hạ tầng KCN tổng hợp và nộp Mẫu 06 chậm nhất trước 20/01 năm sau.",
         "action": "Thu thập báo cáo của DN thứ cấp trước 15/01, tổng hợp số liệu Trạm XLNT tập trung và nộp Mẫu 06 trước 20/01."
+      },
+      {
+        "topic": "Phí BVMT đối với nước thải công nghiệp theo quý",
+        "citation": "Điều 8 Nghị định 346/2025/NĐ-CP (hiệu lực 01/01/2026)",
+        "oldRule": "Nghị định 53/2020/NĐ-CP tách chế độ phí cố định theo năm cho cơ sở nhỏ và kê khai theo quý cho cơ sở lớn.",
+        "newRule": "Thống nhất kê khai và nộp Phí BVMT đối với nước thải công nghiệp theo quý chậm nhất ngày 20 của tháng đầu quý tiếp theo (20/01, 20/04, 20/07, 20/10); nộp bổ sung trong 10 ngày nếu có thông báo thẩm định.",
+        "action": "Chốt số liệu lưu lượng xả thải và kết quả quan trắc Trạm XLNT tập trung cuối mỗi quý để lập tờ khai và nộp phí trước ngày 20 tháng đầu quý sau."
       }
     ],
     "checklist": [
       {
         "id": "bvmt-1",
         "text": "Thu thập báo cáo BVMT của DN thứ cấp trước 15/01 và nộp Báo cáo BVMT Chủ đầu tư KCN (Mẫu 06) trước 20/01 năm sau"
+      },
+      {
+        "id": "bvmt-2",
+        "text": "Kê khai và nộp Phí BVMT đối với nước thải công nghiệp hàng quý chậm nhất ngày 20/01, 20/04, 20/07, 20/10 theo NĐ 346/2025/NĐ-CP"
       }
     ],
     "keywords": [
       "72/2020",
       "08/2022",
       "05/2025",
+      "346/2025",
+      "53/2020",
+      "phi bvmt",
+      "nuoc thai cong nghiep",
       "moi truong",
       "xu ly nuoc thai",
       "giay phep moi truong",
@@ -1690,28 +1705,28 @@
   },
   {
     "id": "nd54nuoc",
-    "code": "54/2024/NĐ-CP & 55/2024/QH15",
-    "title": "Báo cáo tài nguyên nước (NĐ 54/2024) & Báo cáo PCCC, CNCH định kỳ 6 tháng (Luật 55/2024) tại KCN",
+    "code": "54/2024/NĐ-CP, 55/2024/QH15 & NĐ 105/2025",
+    "title": "Báo cáo tài nguyên nước (NĐ 54/2024) & Báo cáo PCCC định kỳ 6 tháng (NĐ 105/2025, Luật 55/2024) tại KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
     "categoryLabel": "Quản lý thuế",
     "issueDate": "16/05/2024",
     "effectiveDate": "01/07/2024",
     "impactLevel": "Trung bình",
-    "replaces": "NĐ 02/2023/NĐ-CP & Luật PCCC cũ",
-    "summary": "Quy định hai nghĩa vụ báo cáo chuyên ngành quan trọng đối với chủ đầu tư vận hành kết cấu hạ tầng KCN: Báo cáo tình hình khai thác tài nguyên nước hằng năm trước 30/01 (Khoản 1 Điều 29 NĐ 54/2024) và Báo cáo kết quả công tác PCCC & CNCH định kỳ 6 tháng theo Mẫu PC04 trước 15/06 và 15/12.",
+    "replaces": "NĐ 02/2023/NĐ-CP & NĐ 136/2020/NĐ-CP",
+    "summary": "Quy định hai nghĩa vụ báo cáo chuyên ngành quan trọng đối với chủ đầu tư vận hành kết cấu hạ tầng KCN: Báo cáo tình hình khai thác tài nguyên nước hằng năm trước 30/01 (Khoản 1 Điều 29 NĐ 54/2024) và Báo cáo kết quả công tác PCCC & CNCH định kỳ 6 tháng theo Mẫu PC04 (Khoản 2 Điều 14 & Phụ lục VIII NĐ 105/2025/NĐ-CP) trước 15/06 và 15/12.",
     "highlights": [
       "Nếu KCN có giấy phép khai thác nước mặt/nước dưới đất, nộp báo cáo tình hình khai thác tài nguyên nước (Mẫu 60/61) hằng năm chậm nhất trước ngày 30/01 năm sau.",
-      "Cơ sở hạ tầng KCN thực hiện báo cáo kết quả công tác PCCC và CNCH định kỳ 6 tháng (Mẫu PC04) trước ngày 15/06 và 15/12 gửi Cảnh sát PCCC & CNCH / cơ quan quản lý trực tiếp.",
+      "Cơ sở hạ tầng KCN thực hiện báo cáo kết quả công tác PCCC và CNCH định kỳ 6 tháng theo Mẫu PC04 (Phụ lục VIII NĐ 105/2025/NĐ-CP) trước ngày 15/06 và 15/12 gửi Cảnh sát PCCC & CNCH / UBND cấp xã.",
       "Kế toán cần lưu hồ sơ bảo hiểm cháy nổ bắt buộc, hóa đơn bảo trì hệ thống PCCC và kiểm định phương tiện để vừa phục vụ báo cáo vừa đảm bảo chi phí được trừ thuế TNDN."
     ],
     "accountingTip": "Gắn lịch kiểm tra hóa đơn bảo hiểm cháy nổ bắt buộc và hợp đồng bảo trì trạm bơm/hệ thống PCCC KCN vào kỳ 15/06 và 15/12 để khớp sổ chi phí kế toán với hồ sơ tự kiểm tra PCCC.",
     "diffs": [
       {
         "topic": "Báo cáo tài nguyên nước & Báo cáo PCCC định kỳ hạ tầng KCN",
-        "citation": "Khoản 1 Điều 29 NĐ 54/2024/NĐ-CP & Luật PCCC 55/2024/QH15",
+        "citation": "Khoản 1 Điều 29 NĐ 54/2024/NĐ-CP & Khoản 2 Điều 14 NĐ 105/2025/NĐ-CP",
         "oldRule": "Doanh nghiệp thường chỉ theo dõi lịch thuế mà bỏ sót mốc báo cáo tài nguyên nước 30/01 và báo cáo PCCC 6 tháng.",
-        "newRule": "Chuẩn hóa mốc báo cáo khai thác tài nguyên nước trước 30/01 (Mẫu 60/61) và báo cáo công tác PCCC & CNCH 6 tháng trước 15/06 và 15/12 (Mẫu PC04).",
+        "newRule": "Chuẩn hóa mốc báo cáo khai thác tài nguyên nước trước 30/01 (Mẫu 60/61) và báo cáo công tác PCCC & CNCH 6 tháng trước 15/06 và 15/12 theo Mẫu PC04 (Phụ lục VIII NĐ 105/2025/NĐ-CP).",
         "action": "Phối hợp Ban Quản lý vận hành KCN rà soát giấy phép tài nguyên nước, hồ sơ bảo hiểm cháy nổ và nộp báo cáo đúng mốc 30/01, 15/06 và 15/12."
       }
     ],
@@ -1724,6 +1739,7 @@
     "keywords": [
       "54/2024",
       "55/2024",
+      "105/2025",
       "tai nguyen nuoc",
       "pccc",
       "pc04",
@@ -1746,7 +1762,7 @@
     "replaces": "Thông tư 155/2015/TT-BTC",
     "summary": "Hướng dẫn công bố thông tin trên thị trường chứng khoán đối với công ty niêm yết (CTCP SXKD XNK Bình Thạnh — mã GIL). Công ty TNHH KCN Gilimex Bắc Ninh với tư cách đơn vị thành viên phải khóa sổ, đối chiếu công nợ nội bộ và gửi BCTC quý, bán niên soát xét, năm sớm hơn hạn công bố của công ty mẹ để kịp hợp nhất.",
     "highlights": [
-      "Công ty mẹ niêm yết công bố BCTC quý trong 20 ngày (hoặc tối đa 30 ngày nếu được gia hạn/có công ty con) sau ngày kết thúc quý; đơn vị thành viên cần hoàn tất gói số liệu hợp nhất quanh ngày 20/04, 20/07, 20/10.",
+      "Công ty mẹ niêm yết công bố BCTC quý đủ 4 quý/năm trong 20 ngày (hoặc tối đa 30 ngày nếu được gia hạn/có công ty con) sau ngày kết thúc quý; đơn vị thành viên cần hoàn tất gói số liệu hợp nhất quanh ngày 20/01 (Quý IV), 20/04, 20/07, 20/10.",
       "BCTC bán niên (6 tháng đầu năm) bắt buộc soát xét bởi kiểm toán được chấp thuận; công ty mẹ có công ty con công bố chậm nhất 60 ngày kể từ 30/06 (29/08), nên đơn vị thành viên cần chốt soát xét quanh 14/08.",
       "BCTC năm bắt buộc kiểm toán độc lập; công ty mẹ công bố chậm nhất 90 ngày kể từ kết thúc năm tài chính (31/03) và trong vòng 10 ngày kể từ ngày kiểm toán ký báo cáo."
     ],
@@ -1756,8 +1772,8 @@
         "topic": "Lịch khóa sổ và nộp BCTC hợp nhất về Tập đoàn niêm yết (GIL)",
         "citation": "Điều 14 Thông tư 96/2020/TT-BTC",
         "oldRule": "Kế toán công ty TNHH thông thường chỉ lập BCTC năm vào 31/03.",
-        "newRule": "Là công ty con thuộc hệ thống doanh nghiệp niêm yết (GIL), phải lập BCTC quý, BCTC bán niên có soát xét kiểm toán và BCTC năm có kiểm toán đúng tiến độ hợp nhất của công ty mẹ.",
-        "action": "Thiết lập lịch khóa sổ quý (trước 20/04, 20/07, 20/10), bán niên soát xét (trước 14/08) và năm kiểm toán (trước 31/03) gửi Ban Tài chính Kế toán Tập đoàn GIL."
+        "newRule": "Là công ty con thuộc hệ thống doanh nghiệp niêm yết (GIL), phải lập BCTC đủ 4 quý/năm (gồm cả Quý IV), BCTC bán niên có soát xét kiểm toán và BCTC năm có kiểm toán đúng tiến độ hợp nhất của công ty mẹ.",
+        "action": "Thiết lập lịch khóa sổ 4 quý (trước 20/01, 20/04, 20/07, 20/10), bán niên soát xét (trước 14/08) và năm kiểm toán (trước 31/03) gửi Ban Tài chính Kế toán Tập đoàn GIL."
       }
     ],
     "checklist": [

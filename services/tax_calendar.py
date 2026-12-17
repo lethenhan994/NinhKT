@@ -167,7 +167,7 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
             _make_event(
                 event_type="land_rent_p1",
                 category="land",
-                obligation="Nộp Tiền thuê đất hằng năm KCN — Kỳ 1 (50% hoặc nộp 1 lần cả năm)",
+                obligation="Nộp Tiền thuê đất hằng năm KCN - Kỳ 1 (50% hoặc nộp 1 lần cả năm)",
                 period=f"Kỳ 1/{yr}",
                 nominal_date=date(yr, 5, 31),
                 legal_basis="Khoản 3 Điều 18 NĐ 126/2020/NĐ-CP & NĐ 103/2024",
@@ -179,7 +179,7 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
             _make_event(
                 event_type="land_rent_p2",
                 category="land",
-                obligation="Nộp Tiền thuê đất hằng năm KCN — Kỳ 2 (50% còn lại)",
+                obligation="Nộp Tiền thuê đất hằng năm KCN - Kỳ 2 (50% còn lại)",
                 period=f"Kỳ 2/{yr}",
                 nominal_date=date(yr, 10, 31),
                 legal_basis="Khoản 3 Điều 18 NĐ 126/2020/NĐ-CP & NĐ 103/2024",
@@ -279,6 +279,24 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
         )
 
         # 4. MÔI TRƯỜNG, TÀI NGUYÊN NƯỚC & PCCC KCN
+        for d_ww, ww_lbl in (
+            (date(yr, 1, 20), f"Quý IV/{yr - 1}"),
+            (date(yr, 4, 20), f"Quý I/{yr}"),
+            (date(yr, 7, 20), f"Quý II/{yr}"),
+            (date(yr, 10, 20), f"Quý III/{yr}"),
+        ):
+            events.append(
+                _make_event(
+                    event_type="env_wastewater_fee",
+                    category="env_safety",
+                    obligation="Tờ khai & nộp Phí BVMT đối với nước thải công nghiệp (theo quý)",
+                    period=ww_lbl,
+                    nominal_date=d_ww,
+                    legal_basis="Điều 8 NĐ 346/2025/NĐ-CP (hiệu lực 01/01/2026, thay NĐ 53/2020)",
+                    recipient="Sở Nông nghiệp và Môi trường Bắc Ninh & Kho bạc Nhà nước",
+                    extra_note="Áp dụng cho Trạm XLNT tập trung KCN (4.400 m3/ngày đêm); nộp chậm nhất ngày 20 tháng đầu quý sau.",
+                )
+            )
         events.append(
             _make_event(
                 event_type="env_annual_kcn",
@@ -314,7 +332,7 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
                     obligation="Báo cáo kết quả công tác PCCC và CNCH định kỳ 6 tháng (Mẫu PC04)",
                     period=p_lbl,
                     nominal_date=d_pccc,
-                    legal_basis="Luật PCCC & CNCH 55/2024/QH15",
+                    legal_basis="Khoản 2 Điều 14 NĐ 105/2025/NĐ-CP & Luật PCCC 55/2024/QH15",
                     recipient="Cảnh sát PCCC & CNCH / UBND cấp xã",
                     extra_note="Kèm kết quả tự kiểm tra an toàn PCCC và duy trì bảo hiểm cháy nổ bắt buộc hạ tầng KCN.",
                 )
@@ -349,6 +367,7 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
             )
 
         for d_grp, g_lbl in (
+            (date(yr, 1, 20), f"Quý IV/{yr - 1}"),
             (date(yr, 4, 20), f"Quý I/{yr}"),
             (date(yr, 7, 20), f"Quý II/{yr}"),
             (date(yr, 10, 20), f"Quý III/{yr}"),
@@ -362,7 +381,7 @@ def _build_all_events(center_year: int) -> list[dict[str, Any]]:
                     nominal_date=d_grp,
                     legal_basis="Điều 14 Thông tư 96/2020/TT-BTC",
                     recipient="Ban Tài chính Kế toán Tập đoàn (GIL)",
-                    extra_note="Mốc tham chiếu để công ty mẹ niêm yết (GIL) kịp hợp nhất và công bố trong 20-30 ngày sau kết thúc quý.",
+                    extra_note="Mốc tham chiếu đủ 4 quý/năm để công ty mẹ niêm yết (GIL) kịp hợp nhất và công bố trong 20-30 ngày sau kết thúc quý.",
                 )
             )
         events.append(
@@ -533,6 +552,15 @@ def get_kcn_periodic_report_catalog() -> list[dict[str, Any]]:
         },
         {
             "category_label": REPORT_CATEGORIES["env_safety"],
+            "name": "Tờ khai & nộp Phí BVMT đối với nước thải công nghiệp",
+            "frequency": "Hàng quý",
+            "deadline": "Chậm nhất ngày 20/01, 20/04, 20/07, 20/10",
+            "recipient": "Sở Nông nghiệp và Môi trường Bắc Ninh & Kho bạc Nhà nước",
+            "legal_basis": "Điều 8 NĐ 346/2025/NĐ-CP (hiệu lực 01/01/2026, thay NĐ 53/2020)",
+            "note": "Bắt buộc đối với Trạm xử lý nước thải tập trung KCN (4.400 m3/ngày đêm); tự tính theo lưu lượng và hàm lượng ô nhiễm thực tế trong quý.",
+        },
+        {
+            "category_label": REPORT_CATEGORIES["env_safety"],
             "name": "Báo cáo công tác Bảo vệ môi trường của Chủ đầu tư KCN (Mẫu 06)",
             "frequency": "Hàng năm",
             "deadline": "Trước ngày 20/01 năm sau (DN thứ cấp trong KCN nộp trước 15/01)",
@@ -555,7 +583,7 @@ def get_kcn_periodic_report_catalog() -> list[dict[str, Any]]:
             "frequency": "Định kỳ 6 tháng",
             "deadline": "Trước 15/06 (6 tháng đầu năm) và trước 15/12 (6 tháng cuối năm)",
             "recipient": "Cảnh sát PCCC & CNCH / UBND cấp xã",
-            "legal_basis": "Luật PCCC & CNCH 55/2024/QH15",
+            "legal_basis": "Khoản 2 Điều 14 NĐ 105/2025/NĐ-CP & Luật PCCC 55/2024/QH15",
             "note": "Lưu kèm biên bản tự kiểm tra PCCC định kỳ, bảo trì hệ thống cấp nước chữa cháy KCN và bảo hiểm cháy nổ bắt buộc.",
         },
         {
@@ -579,10 +607,10 @@ def get_kcn_periodic_report_catalog() -> list[dict[str, Any]]:
         {
             "category_label": REPORT_CATEGORIES["labor_group"],
             "name": "BCTC quý & bán niên soát xét phục vụ hợp nhất Tập đoàn Gilimex (GIL)",
-            "frequency": "Hàng quý & Bán niên",
-            "deadline": "Quý: ~20/04, 20/07, 20/10; Bán niên soát xét: ~14/08 (mẹ công bố trước 29/08)",
+            "frequency": "Hàng quý (4 quý) & Bán niên",
+            "deadline": "Quý: ~20/01, 20/04, 20/07, 20/10; Bán niên soát xét: ~14/08 (mẹ công bố trước 29/08)",
             "recipient": "Ban Tài chính Kế toán Tập đoàn (GIL) & Kiểm toán độc lập",
             "legal_basis": "Điều 14 Thông tư 96/2020/TT-BTC",
-            "note": "Đảm bảo đối chiếu công nợ nội bộ, vốn góp và doanh thu nhận trước (TK 3387) kịp tiến độ công bố của công ty mẹ niêm yết GIL.",
+            "note": "Đảm bảo đối chiếu công nợ nội bộ, vốn góp và doanh thu nhận trước (TK 3387) kịp tiến độ công bố đủ 4 quý và bán niên của công ty mẹ niêm yết GIL.",
         },
     ]

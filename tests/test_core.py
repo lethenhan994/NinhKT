@@ -144,8 +144,13 @@ class TestKeToanGilV3(unittest.TestCase):
         for ev in full_year:
             by_type.setdefault(ev["type"], []).append(ev)
 
-        # Báo cáo BVMT Chủ đầu tư KCN: hạn gốc 20/01/2026
+        # Báo cáo BVMT Chủ đầu tư KCN: hạn gốc 20/01/2026 & Phí BVMT nước thải công nghiệp 4 quý (NĐ 346/2025)
         self.assertEqual(by_type["env_annual_kcn"][0]["nominal_date"], date(2026, 1, 20))
+        self.assertEqual(
+            {e["nominal_date"] for e in by_type["env_wastewater_fee"]},
+            {date(2026, 1, 20), date(2026, 4, 20), date(2026, 7, 20), date(2026, 10, 20)},
+        )
+        self.assertIn("346/2025", by_type["env_wastewater_fee"][0]["legal_basis"])
         # Báo cáo tài nguyên nước: 30/01/2026
         self.assertEqual(by_type["water_resource_y"][0]["nominal_date"], date(2026, 1, 30))
         # Báo cáo BĐS năm: 15/01/2026; Báo cáo giám sát đầu tư năm: 10/02/2026; 6 tháng: 10/07/2026
@@ -159,15 +164,20 @@ class TestKeToanGilV3(unittest.TestCase):
         self.assertEqual(by_type["land_rent_p2"][0]["effective_date"], date(2026, 11, 2))
         # Thuế SDĐPNN: 31/10/2026
         self.assertEqual(by_type["land_non_agri_tax"][0]["nominal_date"], date(2026, 10, 31))
-        # Báo cáo sử dụng lao động 6 tháng (05/06 & 05/12) và PCCC 6 tháng (15/06 & 15/12)
+        # Báo cáo sử dụng lao động 6 tháng (05/06 & 05/12) và PCCC 6 tháng (15/06 & 15/12, NĐ 105/2025)
         self.assertEqual({e["nominal_date"] for e in by_type["labor_usage_6m"]}, {date(2026, 6, 5), date(2026, 12, 5)})
         self.assertEqual({e["nominal_date"] for e in by_type["pccc_6m"]}, {date(2026, 6, 15), date(2026, 12, 15)})
-        # Hợp nhất BCTC bán niên Tập đoàn GIL: 14/08/2026
+        self.assertIn("105/2025", by_type["pccc_6m"][0]["legal_basis"])
+        # Hợp nhất BCTC 4 quý (gồm cả Quý IV ngày 20/01) & bán niên Tập đoàn GIL: 14/08/2026
+        self.assertEqual(
+            {e["nominal_date"] for e in by_type["group_consol_q"]},
+            {date(2026, 1, 20), date(2026, 4, 20), date(2026, 7, 20), date(2026, 10, 20)},
+        )
         self.assertEqual(by_type["group_consol_6m"][0]["nominal_date"], date(2026, 8, 14))
 
         # Kiểm tra danh mục tổng hợp báo cáo định kỳ KCN
         catalog = get_kcn_periodic_report_catalog()
-        self.assertGreaterEqual(len(catalog), 15)
+        self.assertGreaterEqual(len(catalog), 16)
         for item in catalog:
             for k in ("category_label", "name", "frequency", "deadline", "recipient", "legal_basis", "note"):
                 self.assertTrue(item.get(k), f"Missing {k} in catalog item {item}")
@@ -375,6 +385,13 @@ class TestKeToanGilV3(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertFalse(at.error)
 
+        # Tab 1: tương tác bộ lọc nhóm báo cáo định kỳ & phạm vi theo dõi
+        for cat in ("env_safety", "labor_group", "land", "all"):
+            at.selectbox(key="cal_category_filter").set_value(cat)
+            at.selectbox(key="cal_horizon_filter").set_value(365).run()
+            self.assertFalse(at.exception)
+            self.assertFalse(at.error)
+
         # Tab 1 -> Tab 2 jump
         at.button(key="open_reg_tt99").click().run()
         self.assertFalse(at.exception)
@@ -405,6 +422,9 @@ class TestKeToanGilV3(unittest.TestCase):
         at.radio(key="nav_tab").set_value("Hỏi đáp pháp chế").run()
         self.assertFalse(at.exception)
         at.button(key="sample_q_0").click().run()
+        self.assertFalse(at.exception)
+        self.assertFalse(at.error)
+        at.button(key="sample_q_5").click().run()
         self.assertFalse(at.exception)
         self.assertFalse(at.error)
 

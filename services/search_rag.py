@@ -112,7 +112,9 @@ def _score_regulation(q_norm: str, tokens: list[str], reg: dict[str, Any]) -> in
         score += 8
     if any(k in q_norm for k in ("bat dong san", "94/2024", "so xay dung")) and reg.get("id") == "nd94bds":
         score += 12
-    if any(k in q_norm for k in ("pccc", "pc04", "tai nguyen nuoc", "54/2024", "55/2024")) and reg.get("id") == "nd54nuoc":
+    if any(k in q_norm for k in ("346/2025", "53/2020", "phi bvmt", "nuoc thai cong nghiep")) and reg.get("id") == "bvmt2020":
+        score += 12
+    if any(k in q_norm for k in ("pccc", "pc04", "tai nguyen nuoc", "54/2024", "55/2024", "105/2025")) and reg.get("id") == "nd54nuoc":
         score += 12
     if any(k in q_norm for k in ("hop nhat", "niem yet", "96/2020", "ban nien", "soat xet")) and reg.get("id") == "tt96cbtt":
         score += 12
