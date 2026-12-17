@@ -313,6 +313,33 @@ def answer_offline(
     }
 
 
+def answer_question_ai_strict(
+    question: str,
+    regulations: list[dict[str, Any]],
+    accounts: list[dict[str, Any]],
+    api_key: str,
+) -> dict[str, Any]:
+    """Gọi Gemini API (RAG top-k) và ném lỗi nếu kết nối thất bại để tầng cache không lưu kết quả lỗi tạm thời."""
+    clean_q = str(question or "").strip()
+    clean_key = str(api_key or "").strip()
+    if not clean_q or not clean_key:
+        raise ValueError("Missing question or API key for Gemini RAG")
+
+    matched_regs, matched_accs = retrieve_top_context(
+        clean_q, regulations, accounts, top_regs=4, top_accounts=3
+    )
+    user_prompt = _build_rag_prompt(clean_q, matched_regs, matched_accs)
+    answer_md = _call_gemini(clean_key, user_prompt)
+    return {
+        "mode": "ai",
+        "mode_label": "Phân tích pháp chế (Gemini RAG)",
+        "notice": "",
+        "answer_md": answer_md,
+        "cited_regs": matched_regs,
+        "matched_accounts": matched_accs,
+    }
+
+
 def answer_question(
     question: str,
     regulations: list[dict[str, Any]],
@@ -328,21 +355,8 @@ def answer_question(
     if not clean_key:
         return answer_offline(clean_q, regulations, accounts)
 
-    matched_regs, matched_accs = retrieve_top_context(
-        clean_q, regulations, accounts, top_regs=4, top_accounts=3
-    )
-    user_prompt = _build_rag_prompt(clean_q, matched_regs, matched_accs)
-
     try:
-        answer_md = _call_gemini(clean_key, user_prompt)
-        return {
-            "mode": "ai",
-            "mode_label": "Phân tích pháp chế (Gemini RAG)",
-            "notice": "",
-            "answer_md": answer_md,
-            "cited_regs": matched_regs,
-            "matched_accounts": matched_accs,
-        }
+        return answer_question_ai_strict(clean_q, regulations, accounts, api_key=clean_key)
     except Exception:
         return answer_offline(
             clean_q,

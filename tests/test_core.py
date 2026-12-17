@@ -20,7 +20,9 @@ from services.data_loader import (
     load_accounts_mapping,
     load_regulations,
     regulation_matches_query,
+    search_and_rank_regulations,
     strip_accents,
+    tokenize_query,
 )
 from services.notifier import build_visit_message, parse_device_info, send_telegram_visit_alert_async
 from services.search_rag import (
@@ -79,6 +81,14 @@ class TestKeToanGilV3(unittest.TestCase):
         self.assertTrue(regulation_matches_query(gtgt, "5 trieu"))
         self.assertTrue(regulation_matches_query(gtgt, "181/2025"))
         self.assertFalse(regulation_matches_query(gtgt, "giao dich lien ket"))
+        self.assertIn("5", tokenize_query("5 trieu"))
+        self.assertIn("tu", tokenize_query("hoa don dien tu"))
+
+        # Kiểm tra xếp hạng liên quan ở Tab 2
+        self.assertEqual(search_and_rank_regulations(regs, "5 trieu")[0]["id"], "gtgt2025")
+        self.assertEqual(search_and_rank_regulations(regs, "cham nop")[0]["id"], "nd125")
+        self.assertEqual(search_and_rank_regulations(regs, "tt 99")[0]["id"], "tt99")
+        self.assertEqual(search_and_rank_regulations(regs, "hoa don sai sot")[0]["id"], "nd70")
 
         st_up, lbl_up = get_effective_status("01/01/2026", as_of=date(2025, 12, 1))
         self.assertEqual(st_up, "upcoming")
@@ -167,6 +177,16 @@ class TestKeToanGilV3(unittest.TestCase):
         r_err = check_vat_deduction_v3(2_000_000, "Chuyển khoản ngân hàng", err_inv)
         self.assertFalse(r_err["eligible"])
         self.assertEqual(r_err["status_level"], "warn")
+
+        # Giá trị 0 đ -> cảnh báo chưa đủ dữ liệu
+        r_zero = check_vat_deduction_v3(0, "Tiền mặt", valid_inv)
+        self.assertFalse(r_zero["eligible"])
+        self.assertEqual(r_zero["status_level"], "warn")
+
+        # Hóa đơn sai sót + tiền mặt >= 5 triệu -> fail (vi phạm đồng thời 2 điều kiện)
+        r_err_cash = check_vat_deduction_v3(6_000_000, "Tiền mặt", err_inv)
+        self.assertFalse(r_err_cash["eligible"])
+        self.assertEqual(r_err_cash["status_level"], "fail")
 
         # Không có hóa đơn -> KHÔNG đủ điều kiện
         r_missing = check_vat_deduction_v3(2_000_000, "Chuyển khoản ngân hàng", missing_inv)
@@ -298,9 +318,14 @@ class TestKeToanGilV3(unittest.TestCase):
         self.assertEqual(at.session_state["nav_tab"], "Tra cứu Thông tư")
         self.assertEqual(at.session_state["selected_reg_id"], "tt99")
 
-        # Tab 2 search
+        # Tab 2 search + auto-select top ranked result
         at.text_input(key="reg_search_query").set_value("5 trieu").run()
         self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["selected_reg_id"], "gtgt2025")
+
+        at.text_input(key="reg_search_query").set_value("cham nop").run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["selected_reg_id"], "nd125")
 
         # Tab 3 all 4 tools
         at.radio(key="nav_tab").set_value("Công cụ nghiệp vụ").run()

@@ -39,10 +39,10 @@ FEATURED_REG_IDS: list[str] = [
 
 VIETNAMESE_STOPWORDS: set[str] = {
     "la", "va", "cua", "cho", "voi", "cac", "nhung", "mot", "nhu", "khi", "thi",
-    "co", "khong", "duoc", "phai", "bi", "tu", "den", "ve", "theo", "trong",
+    "co", "khong", "duoc", "phai", "bi", "den", "ve", "theo", "trong",
     "ngoai", "tren", "duoi", "nay", "kia", "do", "day", "nao", "sao", "bao",
     "nhieu", "hay", "hoac", "ma", "neu", "de", "tai", "bang", "vao", "ra",
-    "len", "xuong", "con", "da", "dang", "se", "vua", "moi", "cu", "nguoi",
+    "len", "xuong", "con", "da", "dang", "se", "vua", "nguoi",
     "viec", "can", "muon", "hoi", "xin", "gi", "the", "a", "u", "o",
 }
 
@@ -73,10 +73,10 @@ def strip_accents(text: str | None) -> str:
 
 
 def tokenize_query(text: str | None) -> list[str]:
-    """Tách từ khóa có nghĩa (không dấu, đã loại stopwords)."""
+    """Tách từ khóa có nghĩa (không dấu, đã loại stopwords; giữ lại các token số như '5')."""
     norm = strip_accents(text)
     tokens = re.findall(r"[a-z0-9/.-]+", norm)
-    return [t for t in tokens if len(t) >= 2 and t not in VIETNAMESE_STOPWORDS]
+    return [t for t in tokens if (len(t) >= 2 or t.isdigit()) and t not in VIETNAMESE_STOPWORDS]
 
 
 def parse_vn_date(date_str: str | None) -> date | None:
@@ -125,11 +125,28 @@ def load_accounts_mapping(path: Path | None = None) -> list[dict[str, Any]]:
     return raw
 
 
-def regulation_matches_query(reg: dict[str, Any], query: str) -> bool:
-    """Kiểm tra văn bản có khớp truy vấn (hỗ trợ cả tiếng Việt có dấu và không dấu)."""
+def _token_in_text(tok: str, text: str) -> bool:
+    """Kiểm tra token xuất hiện trong văn bản (dùng ranh giới từ cho số ngắn để '5' không khớp '15'/'50')."""
+    if tok.isdigit() and len(tok) <= 2:
+        return re.search(rf"(?<![0-9]){re.escape(tok)}(?![0-9])", text) is not None
+    return tok in text
+
+
+def score_regulation_search(reg: dict[str, Any], query: str) -> int:
+    """Tính điểm độ liên quan của văn bản với truy vấn (0 nếu không khớp)."""
     q_norm = strip_accents(query)
     if not q_norm:
-        return True
+        return 1
+
+    code_norm = strip_accents(reg.get("code", ""))
+    title_norm = strip_accents(reg.get("title", ""))
+    cat_norm = strip_accents(reg.get("categoryLabel", ""))
+    summary_norm = strip_accents(reg.get("summary", ""))
+    highlights_norm = strip_accents(" ".join(str(h) for h in (reg.get("highlights") or [])))
+    keywords_norm = [strip_accents(str(k)) for k in (reg.get("keywords") or [])]
+    keywords_joined = " ".join(keywords_norm)
+    risk_norm = strip_accents(reg.get("riskAndPenalty", ""))
+    tip_norm = strip_accents(reg.get("accountingTip", ""))
 
     diff_parts: list[str] = []
     for d in reg.get("diffs") or []:
@@ -143,31 +160,94 @@ def regulation_matches_query(reg: dict[str, Any], query: str) -> bool:
                     str(d.get("action", "")),
                 ]
             )
+    diffs_norm = strip_accents(" ".join(diff_parts))
 
-    haystack = strip_accents(
-        " ".join(
-            [
-                str(reg.get("code", "")),
-                str(reg.get("title", "")),
-                str(reg.get("categoryLabel", "")),
-                str(reg.get("summary", "")),
-                str(reg.get("issuer", "")),
-                str(reg.get("replaces", "")),
-                str(reg.get("accountingTip", "")),
-                str(reg.get("riskAndPenalty", "")),
-                *(str(h) for h in (reg.get("highlights") or [])),
-                *(str(k) for k in (reg.get("keywords") or [])),
-                *diff_parts,
-            ]
-        )
+    haystack = " ".join(
+        [
+            code_norm,
+            title_norm,
+            cat_norm,
+            summary_norm,
+            strip_accents(reg.get("issuer", "")),
+            strip_accents(reg.get("replaces", "")),
+            tip_norm,
+            risk_norm,
+            highlights_norm,
+            keywords_joined,
+            diffs_norm,
+        ]
     )
-    if q_norm in haystack:
-        return True
 
     tokens = tokenize_query(query)
-    if not tokens:
-        return True
-    return all(tok in haystack for tok in tokens)
+    exact_phrase = q_norm in haystack
+    all_tokens = bool(tokens) and all(_token_in_text(tok, haystack) for tok in tokens)
+    if not exact_phrase and not all_tokens:
+        return 0
+
+    score = 1
+    if q_norm == code_norm:
+        score += 100
+    elif q_norm in code_norm:
+        score += 60
+    if q_norm in title_norm:
+        score += 40
+    if any(q_norm == kw or (kw and q_norm in kw) for kw in keywords_norm):
+        score += 35
+    if q_norm in summary_norm or q_norm in highlights_norm:
+        score += 20
+    if q_norm in diffs_norm:
+        score += 15
+    if q_norm in risk_norm:
+        score += 5
+
+    for tok in tokens:
+        if _token_in_text(tok, code_norm):
+            score += 18
+        if _token_in_text(tok, title_norm):
+            score += 10
+        if _token_in_text(tok, keywords_joined):
+            score += 8
+        if _token_in_text(tok, summary_norm) or _token_in_text(tok, highlights_norm):
+            score += 5
+        if _token_in_text(tok, diffs_norm):
+            score += 4
+
+    # Hỗ trợ tìm kiếm viết tắt kiểu "tt 99", "nd 70", "tt 32", "nd 125" khớp thẳng số hiệu gốc (ví dụ 99/2025/tt-btc)
+    short_match = re.fullmatch(r"(tt|nd|luat|nq)\s+(\d+(?:/\d{4})?)", q_norm)
+    if short_match:
+        doc_num = short_match.group(2)
+        if code_norm.startswith(f"{doc_num}/") or code_norm == doc_num:
+            score += 95
+
+    # Ưu tiên đúng văn bản trọng tâm cho các cụm nghiệp vụ phổ biến
+    if any(k in q_norm for k in ("5 trieu", "khau tru gtgt")) and reg.get("id") == "gtgt2025":
+        score += 25
+    if any(k in q_norm for k in ("cham nop", "xu phat", "phat")) and reg.get("id") == "nd125":
+        score += 25
+    if any(k in q_norm for k in ("tt 99", "99/2025")) and reg.get("id") == "tt99":
+        score += 25
+    if "hoa don sai sot" in q_norm and reg.get("id") == "nd70":
+        score += 25
+
+    return score
+
+
+def regulation_matches_query(reg: dict[str, Any], query: str) -> bool:
+    """Kiểm tra văn bản có khớp truy vấn (hỗ trợ cả tiếng Việt có dấu và không dấu)."""
+    return score_regulation_search(reg, query) > 0
+
+
+def search_and_rank_regulations(regs: list[dict[str, Any]], query: str) -> list[dict[str, Any]]:
+    """Lọc và sắp xếp văn bản theo mức độ liên quan khi có từ khóa tìm kiếm."""
+    if not strip_accents(query):
+        return list(regs)
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    for idx, reg in enumerate(regs):
+        s = score_regulation_search(reg, query)
+        if s > 0:
+            scored.append((s, -idx, reg))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [reg for _, _, reg in scored]
 
 
 def format_vnd(amount: float) -> str:

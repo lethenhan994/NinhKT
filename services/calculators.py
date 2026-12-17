@@ -106,6 +106,20 @@ def check_vat_deduction_v3(
         "Phiếu nhập kho (đối với hàng hóa, vật tư) hoặc chứng từ chứng minh phục vụ hoạt động SXKD chịu thuế GTGT.",
     ]
 
+    # 0. Chưa nhập giá trị thanh toán
+    if effective_total <= 0:
+        return {
+            "eligible": False,
+            "status_level": "warn",
+            "conclusion": "Chưa đủ dữ liệu — vui lòng nhập giá trị thanh toán lớn hơn 0 đ.",
+            "detail": "Cần có giá trị thanh toán trên hóa đơn (hoặc tổng mua cùng ngày cùng NCC) để đối chiếu ngưỡng 5.000.000 đ theo Điều 26 Nghị định 181/2025/NĐ-CP.",
+            "legal_basis": "Điều 14 Luật Thuế GTGT 48/2024/QH15; Điều 26 Nghị định 181/2025/NĐ-CP.",
+            "additional_requirements": [
+                "Nhập tổng giá trị thanh toán đã bao gồm thuế GTGT ghi trên hóa đơn điện tử.",
+            ],
+            "document_checklist": base_checklist,
+        }
+
     # 1. Kiểm tra tình trạng hóa đơn điện tử trước tiên
     if invoice_status == INVOICE_STATUSES[2]:
         return {
@@ -122,6 +136,31 @@ def check_vat_deduction_v3(
         }
 
     if invoice_status == INVOICE_STATUSES[1]:
+        cash_violation = effective_total >= VAT_NON_CASH_THRESHOLD_VND and payment_method in (
+            "Tiền mặt",
+            "Nộp tiền mặt vào tài khoản bên bán",
+        )
+        if cash_violation:
+            return {
+                "eligible": False,
+                "status_level": "fail",
+                "conclusion": "KHÔNG đủ điều kiện khấu trừ (vi phạm đồng thời cả hóa đơn sai sót và thanh toán tiền mặt từ 5 triệu).",
+                "detail": (
+                    f"Hóa đơn điện tử đang có sai sót chưa điều chỉnh/thay thế, đồng thời giá trị {format_vnd(effective_total)} >= 5.000.000 đ "
+                    f"được thanh toán theo hình thức '{payment_method}' không đáp ứng điều kiện thanh toán không dùng tiền mặt. "
+                    "Kể cả sau khi xử lý sai sót hóa đơn, giao dịch vẫn không đủ điều kiện khấu trừ nếu không có chứng từ thanh toán không dùng tiền mặt hợp lệ."
+                ),
+                "legal_basis": "Điều 14 Luật Thuế GTGT 48/2024/QH15; Điều 26 NĐ 181/2025/NĐ-CP; Điều 19 NĐ 123/2020 (sửa đổi bởi NĐ 70/2025).",
+                "additional_requirements": [
+                    "Không kê khai khấu trừ thuế GTGT đầu vào và tách theo dõi chi phí không được trừ trên chỉ tiêu B4 tờ khai 03/TNDN.",
+                    "Yêu cầu bên bán xử lý hóa đơn sai sót (điều chỉnh/thay thế) để đảm bảo tính hợp pháp của chứng từ kế toán.",
+                    "Rà soát lại phương thức thanh toán với nhà cung cấp cho các giao dịch từ 5.000.000 đ trở lên.",
+                ],
+                "document_checklist": base_checklist + [
+                    "Biên bản thỏa thuận xử lý hóa đơn sai sót có ký số hai bên và hóa đơn điều chỉnh/thay thế.",
+                    "Bảng theo dõi loại trừ thuế GTGT không được khấu trừ và chi phí không được trừ TNDN.",
+                ],
+            }
         return {
             "eligible": False,
             "status_level": "warn",

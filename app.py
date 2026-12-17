@@ -1,8 +1,7 @@
 import html
-from datetime import date, timedelta
+from datetime import timedelta
 from typing import Any
 
-import pandas as pd
 import streamlit as st
 
 from services.calculators import (
@@ -23,12 +22,13 @@ from services.data_loader import (
     get_vn_today,
     load_accounts_mapping,
     load_regulations,
-    regulation_matches_query,
+    search_and_rank_regulations,
 )
 from services.notifier import resolve_telegram_credentials, send_telegram_visit_alert_async
 from services.search_rag import (
     SAMPLE_QUESTIONS,
-    answer_question,
+    answer_offline,
+    answer_question_ai_strict,
     normalize_question_key,
     resolve_gemini_api_key,
 )
@@ -59,12 +59,20 @@ def _cached_accounts() -> list[dict[str, Any]]:
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def _cached_qa_answer(normalized_key: str, raw_question: str, use_ai: bool) -> dict[str, Any]:
+def _cached_qa_ai(normalized_key: str, _raw_question: str) -> dict[str, Any]:
     _ = normalized_key
     regs = _cached_regulations()
     accs = _cached_accounts()
-    api_key = resolve_gemini_api_key(st.secrets) if use_ai else ""
-    return answer_question(raw_question, regs, accs, api_key=api_key)
+    api_key = resolve_gemini_api_key(st.secrets)
+    return answer_question_ai_strict(_raw_question, regs, accs, api_key=api_key)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cached_qa_local(normalized_key: str, _raw_question: str) -> dict[str, Any]:
+    _ = normalized_key
+    regs = _cached_regulations()
+    accs = _cached_accounts()
+    return answer_offline(_raw_question, regs, accs)
 
 
 def _track_visit_silently() -> None:
@@ -719,7 +727,7 @@ def _render_tab2_regulations(regs: list[dict[str, Any]]) -> None:
             key="reg_status_filter",
         )
 
-    filtered: list[dict[str, Any]] = []
+    pre_filtered: list[dict[str, Any]] = []
     for r in regs:
         if selected_group != "Tất cả" and r.get("categoryLabel") != selected_group:
             continue
@@ -728,9 +736,9 @@ def _render_tab2_regulations(regs: list[dict[str, Any]]) -> None:
             continue
         if selected_status == "Sắp có hiệu lực" and st_code != "upcoming":
             continue
-        if not regulation_matches_query(r, query):
-            continue
-        filtered.append(r)
+        pre_filtered.append(r)
+
+    filtered = search_and_rank_regulations(pre_filtered, query)
 
     st.caption(f"Hiển thị {len(filtered)} / {len(regs)} văn bản trong kho pháp chế.")
 
@@ -742,8 +750,12 @@ def _render_tab2_regulations(regs: list[dict[str, Any]]) -> None:
         return
 
     filtered_ids = [r["id"] for r in filtered]
+    clean_query = query.strip()
+    prev_query = st.session_state.get("_last_reg_search_query", "")
+    st.session_state["_last_reg_search_query"] = clean_query
+
     current_id = st.session_state.get("selected_reg_id")
-    if current_id not in filtered_ids:
+    if (clean_query and clean_query != prev_query) or (current_id not in filtered_ids):
         current_id = filtered_ids[0]
         st.session_state["selected_reg_id"] = current_id
 
@@ -1115,19 +1127,29 @@ def _render_tool_pit() -> None:
         unsafe_allow_html=True,
     )
 
-    df_breakdown = pd.DataFrame(
-        [
-            {
-                "Bậc": row["bracket"],
-                "Khoảng thu nhập tính thuế/tháng": row["range_label"],
-                "Thuế suất": f"{row['rate_pct']}%",
-                "Thu nhập tính thuế bậc này": format_vnd(row["taxable_portion_vnd"]),
-                "Thuế TNCN bậc này": format_vnd(row["tax_vnd"]),
-            }
-            for row in pit["breakdown"]
-        ]
+    pit_rows: list[str] = []
+    for row in pit["breakdown"]:
+        pit_rows.append(
+            "<tr>"
+            f"<td><strong>{html.escape(row['bracket'])}</strong></td>"
+            f"<td>{html.escape(row['range_label'])}</td>"
+            f"<td class='mono' style='text-align:right;'>{row['rate_pct']}%</td>"
+            f"<td class='mono' style='text-align:right;'>{format_vnd(row['taxable_portion_vnd'])}</td>"
+            f"<td class='mono' style='text-align:right;font-weight:600;'>{format_vnd(row['tax_vnd'])}</td>"
+            "</tr>"
+        )
+    st.markdown(
+        '<div class="gil-table-wrap"><table class="gil-table">'
+        "<thead><tr>"
+        "<th>Bậc</th>"
+        "<th>Khoảng thu nhập tính thuế/tháng</th>"
+        '<th style="text-align:right;">Thuế suất</th>'
+        '<th style="text-align:right;">Thu nhập tính thuế bậc này</th>'
+        '<th style="text-align:right;">Thuế TNCN bậc này</th>'
+        "</tr></thead>"
+        f"<tbody>{''.join(pit_rows)}</tbody></table></div>",
+        unsafe_allow_html=True,
     )
-    st.dataframe(df_breakdown, width="stretch", hide_index=True)
 
 
 def _render_tab3_tools(accounts: list[dict[str, Any]]) -> None:
@@ -1195,7 +1217,18 @@ def _render_tab4_qa() -> None:
     api_key = resolve_gemini_api_key(st.secrets)
     norm_key = normalize_question_key(active_q)
     with st.spinner("Đang tra cứu căn cứ pháp lý..."):
-        result = _cached_qa_answer(norm_key, active_q, bool(api_key))
+        if api_key:
+            try:
+                result = _cached_qa_ai(norm_key, active_q)
+            except Exception:
+                result = answer_offline(
+                    active_q,
+                    _cached_regulations(),
+                    _cached_accounts(),
+                    notice="Không thể kết nối dịch vụ phân tích trực tuyến. Đã tự động chuyển sang chế độ tra cứu nội bộ trên kho dữ liệu JSON.",
+                )
+        else:
+            result = _cached_qa_local(norm_key, active_q)
 
     badge_cls = "badge-normal" if result["mode"] == "ai" else "badge-neutral"
     st.markdown(
