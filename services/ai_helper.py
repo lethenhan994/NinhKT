@@ -1,8 +1,12 @@
+from datetime import date
 import json
 import re
+from pathlib import Path
 from typing import Any
 
-from services.search_utils import strip_accents, tokenize_query
+from services.auto_sync import extract_doc_code, extract_effective_date, infer_category, infer_issuer
+from services.daily_playbooks import search_playbooks
+from services.search_utils import build_official_fulltext_links, strip_accents, tokenize_query
 
 
 def _call_gemini(api_key: str, prompt: str, model: str = "gemini-2.5-flash") -> str:
@@ -63,24 +67,51 @@ def answer_question_offline(question: str, regulations: list[dict[str, Any]]) ->
             scored.append((score, reg))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    if scored:
-        top_regs = [r for _, r in scored[:2]]
-        lines = []
+    matched_playbooks = search_playbooks(question)[:1] if tokens else []
+
+    if scored or matched_playbooks:
+        top_regs = [r for _, r in scored[:3]]
+        lines: list[str] = []
+
+        if matched_playbooks:
+            pb = matched_playbooks[0]
+            lines.append(
+                f"### Hướng dẫn xử lý nhanh — {pb['domain']}\n"
+                f"**Tình huống:** {pb['title']} (Căn cứ: `{pb['doc_code']}`)\n\n"
+                f"**Kết luận áp dụng:** {pb['verdict']}\n\n"
+                f"**Định khoản Nợ / Có tham khảo:**\n```text\n{pb['accounting_entry']}\n```\n"
+            )
+
         for reg in top_regs:
             lines.append(
-                f"**{reg['code']}** ({reg['categoryLabel']} · Hiệu lực: **{reg['effectiveDate']}**)\n\n"
+                f"### {reg['code']} — {reg['title']}\n"
+                f"*{reg['categoryLabel']} · Cơ quan ban hành: {reg.get('issuer', '')} · Hiệu lực: **{reg['effectiveDate']}***\n\n"
                 f"{reg['summary']}\n"
             )
             if reg.get("highlights"):
-                lines.append("\n".join(f"- {h}" for h in reg["highlights"][:3]))
+                lines.append("**Điểm trọng yếu:**\n" + "\n".join(f"- {h}" for h in reg["highlights"][:4]))
+            if reg.get("diffs"):
+                lines.append("\n**Đối chiếu Quy định Cũ ↔ Mới:**")
+                for d in reg["diffs"][:2]:
+                    cite = f" ({d['citation']})" if d.get("citation") else ""
+                    lines.append(
+                        f"- **{d.get('topic', 'Nội dung sửa đổi')}{cite}:**\n"
+                        f"  - *Trước đây:* {d.get('oldRule', '')}\n"
+                        f"  - *Mới áp dụng:* {d.get('newRule', '')}"
+                    )
             if reg.get("accountingTip"):
                 lines.append(f"\n> **Lưu ý thực hành:** {reg['accountingTip']}")
-            lines.append("")
-        return "\n".join(lines).strip(), [r["id"] for r in top_regs]
+            ft_links = build_official_fulltext_links(reg["code"], reg["title"])
+            if ft_links:
+                link_md = " · ".join(f"[{lbl} ↗]({url})" for lbl, url in ft_links)
+                lines.append(f"\n*Đối chiếu toàn văn gốc:* {link_md}")
+            lines.append("\n---\n")
+
+        return "\n".join(lines).strip().rstrip("-").strip(), [r["id"] for r in top_regs]
 
     return (
         "Không tìm thấy điều khoản khớp trực tiếp trong kho văn bản hiện hành. "
-        "Vui lòng nhập từ khóa cụ thể hơn (ví dụ: `99/2025`, `181/2025`, `67/2025`, `20/2025`, `41/2024`, `117/2025`, `hoa don 5 trieu`, `lai vay`).",
+        "Vui lòng nhập từ khóa cụ thể hơn (ví dụ: `99/2025`, `181/2025`, `204/2025`, `67/2025`, `20/2025`, `41/2024`, `103/2024`, `3387`, `hoa don 5 trieu`, `lai vay`).",
         [],
     )
 
@@ -137,6 +168,34 @@ Yêu cầu:
             cits,
             "Tra cứu kho nội bộ",
         )
+
+
+def summarize_text_offline(raw_text: str, source_hint: str = "") -> dict[str, Any]:
+    """Trích xuất tự động siêu dữ liệu văn bản QPPL hoàn toàn nội bộ (không cần API key)."""
+    cleaned_lines = [ln.strip() for ln in (raw_text or "").splitlines() if ln.strip()]
+    head_text = "\n".join(cleaned_lines[:40])
+    code = extract_doc_code(head_text) or extract_doc_code(source_hint) or Path(source_hint or "VANBAN").stem[:32]
+    title = next((ln for ln in cleaned_lines[:12] if len(ln) >= 20), source_hint or code)[:200]
+    cat = infer_category(head_text)
+    issuer = infer_issuer(code, head_text)
+    eff_date = extract_effective_date(raw_text[:8000])
+    summary = " ".join(cleaned_lines[:8])[:600]
+    highlights = [ln[:180] for ln in cleaned_lines[:4] if len(ln) >= 15] or [title]
+    return {
+        "code": code,
+        "title": title,
+        "issuer": issuer,
+        "category": cat,
+        "issueDate": date.today().strftime("%d/%m/%Y"),
+        "effectiveDate": eff_date,
+        "impactLevel": "Cao",
+        "replaces": "Quy định liên quan trước đây",
+        "summary": summary,
+        "highlights": highlights,
+        "accountingTip": "Đối chiếu toàn văn bản PDF gốc đính kèm tại Lớp 3 trước khi hạch toán.",
+        "checklist": [{"text": f"Rà soát điều khoản áp dụng của {code} cho đơn vị"}],
+        "keywords": [code.lower(), cat],
+    }
 
 
 def summarize_text_to_regulation(

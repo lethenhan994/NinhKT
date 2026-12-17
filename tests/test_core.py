@@ -15,9 +15,10 @@ from services.accounting_addons import (
     compute_text_diff_html,
     evaluate_compliance_health,
 )
-from services.ai_helper import answer_question_offline
+from services.ai_helper import answer_question_offline, summarize_text_offline
 from services.auto_sync import article_to_regulation, extract_doc_code, is_relevant_policy_article
 from services.calculators import (
+    adjust_deadline_working_day,
     build_annual_reports_ics,
     build_tax_calendar_ics,
     calc_cit,
@@ -355,6 +356,85 @@ class TestCoreServices(unittest.TestCase):
         self.assertEqual(len(parsed), 1)
         self.assertEqual(len(parsed[0]["highlights"]), 3)
         self.assertEqual(len(parsed[0]["checklist"]), 2)
+
+    def test_regulations_seed_clean_and_kcn_ready(self):
+        import json
+
+        data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data), 35)
+        for r in data:
+            self.assertFalse(r.get("isAutoSynced"), f"Junk RSS item left in seed: {r.get('code')}")
+            self.assertFalse(str(r.get("code", "")).upper().startswith("TIN-"))
+            self.assertNotIn("tmdt-hkd", r.get("affectedTypes") or [])
+            self.assertNotIn("hkd", r.get("affectedRegimes") or [])
+        self.assertTrue(any(r["id"] == "nq204gtgt" for r in data))
+
+    def test_working_day_shift_and_kcn_calendar_accuracy(self):
+        # 30/04/2026 là Thứ Năm (Lễ 30/4), 01/05 Thứ Sáu (Lễ 1/5), 02/05 Thứ Bảy, 03/05 Chủ Nhật -> dời sang Thứ Hai 04/05/2026
+        eff, note = adjust_deadline_working_day(date(2026, 4, 30))
+        self.assertEqual(eff, date(2026, 5, 4))
+        self.assertIn("04/05/2026", note)
+
+        # DN > 50 tỷ (KCN Gilimex Bắc Ninh) không được ghi nhầm "Khai thuế Quý" và phải có lịch KCN
+        kcn_events = generate_tax_calendar(
+            ref_date=date(2026, 4, 1),
+            revenue_tier="tren-50ty",
+            business_type="kcn-ha-tang",
+        )
+        self.assertFalse(any("Khai thuế Quý" in e["title"] for e in kcn_events))
+        self.assertTrue(any("tiền thuê đất KCN Kỳ 1" in e["title"] for e in kcn_events))
+        self.assertTrue(any("A.I.11g" in e["title"] for e in kcn_events))
+
+        # Vùng II (Thuận Thành, Bắc Ninh) trần BHTN 88.2 triệu
+        pit_v2 = calc_pit_and_insurance(120.0, dependents=0, bhtn_cap_million=88.2)
+        pit_v1 = calc_pit_and_insurance(120.0, dependents=0, bhtn_cap_million=99.2)
+        self.assertLess(pit_v2["emp_insurance"], pit_v1["emp_insurance"])
+
+    def test_offline_rich_qa_and_pdf_summarizer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = AppStorage(db_path=Path(tmp) / "qa.db", seed_json_path=SEED_PATH)
+            regs = store.load_regulations()
+            ans, cits = answer_question_offline("cho thue lai dat kcn 3387 tt99", regs)
+            self.assertIn("Định khoản Nợ / Có", ans)
+            self.assertIn("Đối chiếu Quy định Cũ", ans)
+            self.assertIn("vbpl.vn", ans)
+            self.assertTrue(len(cits) >= 1)
+
+        raw_pdf = (
+            "BỘ TÀI CHÍNH\nThông tư số 99/2025/TT-BTC\n"
+            "Hướng dẫn Chế độ kế toán doanh nghiệp áp dụng từ ngày 01/01/2026.\n"
+            "Điều 1. Phạm vi điều chỉnh đối với doanh nghiệp thuộc mọi lĩnh vực."
+        )
+        parsed = summarize_text_offline(raw_pdf, source_hint="tt99.pdf")
+        self.assertEqual(parsed["code"], "99/2025/TT-BTC")
+        self.assertEqual(parsed["effectiveDate"], "01/01/2026")
+        self.assertEqual(parsed["category"], "ke-toan")
+
+    def test_noise_filter_and_kcn_docx_template(self):
+        self.assertFalse(is_relevant_policy_article("Vietjet tung vé 0 đồng dịp 12-12", "Khuyến mãi vé máy bay"))
+        self.assertFalse(is_relevant_policy_article("Bộ Tài chính không đồng ý tăng giá vé số lên 50.000 đồng", "Xổ số kiến thiết"))
+        self.assertTrue(is_relevant_policy_article("Hướng dẫn giảm thuế GTGT 2% theo Nghị định 174/2025/NĐ-CP", "Áp dụng thuế suất 8%"))
+
+        profile = {"companyName": "Công ty TNHH Khu công nghiệp Gilimex Bắc Ninh"}
+        docx_name, docx_bytes = build_docx_from_template("kcn_3387_memo", profile)
+        self.assertTrue(docx_name.endswith(".docx"))
+        with zipfile.ZipFile(io.BytesIO(docx_bytes)) as zf:
+            xml_text = zf.read("word/document.xml").decode("utf-8")
+            self.assertIn("TK 3387", xml_text)
+            self.assertIn("GILIMEX BẮC NINH", xml_text)
+
+    def test_storage_purges_legacy_tin_noise_on_reinit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "purge.db"
+            store = AppStorage(db_path=db_path, seed_json_path=SEED_PATH)
+            store.upsert_regulation(
+                {"code": "TIN-12122026-999", "title": "Tin rác cũ", "isAutoSynced": True},
+                insert_first=True,
+            )
+            self.assertTrue(store.code_exists("TIN-12122026-999"))
+            # Khởi tạo lại AppStorage phải tự động dọn sạch bản ghi TIN-... rác
+            store2 = AppStorage(db_path=db_path, seed_json_path=SEED_PATH)
+            self.assertFalse(store2.code_exists("TIN-12122026-999"))
 
 
 if __name__ == "__main__":

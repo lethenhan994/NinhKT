@@ -35,7 +35,7 @@ DOCUMENT_LINEAGES: list[dict[str, Any]] = [
         "chain": [
             {"level": "Nghị định nền", "code": "123/2020/NĐ-CP", "note": "Khung pháp lý hóa đơn điện tử"},
             {"level": "Nghị định sửa đổi", "code": "70/2025/NĐ-CP", "note": "Sửa 40/61 điều NĐ 123 (hiệu lực 01/06/2025)"},
-            {"level": "Thông tư thay thế", "code": "32/2025/TT-BTC", "note": "Thay thế TT 78/2021; bổ sung mẫu 7, 8, 9 & máy tính tiền HKD ≥ 1 tỷ"},
+            {"level": "Thông tư thay thế", "code": "32/2025/TT-BTC", "note": "Thay thế TT 78/2021; cập nhật ký hiệu mẫu biểu HĐĐT & chứng từ khấu trừ TNCN mới"},
         ],
     },
     {
@@ -76,7 +76,7 @@ DOCUMENT_LINEAGES: list[dict[str, Any]] = [
         "chain": [
             {"level": "Luật Doanh nghiệp", "code": "59/2020/QH15", "note": "Góp đủ vốn điều lệ trong 90 ngày, điều kiện chia lợi nhuận"},
             {"level": "Quản lý thuế", "code": "126/2020 & NĐ 91/2022/NĐ-CP", "note": "Tạm nộp TNDN 4 quý ≥ 80%, tiêu chí khai tháng/quý mốc 50 tỷ"},
-            {"level": "Chính sách mới", "code": "198/2025/QH15", "note": "Miễn TNDN 3 năm cho SME mới thành lập, bỏ lệ phí môn bài & thuế khoán từ 01/01/2026"},
+            {"level": "Chính sách mới", "code": "198/2025/QH15", "note": "Miễn TNDN 3 năm cho SME mới thành lập & chấm dứt thu, nộp lệ phí môn bài từ 01/01/2026"},
         ],
     },
 ]
@@ -143,6 +143,30 @@ Quy chế có hiệu lực kể từ ngày 01/01/2026.
 """
         return filename, content
 
+    if template_key == "kcn_3387_memo":
+        filename = "ThuyetMinh_PhanBo_TK3387_KCN_TT99.md"
+        content = f"""# THUYẾT MINH NGUYÊN TẮC HẠCH TOÁN DOANH THU CHO THUÊ LẠI ĐẤT KCN (TK 3387)
+- **Đơn vị lập:** {company}
+- **Ngày lập:** {today_str}
+- **Căn cứ pháp lý:** Thông tư 99/2025/TT-BTC (hiệu lực từ 01/01/2026), Chuẩn mực Kế toán VAS 14 (Doanh thu), VAS 16 (Chi phí đi vay) và VAS 17 (Thuế TNDN hoãn lại).
+
+---
+
+## 1. Nguyên tắc ghi nhận Doanh thu chưa thực hiện (TK 3387)
+1. Khoản tiền khách hàng thứ cấp trả trước một lần cho nhiều năm thuê lại đất gắn với cơ sở hạ tầng KCN được ghi nhận vào **TK 3387 — Doanh thu chưa thực hiện** (giá trị chưa bao gồm thuế GTGT).
+2. Định kỳ hàng năm (và kỳ bán niên phục vụ soát xét hợp nhất Công ty mẹ GIL), Phòng Kế toán thực hiện phân bổ đều từ **TK 3387 sang TK 5113/5117** tương ứng với thời hạn thuê lại đất ghi trên Hợp đồng và Biên bản bàn giao đất thực địa.
+
+## 2. Nguyên tắc tập hợp và phân bổ Giá vốn hạ tầng KCN
+1. Toàn bộ chi phí đầu tư xây dựng cơ sở hạ tầng kỹ thuật KCN (bồi thường GPMB không được khấu trừ, san nền, đường giao thông nội bộ, cấp thoát nước, trạm XLNT tập trung và chi phí lãi vay đủ điều kiện vốn hóa theo VAS 16) được tập hợp chi tiết trên **TK 2412**.
+2. Giá vốn hạ tầng được phân bổ trên diện tích **đất thương phẩm thực tế cho thuê lại** theo Quy hoạch chi tiết 1/500 đã phê duyệt (không tính diện tích cây xanh, hạ tầng công cộng dùng chung vào mẫu số phân bổ).
+
+## 3. Theo dõi chênh lệch Thuế TNDN hoãn lại (TK 243)
+- Trường hợp đơn vị lựa chọn kê khai, nộp thuế TNDN 01 lần trên toàn bộ số tiền thuê đất nhận trước trong năm phát sinh, phần chênh lệch tạm thời được khấu trừ giữa lợi nhuận kế toán và thu nhập tính thuế được ghi nhận vào **TK 243 — Tài sản thuế thu nhập hoãn lại** và hoàn nhập dần tương ứng với tiến độ phân bổ TK 3387.
+
+**NGƯỜI LẬP BIỂU** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **KẾ TOÁN TRƯỞNG** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **GIÁM ĐỐC**
+"""
+        return filename, content
+
     filename = "BienBan_DieuChinh_HoaDon_ND70.md"
     content = f"""# BIÊN BẢN THỎA THUẬN XỬ LÝ HÓA ĐƠN ĐIỆN TỬ CÓ SAI SÓT
 - **Căn cứ:** Điều 19 Nghị định 123/2020/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định 70/2025/NĐ-CP) và Thông tư 32/2025/TT-BTC.
@@ -182,8 +206,9 @@ def build_executive_digest_html(
     today_str = date.today().strftime("%d/%m/%Y")
     pct = round(done_tasks / total_tasks * 100) if total_tasks else 0
 
+    qppl_only = [r for r in regs if not r.get("isAutoSynced")]
     recent_rows = []
-    for r in regs[:8]:
+    for r in qppl_only[:10]:
         recent_rows.append(
             f"<tr><td><code>{html.escape(r['code'])}</code></td>"
             f"<td>{html.escape(r['title'])}</td>"
@@ -192,10 +217,12 @@ def build_executive_digest_html(
         )
 
     event_rows = []
-    for ev in tax_events[:8]:
+    for ev in tax_events[:10]:
+        eff_d = ev.get("effective_date") or ev["date"]
+        note_str = f"<br/><small>{html.escape(ev['deadline_note'])}</small>" if ev.get("deadline_note") else ""
         event_rows.append(
-            f"<tr><td><code>{ev['date'].strftime('%d/%m/%Y')}</code></td>"
-            f"<td>{html.escape(ev['title'])}</td>"
+            f"<tr><td><code>{eff_d.strftime('%d/%m/%Y')}</code></td>"
+            f"<td>{html.escape(ev['title'])}{note_str}</td>"
             f"<td>{html.escape(ev['category'])}</td>"
             f"<td>Còn {ev['days_left']} ngày</td></tr>"
         )
@@ -224,7 +251,7 @@ def build_executive_digest_html(
   <h1>Bản tin Pháp chế Kế toán &amp; Tuân thủ Thuế</h1>
   <div class="sub">Đơn vị: <strong>{company}</strong> · Ngày tổng hợp: <strong>{today_str}</strong> · Nguồn: Hệ thống Kế toán Gil</div>
   <div class="kpi">
-    <div>Tổng văn bản theo dõi<strong>{len(regs)} hồ sơ</strong></div>
+    <div>Tổng văn bản theo dõi<strong>{len(qppl_only)} hồ sơ</strong></div>
     <div>Tiến độ kiểm soát tuân thủ<strong>{pct}% ({done_tasks}/{total_tasks})</strong></div>
     <div>Mốc thuế sắp tới (120 ngày)<strong>{len(tax_events)} mốc</strong></div>
   </div>

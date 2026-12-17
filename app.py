@@ -43,15 +43,14 @@ for _mod_name, _mod in [
     importlib.reload(_mod)
 
 COMPLIANCE_QUESTIONS = _addons.COMPLIANCE_QUESTIONS
-HKD_INDUSTRY_RATES = _addons.HKD_INDUSTRY_RATES
 JOURNAL_ENTRIES = _addons.JOURNAL_ENTRIES
 VAT_RATE_CHANGES_2025 = _addons.VAT_RATE_CHANGES_2025
-calc_hkd_ecommerce_tax = _addons.calc_hkd_ecommerce_tax
 check_vat_refund_eligibility = _addons.check_vat_refund_eligibility
 compute_text_diff_html = _addons.compute_text_diff_html
 evaluate_compliance_health = _addons.evaluate_compliance_health
 
 answer_question_with_ai = _ai_helper.answer_question_with_ai
+summarize_text_offline = _ai_helper.summarize_text_offline
 summarize_text_to_regulation = _ai_helper.summarize_text_to_regulation
 
 article_to_regulation = _auto_sync.article_to_regulation
@@ -760,6 +759,8 @@ def persist_regulations() -> None:
 def get_all_tasks() -> list[dict]:
     tasks = []
     for reg in st.session_state.regulations:
+        if reg.get("isAutoSynced"):
+            continue
         for item in reg.get("checklist", []):
             tasks.append({"id": item["id"], "regCode": reg["code"], "text": item["text"], "isCustom": False})
     for t in st.session_state.custom_tasks:
@@ -1010,7 +1011,9 @@ if nav_page == "Tác nghiệp hàng ngày":
         "chốt được trừ hay bị loại, chứng từ cần kẹp, bút toán Nợ/Có và tin nhắn copy gửi Zalo/Email.",
     )
 
-    tab_tree, tab_book = st.tabs(["Cây Quyết định Tức thì (60 giây)", "Sổ tay 16 Tình huống mẫu"])
+    tab_tree, tab_book = st.tabs(
+        ["Cây Quyết định Tức thì (60 giây)", f"Sổ tay {len(_playbooks.DAILY_PLAYBOOKS)} Tình huống mẫu"]
+    )
 
     with tab_tree:
         dt1, dt2, dt3 = st.tabs(
@@ -1723,8 +1726,8 @@ elif nav_page == "Đối chiếu & Liên kết":
 elif nav_page == "Công cụ & Quét hóa đơn":
     render_page_header(
         "Công cụ nghiệp vụ",
-        "Quét rủi ro hóa đơn & Bộ 6 công cụ tính thuế",
-        "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh TNDN, GTGT, Nhà thầu, TNCN, EBITDA và Tiền chậm nộp.",
+        "Quét rủi ro hóa đơn & Bộ công cụ tính thuế – đất đai KCN",
+        "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh Thuế đất KCN, TNDN, GTGT (8%/10%), Nhà thầu, TNCN/BHXH, EBITDA và Tiền chậm nộp.",
     )
 
     t_audit, t_land, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_vatrate = st.tabs(
@@ -1934,16 +1937,30 @@ elif nav_page == "Công cụ & Quét hóa đơn":
 
     with t_pit:
         l_col, r_col = st.columns([1.1, 1.1], gap="large")
+        region_bhtn_caps = {
+            "Vùng II — Thuận Thành, Bắc Ninh (LTT 4,41 trđ · Trần BHTN 88,2 trđ)": 88.2,
+            "Vùng I — Hà Nội, TP.HCM, Hải Phòng... (LTT 4,96 trđ · Trần BHTN 99,2 trđ)": 99.2,
+            "Vùng III (LTT 3,86 trđ · Trần BHTN 77,2 trđ)": 77.2,
+            "Vùng IV (LTT 3,45 trđ · Trần BHTN 69,0 trđ)": 69.0,
+        }
+        reg_keys = list(region_bhtn_caps.keys())
+        default_reg_idx = 0 if profile.get("businessType") == "kcn-ha-tang" else 1
         with l_col:
             p_gross = st.number_input("Lương Gross/tháng (triệu đồng)", min_value=0.0, value=25.0, step=1.0)
             p_dep = st.number_input("Số người phụ thuộc", min_value=0, value=1, step=1)
             p_ex = st.number_input("Phụ cấp miễn thuế (ăn ca, điện thoại... — trđ)", min_value=0.0, value=1.0, step=0.2)
+            p_region = st.selectbox("Vùng lương tối thiểu (trần BHTN theo NĐ 74/2024)", options=reg_keys, index=default_reg_idx)
         with r_col:
-            pr = calc_pit_and_insurance(p_gross, dependents=int(p_dep), exempt_allowance_million=p_ex)
+            pr = calc_pit_and_insurance(
+                p_gross,
+                dependents=int(p_dep),
+                exempt_allowance_million=p_ex,
+                bhtn_cap_million=region_bhtn_caps[p_region],
+            )
             st.markdown(
                 f"""
                 <div class="gil-term-ok">
-                  <div class="gil-term-kicker">TT 111/2013 &amp; Luật BHXH 41/2024 · Lương Net thực lĩnh</div>
+                  <div class="gil-term-kicker">TT 111/2013, NĐ 74/2024 &amp; Luật BHXH 41/2024 · Lương Net thực lĩnh</div>
                   <div class="gil-term-big">{pr['net_million']:,.2f} triệu đồng</div>
                   <div class="gil-term-row"><span>BHXH/BHYT/BHTN (NLĐ 10.5%)</span><strong>{pr['emp_insurance']:,.2f} trđ</strong></div>
                   <div class="gil-term-row"><span>BHXH/BHYT/BHTN (DN đóng 21.5%)</span><strong>{pr['er_insurance']:,.2f} trđ</strong></div>
@@ -2054,7 +2071,11 @@ elif nav_page == "Công cụ & Quét hóa đơn":
 # VIEW 4: LỊCH THUẾ, TUÂN THỦ & BIỂU MẪU
 # -------------------------------------------------------------------------
 elif nav_page == "Lịch thuế & Biểu mẫu":
-    cal_events = generate_tax_calendar(ref_date=date.today(), revenue_tier=profile["revenueTier"])
+    cal_events = generate_tax_calendar(
+        ref_date=date.today(),
+        revenue_tier=profile["revenueTier"],
+        business_type=profile.get("businessType"),
+    )
     render_page_header(
         "Kế hoạch & Tuân thủ",
         "Lịch thuế, Danh mục kiểm soát & Biểu mẫu nội bộ",
@@ -2228,19 +2249,27 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         )
 
     with tab_cal:
+        st.caption("Tự động điều chỉnh hạn nộp thực tế sang ngày làm việc kế tiếp nếu trùng thứ Bảy, Chủ nhật hoặc ngày lễ cố định (Điều 86 TT 80/2021/TT-BTC).")
         for ev in cal_events:
             d_left = ev["days_left"]
+            eff_d = ev.get("effective_date") or ev["date"]
             pill_cls = "gil-pill-high" if d_left <= 7 else ("gil-pill-warn" if d_left <= 21 else "gil-pill")
             left_txt = "Hôm nay" if d_left == 0 else f"Còn {d_left} ngày"
+            shift_html = (
+                f'<div class="gil-doc-dates" style="margin-top:4px;margin-bottom:0;color:#0F766E;">{esc(ev["deadline_note"])}</div>'
+                if ev.get("deadline_note")
+                else ""
+            )
             st.markdown(
                 f"""
                 <div class="gil-card-compact">
                   <div class="gil-meta-row">
-                    <span class="gil-code">{ev['date'].strftime('%d/%m/%Y')}</span>
+                    <span class="gil-code">{eff_d.strftime('%d/%m/%Y')}</span>
                     <span class="gil-pill">{esc(ev['category'])}</span>
                     <span class="{pill_cls}">{left_txt}</span>
                   </div>
                   <div class="gil-doc-title-sm">{esc(ev['title'])}</div>
+                  {shift_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -2324,8 +2353,9 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         st.caption(f"Tự động điền sẵn tên đơn vị **{profile['companyName']}** vào các biểu mẫu tuân thủ chuẩn.")
         tpl_choice = st.selectbox(
             "Chọn biểu mẫu",
-            options=["vat_5m_notice", "tt99_policy", "invoice_error_minutes"],
+            options=["kcn_3387_memo", "vat_5m_notice", "tt99_policy", "invoice_error_minutes"],
             format_func=lambda k: {
+                "kcn_3387_memo": "Thuyết minh nguyên tắc phân bổ doanh thu cho thuê lại đất KCN TK 3387 (TT 99/2025)",
                 "vat_5m_notice": "Thông báo nội bộ ngưỡng chuyển khoản 5 triệu (NĐ 181/2025)",
                 "tt99_policy": "Khung Quy chế quản trị nội bộ & Hạch toán kế toán (TT 99/2025)",
                 "invoice_error_minutes": "Biên bản thỏa thuận xử lý hóa đơn điện tử sai sót (NĐ 70/2025)",
@@ -2355,6 +2385,8 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
     with tab_tl:
         dated_regs = []
         for r in regs:
+            if r.get("isAutoSynced"):
+                continue
             eff_d = parse_vn_date(r.get("effectiveDate"))
             st_code, st_label = get_effective_status(r.get("effectiveDate"))
             dated_regs.append((eff_d or date(1900, 1, 1), st_code, st_label, r))
@@ -2380,33 +2412,43 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
 # VIEW 5: TRA CỨU NGHIỆP VỤ
 # -------------------------------------------------------------------------
 elif nav_page == "Tra cứu nghiệp vụ":
-    mode_lbl = "Phân tích mở rộng (API)" if get_api_key() else "Tra cứu kho nội bộ (không dấu)"
+    qppl_for_qa = [r for r in regs if not r.get("isAutoSynced")] or regs
+    mode_lbl = (
+        "Phân tích mở rộng (API)"
+        if get_api_key()
+        else "Tra cứu & Đối chiếu nội bộ (100% miễn phí, không cần API key)"
+    )
     render_page_header(
         "Hỏi đáp pháp chế",
-        "Tra cứu tình huống nghiệp vụ",
-        f"Chế độ hiện tại: <strong>{mode_lbl}</strong>. Câu trả lời luôn dẫn chiếu số hiệu văn bản và lưu ý thực hành.",
+        "Tra cứu & Đối chiếu tình huống nghiệp vụ",
+        f"Chế độ hiện tại: <strong>{mode_lbl}</strong>. Câu trả lời tự động dẫn chiếu văn bản QPPL, bảng đối chiếu Cũ ↔ Mới, định khoản Nợ/Có và liên kết toàn văn gốc.",
     )
 
     quick_questions = [
         "Tiền cho thuê lại đất KCN nhận trước nhiều năm hạch toán TK 3387 theo TT 99/2025 thế nào?",
-        "Vay ngân hàng có còn bị coi là giao dịch liên kết theo NĐ 20/2025 không?",
+        "Cho thuê lại đất KCN có được giảm thuế GTGT xuống 8% theo NQ 204/2025 & NĐ 174/2025 không?",
         "Hóa đơn 6 triệu trả tiền mặt có được khấu trừ thuế GTGT không?",
-        "Giám đốc không hưởng lương có phải đóng BHXH theo Luật 41/2024 không?",
+        "Vay ngân hàng có còn bị coi là giao dịch liên kết theo NĐ 20/2025 không?",
     ]
     q_cols = st.columns(2)
     for i, qq in enumerate(quick_questions):
         if q_cols[i % 2].button(qq, key=f"qq_{i}", use_container_width=True):
             st.session_state.chat_messages.append({"role": "user", "text": qq})
             with st.spinner("Đang đối chiếu văn bản..."):
-                ans, cits, mode = answer_question_with_ai(qq, regs, get_api_key())
+                ans, cits, mode = answer_question_with_ai(qq, qppl_for_qa, get_api_key())
             st.session_state.chat_messages.append({"role": "assistant", "text": ans, "citations": cits, "mode": mode})
+            st.rerun()
+
+    if len(st.session_state.chat_messages) > 1:
+        if st.button("Xóa lịch sử tra cứu", key="clear_chat_btn"):
+            st.session_state.chat_messages = st.session_state.chat_messages[:1]
             st.rerun()
 
     for msg in st.session_state.chat_messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["text"])
             if msg.get("citations"):
-                codes = [r["code"] for r in regs if r["id"] in msg["citations"]]
+                codes = [r["code"] for r in qppl_for_qa if r["id"] in msg["citations"]]
                 if codes:
                     st.caption(f"Căn cứ dẫn chiếu ({msg.get('mode', '')}): " + " · ".join(codes))
 
@@ -2414,7 +2456,7 @@ elif nav_page == "Tra cứu nghiệp vụ":
     if user_q:
         st.session_state.chat_messages.append({"role": "user", "text": user_q})
         with st.spinner("Đang đối chiếu văn bản..."):
-            ans, cits, mode = answer_question_with_ai(user_q, regs, get_api_key())
+            ans, cits, mode = answer_question_with_ai(user_q, qppl_for_qa, get_api_key())
         st.session_state.chat_messages.append({"role": "assistant", "text": ans, "citations": cits, "mode": mode})
         st.rerun()
 
@@ -2576,23 +2618,12 @@ elif nav_page == "Nguồn tin & Quản trị":
                                 raw_doc = summarize_text_to_regulation(full_text, api_key=api_key, source_hint=uploaded_pdf.name)
                                 new_reg = normalize_regulation(raw_doc)
                         else:
-                            first_ln = next((ln.strip() for ln in full_text.splitlines() if ln.strip()), uploaded_pdf.name)
-                            new_reg = normalize_regulation(
-                                {
-                                    "code": Path(uploaded_pdf.name).stem[:32],
-                                    "title": first_ln[:180],
-                                    "issuer": "Đang cập nhật",
-                                    "category": "quan-ly-thue",
-                                    "issueDate": date.today().strftime("%d/%m/%Y"),
-                                    "effectiveDate": "Đang cập nhật",
-                                    "impactLevel": "Cao",
-                                    "summary": full_text[:600],
-                                    "highlights": [first_ln[:180]],
-                                }
-                            )
+                            raw_doc = summarize_text_offline(full_text, source_hint=uploaded_pdf.name)
+                            new_reg = normalize_regulation(raw_doc)
                         st.session_state.regulations.insert(0, new_reg)
                         persist_regulations()
-                        st.success(f"Đã nạp `{new_reg['code']}` vào kho.")
+                        storage.save_fulltext(new_reg["id"], full_text)
+                        st.success(f"Đã nạp `{new_reg['code']}` và lưu kèm toàn văn PDF ({len(full_text):,} ký tự) vào kho.")
                 except Exception as exc:
                     st.error(f"Lỗi đọc tệp PDF: {exc}")
 

@@ -40,6 +40,12 @@ TT200_TO_TT99_MAPPING: list[dict[str, str]] = [
         "tt99": "Khoản 3 Điều 6: Chuẩn hóa phương pháp chuyển đổi BCTC lập bằng ngoại tệ sang VND khi công bố và kiểm toán",
         "note": "Kiểm tra lại tỷ giá quy đổi tài sản, nợ phải trả và vốn chủ sở hữu khi công bố BCTC.",
     },
+    {
+        "group": "Doanh thu cho thuê lại đất KCN (TK 3387)",
+        "tt200": "Cho phép ghi nhận 1 lần toàn bộ doanh thu cho thuê lại đất KCN nếu thỏa mãn 4 điều kiện (Điều 79 TT 200)",
+        "tt99": "Hạch toán vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ dần theo thời hạn thuê; theo dõi thuế TNDN hoãn lại TK 243",
+        "note": "Tác động trực tiếp đến Công ty TNHH KCN Gilimex Bắc Ninh và số liệu hợp nhất Công ty mẹ (GIL) từ kỳ 01/01/2026.",
+    },
 ]
 
 
@@ -178,12 +184,13 @@ def calc_pit_and_insurance(
     insurance_base_million: float | None = None,
     personal_deduction_million: float = 11.0,
     dependent_deduction_million: float = 4.4,
+    bhtn_cap_million: float = 99.2,
 ) -> dict[str, Any]:
     """Tính BHXH/BHYT/BHTN (NLĐ 10.5%, DN 21.5%) và thuế TNCN lũy tiến 7 bậc (triệu đồng)."""
     # Trần đóng BHXH/BHYT tham chiếu mặc định 46.8 triệu (20 x 2.34 triệu mức tham chiếu)
     bh_base_raw = gross_million if insurance_base_million is None else insurance_base_million
     bhxh_bhyt_base = min(max(0.0, bh_base_raw), 46.8)
-    bhtn_base = min(max(0.0, bh_base_raw), 99.2)
+    bhtn_base = min(max(0.0, bh_base_raw), max(0.0, bhtn_cap_million))
 
     emp_bhxh = bhxh_bhyt_base * 0.08
     emp_bhyt = bhxh_bhyt_base * 0.015
@@ -272,33 +279,86 @@ def calc_ebitda_interest_cap(
     }
 
 
-def generate_tax_calendar(ref_date: date | None = None, revenue_tier: str = "3-50ty") -> list[dict[str, Any]]:
-    """Sinh danh sách mốc nghĩa vụ thuế & BHXH sắp tới trong 120 ngày kể từ ref_date."""
+FIXED_VN_HOLIDAYS = {(1, 1), (4, 30), (5, 1), (9, 2)}
+
+
+def adjust_deadline_working_day(nominal_date: date) -> tuple[date, str]:
+    """Chuyển hạn nộp trùng thứ Bảy, Chủ nhật hoặc ngày lễ cố định sang ngày làm việc kế tiếp (Điều 86 TT 80/2021)."""
+    cur = nominal_date
+    while cur.weekday() >= 5 or (cur.month, cur.day) in FIXED_VN_HOLIDAYS:
+        cur += timedelta(days=1)
+    if cur == nominal_date:
+        return cur, ""
+    return cur, f"Hạn thực tế (dời do trùng cuối tuần/lễ): {cur.strftime('%d/%m/%Y')}"
+
+
+def generate_tax_calendar(
+    ref_date: date | None = None,
+    revenue_tier: str = "3-50ty",
+    business_type: str | None = None,
+) -> list[dict[str, Any]]:
+    """Sinh danh sách mốc nghĩa vụ thuế, BHXH & báo cáo KCN sắp tới trong 120 ngày kể từ ref_date."""
     today = ref_date or date.today()
     year = today.year
     is_monthly = revenue_tier == "tren-50ty"
 
     events: list[dict[str, Any]] = []
     for yr in (year, year + 1):
-        # Mốc quý: GTGT/TNCN quý & Tạm nộp TNDN quý
-        quarterly_deadlines = [
-            (date(yr, 1, 30), f"Tạm nộp TNDN Quý IV/{yr - 1} & Khai thuế Quý IV/{yr - 1}", "Thuế GTGT / TNDN / TNCN"),
-            (date(yr, 3, 31), f"Nộp BCTC & Quyết toán thuế TNDN, TNCN năm {yr - 1}", "Quyết toán năm"),
-            (date(yr, 4, 30), f"Tạm nộp TNDN Quý I/{yr} & Khai thuế Quý I/{yr}", "Thuế GTGT / TNDN / TNCN"),
-            (date(yr, 7, 30), f"Tạm nộp TNDN Quý II/{yr} & Khai thuế Quý II/{yr}", "Thuế GTGT / TNDN / TNCN"),
-            (date(yr, 10, 30), f"Tạm nộp TNDN Quý III/{yr} & Khai thuế Quý III/{yr}", "Thuế GTGT / TNDN / TNCN"),
-        ]
+        # Tạm nộp thuế TNDN quý (chậm nhất ngày 30 tháng đầu quý sau — Điều 55 Luật QLT)
+        if is_monthly:
+            quarterly_deadlines = [
+                (date(yr, 1, 30), f"Tạm nộp thuế TNDN Quý IV/{yr - 1} (đảm bảo tổng 4 quý ≥ 80%)", "Thuế TNDN quý"),
+                (date(yr, 3, 31), f"Nộp BCTC & Quyết toán thuế TNDN, TNCN năm {yr - 1}", "Quyết toán năm"),
+                (date(yr, 4, 30), f"Tạm nộp thuế TNDN Quý I/{yr}", "Thuế TNDN quý"),
+                (date(yr, 7, 30), f"Tạm nộp thuế TNDN Quý II/{yr}", "Thuế TNDN quý"),
+                (date(yr, 10, 30), f"Tạm nộp thuế TNDN Quý III/{yr}", "Thuế TNDN quý"),
+            ]
+        else:
+            quarterly_deadlines = [
+                (date(yr, 1, 30), f"Tạm nộp thuế TNDN Quý IV/{yr - 1} (đảm bảo tổng 4 quý ≥ 80%)", "Thuế TNDN quý"),
+                (date(yr, 1, 31), f"Nộp tờ khai GTGT & TNCN Quý IV/{yr - 1}", "Kê khai quý (≤ 50 tỷ)"),
+                (date(yr, 3, 31), f"Nộp BCTC & Quyết toán thuế TNDN, TNCN năm {yr - 1}", "Quyết toán năm"),
+                (date(yr, 4, 30), f"Tạm nộp TNDN Quý I/{yr} & Nộp tờ khai GTGT, TNCN Quý I/{yr}", "Thuế GTGT / TNDN / TNCN"),
+                (date(yr, 7, 30), f"Tạm nộp thuế TNDN Quý II/{yr}", "Thuế TNDN quý"),
+                (date(yr, 7, 31), f"Nộp tờ khai GTGT & TNCN Quý II/{yr}", "Kê khai quý (≤ 50 tỷ)"),
+                (date(yr, 10, 30), f"Tạm nộp thuế TNDN Quý III/{yr}", "Thuế TNDN quý"),
+                (date(yr, 10, 31), f"Nộp tờ khai GTGT & TNCN Quý III/{yr}", "Kê khai quý (≤ 50 tỷ)"),
+            ]
         for d, title, cat in quarterly_deadlines:
-            events.append({"date": d, "title": title, "category": cat})
+            eff_d, shift_note = adjust_deadline_working_day(d)
+            events.append({"date": d, "effective_date": eff_d, "deadline_note": shift_note, "title": title, "category": cat})
+
+        # Mốc đặc thù Chủ đầu tư Hạ tầng KCN (VD: Công ty TNHH KCN Gilimex Bắc Ninh)
+        if business_type == "kcn-ha-tang":
+            kcn_deadlines = [
+                (date(yr, 1, 10), f"Báo cáo thực hiện dự án đầu tư KCN Quý IV/{yr - 1} (Mẫu A.I.11g)", "Đầu tư & Dự án KCN"),
+                (date(yr, 1, 15), f"Báo cáo công tác Bảo vệ Môi trường KCN năm {yr - 1} (Mẫu 05A)", "Hạ tầng KCN & Môi trường"),
+                (date(yr, 2, 10), f"Báo cáo Giám sát, đánh giá đầu tư năm {yr - 1} (Mẫu 01/GSĐGĐT)", "Đầu tư & Dự án KCN"),
+                (date(yr, 4, 10), f"Báo cáo thực hiện dự án đầu tư KCN Quý I/{yr} (Mẫu A.I.11g)", "Đầu tư & Dự án KCN"),
+                (date(yr, 5, 31), f"Nộp tiền thuê đất KCN Kỳ 1/{yr} (50% theo thông báo thuế)", "Thuế đất đai KCN"),
+                (date(yr, 6, 20), f"Báo cáo tiến độ hạ tầng & tỷ lệ lấp đầy KCN 6 tháng/{yr}", "Hạ tầng KCN & Môi trường"),
+                (date(yr, 7, 10), f"Báo cáo thực hiện dự án Quý II/{yr} & GSĐGĐT 6 tháng/{yr}", "Đầu tư & Dự án KCN"),
+                (date(yr, 8, 15), f"BCTC bán niên soát xét 6 tháng/{yr} (hợp nhất Công ty mẹ GIL)", "Quyết toán & Hợp nhất"),
+                (date(yr, 10, 10), f"Báo cáo thực hiện dự án đầu tư KCN Quý III/{yr} (Mẫu A.I.11g)", "Đầu tư & Dự án KCN"),
+                (date(yr, 10, 31), f"Nộp tiền thuê đất Kỳ 2/{yr} & Thuế SD đất phi nông nghiệp năm {yr}", "Thuế đất đai KCN"),
+                (date(yr, 12, 20), f"Báo cáo tiến độ hạ tầng & quỹ đất cho thuê lại KCN cả năm {yr}", "Hạ tầng KCN & Môi trường"),
+            ]
+            for d, title, cat in kcn_deadlines:
+                eff_d, shift_note = adjust_deadline_working_day(d)
+                events.append({"date": d, "effective_date": eff_d, "deadline_note": shift_note, "title": title, "category": cat})
 
         # Mốc hàng tháng: BHXH (cuối tháng) & nếu DN > 50 tỷ thì khai GTGT/TNCN ngày 20 hàng tháng
         for m in range(1, 13):
             if is_monthly:
                 prev_m = 12 if m == 1 else m - 1
                 prev_y = yr - 1 if m == 1 else yr
+                d20 = date(yr, m, 20)
+                eff_20, note_20 = adjust_deadline_working_day(d20)
                 events.append(
                     {
-                        "date": date(yr, m, 20),
+                        "date": d20,
+                        "effective_date": eff_20,
+                        "deadline_note": note_20,
                         "title": f"Nộp tờ khai GTGT & TNCN tháng {prev_m:02d}/{prev_y}",
                         "category": "Kê khai tháng (> 50 tỷ)",
                     }
@@ -306,19 +366,22 @@ def generate_tax_calendar(ref_date: date | None = None, revenue_tier: str = "3-5
             # Ngày cuối tháng cho BHXH
             next_month = date(yr + 1, 1, 1) if m == 12 else date(yr, m + 1, 1)
             month_end = next_month - timedelta(days=1)
+            eff_me, note_me = adjust_deadline_working_day(month_end)
             events.append(
                 {
                     "date": month_end,
+                    "effective_date": eff_me,
+                    "deadline_note": note_me,
                     "title": f"Hạn đóng BHXH, BHYT, BHTN tháng {m:02d}/{yr}",
                     "category": "Lao động & BHXH",
                 }
             )
 
     horizon = today + timedelta(days=120)
-    upcoming = [e for e in events if today <= e["date"] <= horizon]
-    upcoming.sort(key=lambda x: x["date"])
+    upcoming = [e for e in events if today <= e["effective_date"] <= horizon]
+    upcoming.sort(key=lambda x: (x["effective_date"], x["date"]))
     for e in upcoming:
-        e["days_left"] = (e["date"] - today).days
+        e["days_left"] = (e["effective_date"] - today).days
     return upcoming
 
 
@@ -377,18 +440,22 @@ def generate_annual_company_reports(
         department: str,
         note: str = "",
     ) -> None:
+        eff_d, shift_note = adjust_deadline_working_day(deadline)
+        full_note = f"{shift_note}. {note}".strip(". ") if shift_note else note
         reports.append(
             {
                 "id": f"rep-{year}-{deadline.month:02d}-{slug}",
                 "month": deadline.month,
                 "deadline": deadline,
+                "effective_deadline": eff_d,
+                "deadline_note": shift_note,
                 "name": name,
                 "form_code": form_code,
                 "authority": authority,
                 "law": law,
                 "category": category,
                 "department": department,
-                "note": note,
+                "note": full_note,
             }
         )
 

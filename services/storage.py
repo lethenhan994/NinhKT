@@ -1,8 +1,9 @@
+import contextlib
 import json
 import sqlite3
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 CATEGORY_LABELS = {
     "all": "Tất cả lĩnh vực",
@@ -87,11 +88,15 @@ def normalize_regulation(raw: dict[str, Any]) -> dict[str, Any]:
 
     affected_types = raw.get("affectedTypes")
     if not isinstance(affected_types, list) or not affected_types:
-        affected_types = ["kcn-ha-tang", "thuong-mai", "san-xuat", "xnk", "tmdt-hkd"]
+        affected_types = ["kcn-ha-tang", "thuong-mai", "san-xuat", "xnk"]
+    else:
+        affected_types = [t for t in affected_types if t != "tmdt-hkd"] or ["kcn-ha-tang", "thuong-mai", "san-xuat", "xnk"]
 
     affected_regimes = raw.get("affectedRegimes")
     if not isinstance(affected_regimes, list) or not affected_regimes:
-        affected_regimes = ["tt99", "tt133", "hkd"]
+        affected_regimes = ["tt99", "tt133"]
+    else:
+        affected_regimes = [g for g in affected_regimes if g != "hkd"] or ["tt99", "tt133"]
 
     return {
         "id": reg_id,
@@ -126,10 +131,15 @@ class AppStorage:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextlib.contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
         conn = sqlite3.connect(self.db_path, timeout=10)
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -158,10 +168,17 @@ class AppStorage:
                 if count == 0:
                     self._replace_all_regulations_conn(conn, seed_regs)
                 else:
-                    # Tự động bổ sung các văn bản mới từ regulations.json (VD từ GitHub Actions) mà không ghi đè dữ liệu đang có
+                    # Tự động bổ sung các văn bản mới từ regulations.json và dọn sạch tin rác TIN-... / văn bản cũ
                     existing_rows = conn.execute("SELECT payload FROM regulations ORDER BY position ASC").fetchall()
                     deprecated_ids = {"tt88", "nd117", "tt40"}
-                    existing = [json.loads(r["payload"]) for r in existing_rows if json.loads(r["payload"]).get("id") not in deprecated_ids]
+                    existing = []
+                    for r in existing_rows:
+                        item = json.loads(r["payload"])
+                        if item.get("id") in deprecated_ids:
+                            continue
+                        if item.get("isAutoSynced") and str(item.get("code", "")).upper().startswith("TIN-"):
+                            continue
+                        existing.append(item)
                     removed_deprecated = len(existing) != len(existing_rows)
                     existing_ids = {r["id"] for r in existing}
                     existing_codes = {str(r.get("code", "")).strip().lower() for r in existing}

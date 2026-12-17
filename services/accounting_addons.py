@@ -112,6 +112,46 @@ def evaluate_compliance_health(yes_ids: list[str]) -> dict[str, Any]:
 # =========================================================================
 JOURNAL_ENTRIES: list[dict[str, Any]] = [
     {
+        "title": "Doanh thu nhận trước cho thuê lại đất KCN (TK 3387) & Thuế TNDN hoãn lại (TK 243)",
+        "law": "Thông tư 99/2025/TT-BTC & VAS 17",
+        "regime": "TT 99/2025 (KCN)",
+        "entries": [
+            "1. Khi thu tiền cho thuê lại đất KCN trả trước nhiều năm (30–50 năm):",
+            "   Nợ TK 112 / Có TK 3387 (Doanh thu chưa thực hiện), Có TK 33311 (Thuế GTGT 10% sau trừ giá đất được trừ)",
+            "2. Hàng năm phân bổ doanh thu & giá vốn hạ tầng theo thời hạn thuê:",
+            "   Nợ TK 3387 / Có TK 5113 (hoặc 5117)  |  Đồng thời: Nợ TK 632 / Có TK 242 (giá vốn hạ tầng chờ phân bổ)",
+            "3. Nếu chọn nộp thuế TNDN 1 lần theo doanh thu nhận trước → ghi nhận Tài sản thuế TNDN hoãn lại:",
+            "   Nợ TK 243 / Có TK 8212 (và hoàn nhập dần hàng năm khi phân bổ TK 3387)",
+        ],
+        "note": "Áp dụng trọng tâm cho Công ty TNHH KCN Gilimex Bắc Ninh từ 01/01/2026; theo dõi sổ chi tiết TK 3387 theo từng khách hàng thứ cấp và từng lô đất để khớp kiểm toán hợp nhất GIL.",
+    },
+    {
+        "title": "Tập hợp chi phí đầu tư xây dựng hạ tầng KCN (GPMB, san nền, đường nội bộ, trạm XLNT) & Vốn hóa lãi vay",
+        "law": "Thông tư 99/2025/TT-BTC & VAS 16",
+        "regime": "TT 99/2025 (KCN)",
+        "entries": [
+            "1. Tập hợp chi phí xây lắp, san nền, tư vấn, thiết kế hạ tầng KCN:",
+            "   Nợ TK 2412 (XDCB dở dang — chi tiết theo hạng mục), Nợ TK 1332 (GTGT dự án đầu tư) / Có TK 331, 112",
+            "2. Vốn hóa chi phí lãi vay đủ điều kiện trong giai đoạn đầu tư hạ tầng (VAS 16):",
+            "   Nợ TK 2412 / Có TK 112, 335",
+            "3. Khi hoàn thành/bàn giao đất thương phẩm: kết chuyển giá vốn hạ tầng sang TK 154/242 (đất thương phẩm) hoặc TK 211 (trạm XLNT dùng chung).",
+        ],
+        "note": "Phân bổ đơn giá vốn hạ tầng trên m² đất thương phẩm cho thuê lại theo quy hoạch chi tiết 1/500 (không tính diện tích cây xanh, đường giao thông công cộng vào mẫu số).",
+    },
+    {
+        "title": "Ứng trước bồi thường GPMB & Khấu trừ vào tiền thuê đất KCN phải nộp NSNN",
+        "law": "Luật Đất đai 31/2024/QH15 & NĐ 103/2024/NĐ-CP",
+        "regime": "TT 99/2025 (KCN)",
+        "entries": [
+            "1. Khi ứng trước tiền bồi thường, hỗ trợ, tái định cư theo phương án UBND tỉnh phê duyệt:",
+            "   Nợ TK 1388 (Phải thu khác — chi tiết GPMB chờ khấu trừ) / Có TK 112",
+            "2. Khi nhận Thông báo nộp tiền thuê đất hàng năm và Quyết định khấu trừ GPMB của Cơ quan Thuế:",
+            "   Nợ TK 627 / 242 (hoặc 2412 trong giai đoạn XDCB) / Có TK 3337 (Tiền thuê đất phải nộp)",
+            "   Nợ TK 3337 / Có TK 1388 (phần tiền bồi thường GPMB được khấu trừ)",
+        ],
+        "note": "Lưu đầy đủ Quyết định phê duyệt phương án GPMB, chứng từ chi trả thực tế và văn bản xác nhận khấu trừ của Cơ quan Thuế tỉnh Bắc Ninh.",
+    },
+    {
         "title": "Thuế GTGT đầu vào không đủ điều kiện khấu trừ (Hóa đơn ≥ 5 triệu trả tiền mặt)",
         "law": "Điều 26 NĐ 181/2025/NĐ-CP · TT 99/2025",
         "regime": "TT 99 & TT 133",
@@ -314,6 +354,13 @@ def calc_hkd_ecommerce_tax(
 # 5. TRA CỨU BIẾN ĐỘNG THUẾ SUẤT GTGT & KIỂM TRA HOÀN THUẾ (LUẬT 48/2024)
 # =========================================================================
 VAT_RATE_CHANGES_2025: list[dict[str, str]] = [
+    {
+        "item": "Cho thuê lại đất gắn với hạ tầng KCN (hoạt động BĐS) vs Dịch vụ xây lắp, thi công hạ tầng, vật tư xây dựng (NQ 204/2025 & NĐ 174/2025)",
+        "old_rate": "NĐ 180/2024 hết hạn 30/06/2025",
+        "new_rate": "BĐS vẫn 10% (không giảm); xây lắp & dịch vụ không thuộc Phụ lục loại trừ áp dụng 8% đến 31/12/2026",
+        "citation": "NQ 204/2025/QH15 & NĐ 174/2025/NĐ-CP",
+        "impact": "KCN Gilimex Bắc Ninh phải tách rõ thuế suất 10% (cho thuê lại đất KCN) và 8% (dịch vụ/vật tư đủ điều kiện giảm) trên HĐĐT, đính kèm Phụ lục 01 khi khai 01/GTGT.",
+    },
     {
         "item": "Phân bón; máy móc, thiết bị chuyên dùng phục vụ sản xuất nông nghiệp; tàu khai thác thủy sản",
         "old_rate": "Không chịu thuế",

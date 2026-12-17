@@ -9,8 +9,8 @@ from services.storage import normalize_regulation
 
 # Regex nhận diện số hiệu văn bản pháp luật Việt Nam phổ biến
 DOC_CODE_PATTERNS = [
-    re.compile(r"\b(\d{1,4}/\d{4}/(?:NĐ-CP|ND-CP|TT-BTC|TT-BLĐTBXH|TT-BNV|QH\d{2}|QĐ-TTg|QD-TTg|NQ-CP|NQ-QH\d{2}|NQ-UBTVQH\d{2}|TTLT-[A-ZĐ-]+))\b", re.IGNORECASE),
-    re.compile(r"(?:Nghị\s+định|Thông\s+tư|Luật|Nghị\s+quyết|Quyết\s+định)\s+(?:số\s+)?(\d{1,4}/\d{4}(?:/[A-ZĐ0-9-]+)?)", re.IGNORECASE),
+    re.compile(r"\b(\d{1,4}/\d{4}/(?:NĐ-CP|ND-CP|TT-BTC|TT-NHNN|TT-BLĐTBXH|TT-BNV|TT-BTNMT|TT-BKHĐT|TT-BXD|QH\d{2}|QĐ-TTg|QD-TTg|NQ-CP|NQ-QH\d{2}|NQ-UBTVQH\d{2}|TTLT-[A-ZĐ-]+))\b", re.IGNORECASE),
+    re.compile(r"(?:Nghị\s+định|Thông\s+tư|Luật|Nghị\s+quyết|Quyết\s+định)\s+(?:số\s+)?(\d{1,4}/\d{4}/[A-ZĐ0-9-]+)", re.IGNORECASE),
 ]
 
 CATEGORY_RULES: list[tuple[str, list[str]]] = [
@@ -26,20 +26,22 @@ CATEGORY_RULES: list[tuple[str, list[str]]] = [
 ]
 
 
-# Loại trừ tin vụ án hình sự / giải trí / TMĐT nhỏ lẻ không thuộc mảng KCN
+# Loại trừ tin vụ án hình sự / giải trí / tiêu dùng / TMĐT nhỏ lẻ không thuộc mảng kế toán doanh nghiệp & KCN
 NOISE_KEYWORDS = [
-    "khoi to", "truy to", "bat giam", "bi can", "bi cao", "an tu",
-    "ngay cua pho", "hoa hau", "ca si", "shark", "bong da",
+    "khoi to", "truy to", "bat giam", "bi can", "bi cao", "an tu", "danh bac", "lua dao",
+    "ngay cua pho", "hoa hau", "ca si", "shark", "bong da", "ao dai", "vietjet", "ve so",
+    "xo so", "kim cuong", "xe may", "ruou whisky", "trai cay", "cho truyen thong",
+    "tieu thuong", "kieu bao", "chua ho", "kol", "koc", "tiep thi lien ket",
     "shopee", "tiktok shop", "lazada", "ho kinh doanh", "thuong mai dien tu",
+    "online friday", "cho mang", "tram sac xe dien", "ban dan", "thuy san",
 ]
 
 STRICT_POLICY_KEYWORDS = [
-    "thue", "ke toan", "hoa don", "bhxh", "bao hiem xa hoi",
-    "gtgt", "tndn", "tncn", "luong toi thieu",
-    "giao dich lien ket", "bo tai chinh", "cuc thue", "tien luong",
-    "hai quan", "xuat nhap khau", "kiem soat noi bo",
-    "bao cao tai chinh", "phi, le phi", "le phi", "ngan sach",
-    "khu cong nghiep", "tien thue dat", "dat dai", "moi truong",
+    "thue gtgt", "thue tndn", "thue tncn", "thue nha thau", "quan ly thue",
+    "ke toan", "hoa don dien tu", "bhxh", "bao hiem xa hoi", "luong toi thieu",
+    "giao dich lien ket", "bao cao tai chinh", "thong tu", "nghi dinh",
+    "khu cong nghiep", "tien thue dat", "thue su dung dat", "giam thue gtgt",
+    "hoan thue gtgt", "khau tru thue", "quyet toan thue", "kiem soat noi bo",
 ]
 
 
@@ -168,9 +170,12 @@ def sync_all_feeds_into_regulations(
     feeds: list[dict[str, str]] | None = None,
     limit_per_feed: int = 12,
     timeout: int = 12,
+    require_doc_code: bool = True,
 ) -> tuple[list[dict[str, Any]], int, list[str]]:
     """Quét toàn bộ nguồn RSS, lọc trùng và ghép văn bản mới vào đầu danh sách.
 
+    Mặc định chỉ nạp bản ghi có số hiệu văn bản QPPL hợp lệ (require_doc_code=True)
+    để tránh tin báo chí thông thường làm nhiễu kho pháp luật.
     Returns (updated_regs, added_count, error_messages).
     """
     target_feeds = feeds or DEFAULT_FEEDS
@@ -210,6 +215,8 @@ def sync_all_feeds_into_regulations(
 
             reg = article_to_regulation(art, feed_name=feed.get("name", "RSS Chính phủ"))
             code_low = reg["code"].strip().lower()
+            if require_doc_code and code_low.startswith("tin-"):
+                continue
             # Nếu trích xuất ra số hiệu đã tồn tại sẵn trong kho chính thì bỏ qua để không tạo trùng
             if not code_low.startswith("tin-") and code_low in existing_codes:
                 continue
