@@ -730,8 +730,9 @@ if "visit_notified" not in st.session_state:
         )
 
 if "chat_messages" not in st.session_state:
-    total_docs = len(st.session_state.regulations)
-    total_cats = len({r.get("category") for r in st.session_state.regulations if r.get("category")})
+    qppl_init = [r for r in st.session_state.regulations if not r.get("isAutoSynced")]
+    total_docs = len(qppl_init)
+    total_cats = len({r.get("category") for r in qppl_init if r.get("category")})
     st.session_state.chat_messages = [
         {
             "role": "assistant",
@@ -790,6 +791,8 @@ def build_csv_bytes() -> bytes:
     writer = csv.writer(buf)
     writer.writerow(["So hieu", "Linh vuc", "Hieu luc", "Hang muc kiem soat", "Trang thai", "Ghi chu"])
     for reg in st.session_state.regulations:
+        if reg.get("isAutoSynced"):
+            continue
         note = st.session_state.notes.get(reg["id"], "").replace("\n", " ")
         for item in reg.get("checklist", []):
             status = "Hoan thanh" if st.session_state.checked_tasks.get(item["id"]) else "Chua thuc hien"
@@ -1628,18 +1631,21 @@ elif nav_page == "Đối chiếu & Liên kết":
             for m in TT200_TO_TT99_MAPPING
             if not q_norm or q_norm in strip_accents(f"{m['group']} {m['tt200']} {m['tt99']} {m['note']}")
         ]
-        st.dataframe(
-            pd.DataFrame(rows).rename(
-                columns={
-                    "group": "Nhóm nội dung",
-                    "tt200": "Thông tư 200/2014/TT-BTC",
-                    "tt99": "Thông tư 99/2025/TT-BTC",
-                    "note": "Lưu ý chuyển đổi",
-                }
-            ),
-            use_container_width=True,
-            hide_index=True,
-        )
+        if not rows:
+            st.info("Không tìm thấy mục ánh xạ TT 200 → TT 99 phù hợp.")
+        else:
+            st.dataframe(
+                pd.DataFrame(rows).rename(
+                    columns={
+                        "group": "Nhóm nội dung",
+                        "tt200": "Thông tư 200/2014/TT-BTC",
+                        "tt99": "Thông tư 99/2025/TT-BTC",
+                        "note": "Lưu ý chuyển đổi",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
 
     with tab_cmp:
         st.caption("Dán 2 đoạn điều khoản hoặc tải lên 2 file PDF (văn bản cũ & mới) để so sánh tự động từng dòng thay đổi.")
@@ -2024,19 +2030,22 @@ elif nav_page == "Công cụ & Quét hóa đơn":
             v for v in VAT_RATE_CHANGES_2025
             if not vr_norm or vr_norm in strip_accents(f"{v['item']} {v['old_rate']} {v['new_rate']} {v['impact']}")
         ]
-        st.dataframe(
-            pd.DataFrame(vr_rows).rename(
-                columns={
-                    "item": "Nhóm hàng hóa / dịch vụ",
-                    "old_rate": "Trước 01/07/2025",
-                    "new_rate": "Từ 01/07/2025",
-                    "citation": "Căn cứ",
-                    "impact": "Tác động thực tế",
-                }
-            ),
-            use_container_width=True,
-            hide_index=True,
-        )
+        if not vr_rows:
+            st.info("Không tìm thấy nhóm hàng hóa / dịch vụ phù hợp.")
+        else:
+            st.dataframe(
+                pd.DataFrame(vr_rows).rename(
+                    columns={
+                        "item": "Nhóm hàng hóa / dịch vụ",
+                        "old_rate": "Trước 01/07/2025",
+                        "new_rate": "Từ 01/07/2025",
+                        "citation": "Căn cứ",
+                        "impact": "Tác động thực tế",
+                    }
+                ),
+                use_container_width=True,
+                hide_index=True,
+            )
         st.divider()
         st.markdown('<div class="gil-section-lbl">2. Kiểm tra điều kiện hoàn thuế GTGT (Điều 15 Luật 48/2024 & TT 69/2025)</div>', unsafe_allow_html=True)
         rl, rr = st.columns([1.1, 1.1], gap="large")
@@ -2160,7 +2169,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         due_30 = sum(
             1
             for r in annual_reports
-            if 0 <= (r["deadline"] - date.today()).days <= 30
+            if 0 <= ((r.get("effective_deadline") or r["deadline"]) - date.today()).days <= 30
             and not st.session_state.submitted_reports.get(r["id"])
         )
         pct_yr = round(done_yr / total_yr * 100) if total_yr else 0
@@ -2206,7 +2215,7 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
             [
                 {
                     "Tháng": f"Tháng {r['month']:02d}",
-                    "Hạn chót": r["deadline"].strftime("%d/%m/%Y"),
+                    "Hạn thực tế": (r.get("effective_deadline") or r["deadline"]).strftime("%d/%m/%Y"),
                     "Tên báo cáo / Nghĩa vụ": r["name"],
                     "Bộ phận phụ trách": r["department"],
                     "Mã mẫu biểu": r["form_code"],
@@ -2233,8 +2242,9 @@ elif nav_page == "Lịch thuế & Biểu mẫu":
         else:
             for r in filtered_reps:
                 rk = f"repchk_{profile['id']}_{r['id']}"
+                eff_d = r.get("effective_deadline") or r["deadline"]
                 st.checkbox(
-                    f"[{r['deadline'].strftime('%d/%m/%Y')}]  {r['name']} — Phụ trách: {r['department']} · Mẫu: {r['form_code']}",
+                    f"[{eff_d.strftime('%d/%m/%Y')}]  {r['name']} — Phụ trách: {r['department']} · Mẫu: {r['form_code']}",
                     value=bool(st.session_state.submitted_reports.get(r["id"])),
                     key=rk,
                     on_change=on_toggle_report,
@@ -2610,20 +2620,30 @@ elif nav_page == "Nguồn tin & Quản trị":
                     full_text = "\n".join(page.extract_text() or "" for page in reader.pages[:25]).strip()
                     st.caption(f"Đã đọc {len(reader.pages)} trang ({len(full_text):,} ký tự).")
                     if st.button("Trích xuất & Lưu vào kho", type="primary"):
-                        api_key = get_api_key()
                         if not full_text:
                             st.error("Tệp PDF dạng ảnh scan chưa có lớp văn bản.")
-                        elif api_key:
-                            with st.spinner("Đang phân tích văn bản..."):
-                                raw_doc = summarize_text_to_regulation(full_text, api_key=api_key, source_hint=uploaded_pdf.name)
-                                new_reg = normalize_regulation(raw_doc)
                         else:
-                            raw_doc = summarize_text_offline(full_text, source_hint=uploaded_pdf.name)
+                            api_key = get_api_key()
+                            if api_key:
+                                try:
+                                    with st.spinner("Đang phân tích văn bản..."):
+                                        raw_doc = summarize_text_to_regulation(
+                                            full_text, api_key=api_key, source_hint=uploaded_pdf.name
+                                        )
+                                except Exception as api_exc:
+                                    st.warning(
+                                        f"Không kết nối được API phân tích ({api_exc}); tự động chuyển sang trích xuất nội bộ."
+                                    )
+                                    raw_doc = summarize_text_offline(full_text, source_hint=uploaded_pdf.name)
+                            else:
+                                raw_doc = summarize_text_offline(full_text, source_hint=uploaded_pdf.name)
                             new_reg = normalize_regulation(raw_doc)
-                        st.session_state.regulations.insert(0, new_reg)
-                        persist_regulations()
-                        storage.save_fulltext(new_reg["id"], full_text)
-                        st.success(f"Đã nạp `{new_reg['code']}` và lưu kèm toàn văn PDF ({len(full_text):,} ký tự) vào kho.")
+                            st.session_state.regulations.insert(0, new_reg)
+                            persist_regulations()
+                            storage.save_fulltext(new_reg["id"], full_text)
+                            st.success(
+                                f"Đã nạp `{new_reg['code']}` và lưu kèm toàn văn PDF ({len(full_text):,} ký tự) vào kho."
+                            )
                 except Exception as exc:
                     st.error(f"Lỗi đọc tệp PDF: {exc}")
 

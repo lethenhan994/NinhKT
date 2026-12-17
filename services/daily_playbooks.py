@@ -1,6 +1,6 @@
 from typing import Any
 
-from services.search_utils import strip_accents
+from services.search_utils import strip_accents, tokenize_query
 
 PLAYBOOK_DOMAINS = [
     "Tất cả phần hành",
@@ -40,6 +40,32 @@ DAILY_PLAYBOOKS: list[dict[str, Any]] = [
             "• Nếu nộp thuế TNDN 1 lần năm nhận tiền: ghi nhận Tài sản thuế TNDN hoãn lại Nợ TK 243 / Có TK 8212."
         ),
         "keywords": ["3387", "doanh thu kcn", "cho thue lai dat", "kcn", "tt99", "243", "thue hoan lai", "50 nam"],
+    },
+    {
+        "id": "pb-kcn-vat-8pct",
+        "domain": "Hạ tầng KCN & Đất đai",
+        "title": "Phân tách thuế suất GTGT 10% (cho thuê lại đất KCN) và 8% (dịch vụ/xây lắp hạ tầng) theo NQ 204/2025 & NĐ 174/2025",
+        "verdict": "KHÔNG GIẢM xuống 8% đối với hoạt động kinh doanh bất động sản (cho thuê lại đất gắn với hạ tầng KCN — áp dụng 10%); được giảm 8% (01/07/2025 – 31/12/2026) cho dịch vụ quản lý/xây lắp không thuộc Phụ lục loại trừ.",
+        "doc_code": "204/2025/QH15 & NĐ 174/2025",
+        "legal_excerpt": (
+            "Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP (hiệu lực 01/07/2025 – 31/12/2026): Giảm 2% thuế suất thuế GTGT (từ 10% xuống 8%) "
+            "đối với nhóm hàng hóa, dịch vụ đang áp dụng mức 10%, TRỪ kinh doanh bất động sản, viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, kim loại và hàng chịu TTĐB (Phụ lục I, II). "
+            "Phải lập hóa đơn riêng hoặc tách dòng thuế suất rõ ràng và kê khai Mẫu số 01 Phụ lục III kèm tờ khai 01/GTGT."
+        ),
+        "explanation_template": (
+            "Căn cứ Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP, hoạt động cho thuê lại đất gắn với hạ tầng KCN thuộc nhóm kinh doanh bất động sản nên KHÔNG thuộc diện giảm thuế GTGT (vẫn xuất hóa đơn 10%, trừ giá đất được trừ). "
+            "Các dịch vụ thi công, xây lắp, vật tư hạ tầng không thuộc Phụ lục loại trừ áp dụng thuế suất 8% đến hết 31/12/2026 và cần kiểm tra kỹ mã thuế suất trước khi hạch toán khấu trừ."
+        ),
+        "required_docs": [
+            "Hợp đồng cho thuê lại đất KCN / Hợp đồng dịch vụ quản lý vận hành / Hợp đồng xây lắp hạ tầng",
+            "Hóa đơn GTGT điện tử tách rõ dòng thuế suất 10% (BĐS) và 8% (dịch vụ/xây lắp đủ điều kiện)",
+            "Phụ lục giảm thuế GTGT (Mẫu số 01 ban hành kèm NĐ 174/2025/NĐ-CP) nộp cùng tờ khai 01/GTGT",
+        ],
+        "accounting_entry": (
+            "• Xuất HĐ cho thuê lại đất KCN (10%): Nợ TK 131 / 112 / Có TK 3387 (chưa VAT), Có TK 33311 (10% sau trừ giá đất).\n"
+            "• Nhận HĐ thi công/vật tư hạ tầng đủ điều kiện giảm (8%): Nợ TK 2412, Nợ TK 1332 (8%) / Có TK 331 / 112."
+        ),
+        "keywords": ["204/2025", "174/2025", "giam thue gtgt", "8%", "thue suat 8", "cho thue lai dat", "bat dong san", "kcn"],
     },
     {
         "id": "pb-kcn-cost-2412",
@@ -530,6 +556,7 @@ DAILY_PLAYBOOKS: list[dict[str, Any]] = [
 
 def search_playbooks(query: str, domain: str = "Tất cả phần hành") -> list[dict[str, Any]]:
     q_norm = strip_accents(query)
+    tokens = tokenize_query(query)
     results = []
     for pb in DAILY_PLAYBOOKS:
         if domain != "Tất cả phần hành" and pb["domain"] != domain:
@@ -548,8 +575,47 @@ def search_playbooks(query: str, domain: str = "Tất cả phần hành") -> lis
                     ]
                 )
             )
-            tokens = [t for t in q_norm.split() if len(t) >= 2]
-            if q_norm not in blob and not all(tok in blob for tok in tokens):
+            if q_norm not in blob and (tokens and not all(tok in blob for tok in tokens)):
                 continue
         results.append(pb)
     return results
+
+
+def match_playbooks_ranked(query: str, limit: int = 1, min_score: int = 8) -> list[dict[str, Any]]:
+    """Xếp hạng tình huống trong DAILY_PLAYBOOKS cho câu hỏi ngôn ngữ tự nhiên (hỗ trợ không dấu, có dấu câu)."""
+    q_norm = strip_accents(query)
+    tokens = tokenize_query(query)
+    if not tokens:
+        return []
+
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for pb in DAILY_PLAYBOOKS:
+        score = 0
+        code_norm = strip_accents(pb.get("doc_code", ""))
+        title_norm = strip_accents(pb.get("title", ""))
+        verdict_norm = strip_accents(pb.get("verdict", ""))
+        excerpt_norm = strip_accents(pb.get("legal_excerpt", ""))
+        entry_norm = strip_accents(pb.get("accounting_entry", ""))
+        kw_norms = [strip_accents(k) for k in (pb.get("keywords") or []) if strip_accents(k)]
+
+        if code_norm and code_norm in q_norm:
+            score += 14
+        for kw in kw_norms:
+            if kw in q_norm:
+                score += 6
+
+        for tok in tokens:
+            if tok in code_norm:
+                score += 5
+            if tok in title_norm:
+                score += 3
+            if tok in verdict_norm:
+                score += 2
+            if tok in excerpt_norm or tok in entry_norm:
+                score += 1
+
+        if score >= min_score:
+            scored.append((score, pb))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [pb for _, pb in scored[:limit]]

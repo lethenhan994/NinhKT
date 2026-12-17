@@ -303,7 +303,7 @@ def generate_tax_calendar(
     is_monthly = revenue_tier == "tren-50ty"
 
     events: list[dict[str, Any]] = []
-    for yr in (year, year + 1):
+    for yr in (year - 1, year, year + 1):
         # Tạm nộp thuế TNDN quý (chậm nhất ngày 30 tháng đầu quý sau — Điều 55 Luật QLT)
         if is_monthly:
             quarterly_deadlines = [
@@ -394,11 +394,13 @@ def build_tax_calendar_ics(events: list[dict[str, Any]], company_name: str = "K�
         "CALSCALE:GREGORIAN",
     ]
     for idx, ev in enumerate(events, start=1):
-        d: date = ev["date"]
+        d: date = ev.get("effective_date") or ev["date"]
         d_str = d.strftime("%Y%m%d")
         d_end = (d + timedelta(days=1)).strftime("%Y%m%d")
         summary = f"[Kế toán Gil] {ev['title']}"
         desc = f"Đơn vị: {company_name} | Nhóm: {ev['category']}"
+        if ev.get("deadline_note"):
+            desc += f" | {ev['deadline_note']}"
         lines.extend(
             [
                 "BEGIN:VEVENT",
@@ -806,10 +808,12 @@ def generate_annual_company_reports(
 
 
 def build_annual_reports_ics(reports: list[dict[str, Any]], company_name: str = "Kế toán Gil") -> bytes:
-    """Xuất toàn bộ lịch báo cáo cả năm sang file .ics."""
+    """Xuất toàn bộ lịch báo cáo cả năm sang file .ics (dùng hạn làm việc thực tế)."""
     events = [
         {
             "date": r["deadline"],
+            "effective_date": r.get("effective_deadline") or r["deadline"],
+            "deadline_note": r.get("deadline_note", ""),
             "title": f"{r['name']} ({r['form_code']})",
             "category": f"{r['category']} · Phụ trách: {r.get('department', '')} · Nơi nộp: {r['authority']}",
         }

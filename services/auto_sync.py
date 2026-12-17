@@ -165,6 +165,17 @@ def article_to_regulation(art: dict[str, Any], feed_name: str = "RSS Chính ph�
     )
 
 
+def _extract_code_keys(code_str: str) -> set[str]:
+    """Chuẩn hóa số hiệu (không dấu) và tách các mã số/năm (VD: 174/2025) để chống trùng lặp khi đồng bộ RSS."""
+    norm = strip_accents(code_str or "")
+    keys: set[str] = set()
+    if norm:
+        keys.add(norm)
+    for num_yr in re.findall(r"\b\d{1,4}/\d{4}\b", norm):
+        keys.add(num_yr)
+    return keys
+
+
 def sync_all_feeds_into_regulations(
     existing_regs: list[dict[str, Any]],
     feeds: list[dict[str, str]] | None = None,
@@ -185,7 +196,9 @@ def sync_all_feeds_into_regulations(
         if str(r.get("sourceUrl") or "").strip()
     }
     existing_titles = {strip_accents(str(r.get("title") or "")) for r in existing_regs}
-    existing_codes = {str(r.get("code") or "").strip().lower() for r in existing_regs}
+    existing_code_keys: set[str] = set()
+    for r in existing_regs:
+        existing_code_keys.update(_extract_code_keys(str(r.get("code") or "")))
 
     new_items: list[dict[str, Any]] = []
     errors: list[str] = []
@@ -217,15 +230,16 @@ def sync_all_feeds_into_regulations(
             code_low = reg["code"].strip().lower()
             if require_doc_code and code_low.startswith("tin-"):
                 continue
-            # Nếu trích xuất ra số hiệu đã tồn tại sẵn trong kho chính thì bỏ qua để không tạo trùng
-            if not code_low.startswith("tin-") and code_low in existing_codes:
+            # Nếu trích xuất ra số hiệu đã tồn tại sẵn trong kho chính (kể cả khác dấu hoặc nằm trong mã gộp) thì bỏ qua
+            reg_keys = _extract_code_keys(reg["code"])
+            if not code_low.startswith("tin-") and (reg_keys & existing_code_keys):
                 continue
 
             new_items.append(reg)
             existing_titles.add(title_norm)
             if link_norm:
                 existing_urls.add(link_norm)
-            existing_codes.add(code_low)
+            existing_code_keys.update(reg_keys)
 
     updated = new_items + list(existing_regs)
     return updated, len(new_items), errors

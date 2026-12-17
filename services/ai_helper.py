@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from services.auto_sync import extract_doc_code, extract_effective_date, infer_category, infer_issuer
-from services.daily_playbooks import search_playbooks
+from services.daily_playbooks import match_playbooks_ranked
 from services.search_utils import build_official_fulltext_links, strip_accents, tokenize_query
 
 
@@ -67,7 +67,7 @@ def answer_question_offline(question: str, regulations: list[dict[str, Any]]) ->
             scored.append((score, reg))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    matched_playbooks = search_playbooks(question)[:1] if tokens else []
+    matched_playbooks = match_playbooks_ranked(question, limit=1) if tokens else []
 
     if scored or matched_playbooks:
         top_regs = [r for _, r in scored[:3]]

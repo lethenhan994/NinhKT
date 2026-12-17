@@ -16,7 +16,14 @@ from services.accounting_addons import (
     evaluate_compliance_health,
 )
 from services.ai_helper import answer_question_offline, summarize_text_offline
-from services.auto_sync import article_to_regulation, extract_doc_code, is_relevant_policy_article
+from unittest.mock import patch
+
+from services.auto_sync import (
+    article_to_regulation,
+    extract_doc_code,
+    is_relevant_policy_article,
+    sync_all_feeds_into_regulations,
+)
 from services.calculators import (
     adjust_deadline_working_day,
     build_annual_reports_ics,
@@ -435,6 +442,99 @@ class TestCoreServices(unittest.TestCase):
             # Khởi tạo lại AppStorage phải tự động dọn sạch bản ghi TIN-... rác
             store2 = AppStorage(db_path=db_path, seed_json_path=SEED_PATH)
             self.assertFalse(store2.code_exists("TIN-12122026-999"))
+
+    def test_offline_qa_natural_language_quick_questions_match_playbooks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = AppStorage(db_path=Path(tmp) / "qa_nl.db", seed_json_path=SEED_PATH)
+            regs = store.load_regulations()
+            quick_questions = [
+                ("Tiền cho thuê lại đất KCN nhận trước nhiều năm hạch toán TK 3387 theo TT 99/2025 thế nào?", "dtkcn99"),
+                ("Cho thuê lại đất KCN có được giảm thuế GTGT xuống 8% theo NQ 204/2025 & NĐ 174/2025 không?", "nq204gtgt"),
+                ("Hóa đơn 6 triệu trả tiền mặt có được khấu trừ thuế GTGT không?", "gtgt2025"),
+                ("Vay ngân hàng có còn bị coi là giao dịch liên kết theo NĐ 20/2025 không?", "nd20"),
+            ]
+            for q, expected_cit in quick_questions:
+                ans, cits = answer_question_offline(q, regs)
+                self.assertIn(expected_cit, cits, f"Missing expected citation for: {q}")
+                self.assertIn("Hướng dẫn xử lý nhanh", ans, f"Missing playbook quick guide for: {q}")
+                self.assertIn("Định khoản Nợ / Có", ans, f"Missing journal entry for: {q}")
+
+        # Tìm kiếm playbook chịu được dấu câu cuối chuỗi
+        self.assertTrue(len(search_playbooks("hóa đơn 5 triệu?")) >= 1)
+
+    def test_ics_uses_shifted_working_day_and_year_boundary_calendar(self):
+        kcn_events = generate_tax_calendar(
+            ref_date=date(2026, 4, 1),
+            revenue_tier="tren-50ty",
+            business_type="kcn-ha-tang",
+        )
+        ics_str = build_tax_calendar_ics(kcn_events, company_name="KCN Gilimex").decode("utf-8")
+        # 30/04/2026 -> 04/05/2026; 31/05/2026 (Chủ nhật) -> 01/06/2026
+        self.assertIn("DTSTART;VALUE=DATE:20260504", ics_str)
+        self.assertIn("DTSTART;VALUE=DATE:20260601", ics_str)
+        self.assertNotIn("DTSTART;VALUE=DATE:20260430", ics_str)
+        self.assertNotIn("DTSTART;VALUE=DATE:20260531", ics_str)
+
+        rep_kcn = generate_annual_company_reports(
+            2026,
+            {"regime": "tt99", "revenueTier": "tren-50ty", "businessType": "kcn-ha-tang"},
+        )
+        annual_ics = build_annual_reports_ics(rep_kcn, "KCN Gilimex").decode("utf-8")
+        self.assertIn("DTSTART;VALUE=DATE:20260504", annual_ics)
+        self.assertIn("DTSTART;VALUE=DATE:20260601", annual_ics)
+
+        # Biên năm mới: 31/12/2028 là Chủ nhật -> dời sang 02/01/2029 (vì 01/01/2029 là Tết Dương lịch)
+        boundary_events = generate_tax_calendar(ref_date=date(2029, 1, 1), revenue_tier="tren-50ty")
+        self.assertTrue(
+            any(e["date"] == date(2028, 12, 31) and e["effective_date"] == date(2029, 1, 2) for e in boundary_events)
+        )
+
+    def test_rss_sync_deduplicates_compound_codes_and_accent_variants(self):
+        existing = [
+            normalize_regulation(
+                {
+                    "id": "nq204gtgt",
+                    "code": "204/2025/QH15 & NĐ 174/2025",
+                    "title": "Nghị quyết 204 & Nghị định 174 giảm thuế GTGT 2%",
+                }
+            ),
+            normalize_regulation(
+                {
+                    "id": "nd70",
+                    "code": "70/2025/NĐ-CP",
+                    "title": "Nghị định 70 về hóa đơn điện tử",
+                }
+            ),
+        ]
+        mock_articles = [
+            {
+                "title": "Hướng dẫn giảm thuế GTGT theo Nghị định 174/2025/NĐ-CP",
+                "summary": "Áp dụng thuế suất 8% từ 01/07/2025.",
+                "link": "https://congbao.chinhphu.vn/dup1",
+                "published": "Thu, 04 Dec 2026 08:00:00 +0700",
+            },
+            {
+                "title": "Triển khai hóa đơn điện tử theo Nghị định 70/2025/ND-CP",
+                "summary": "Hóa đơn điện tử áp dụng từ 01/06/2025.",
+                "link": "https://congbao.chinhphu.vn/dup2",
+                "published": "Thu, 04 Dec 2026 08:00:00 +0700",
+            },
+            {
+                "title": "Ban hành Thông tư 999/2026/TT-BTC về thuế TNDN",
+                "summary": "Hướng dẫn quyết toán thuế TNDN áp dụng từ 01/01/2027.",
+                "link": "https://congbao.chinhphu.vn/new1",
+                "published": "Thu, 04 Dec 2026 08:00:00 +0700",
+            },
+        ]
+        with patch("services.auto_sync.fetch_rss_articles", return_value=(mock_articles, None)):
+            updated, added, errors = sync_all_feeds_into_regulations(
+                existing,
+                feeds=[{"name": "Mock Feed", "url": "https://example.com/rss"}],
+            )
+        self.assertEqual(errors, [])
+        self.assertEqual(added, 1)
+        self.assertEqual(len(updated), 3)
+        self.assertEqual(updated[0]["code"], "999/2026/TT-BTC")
 
 
 if __name__ == "__main__":
