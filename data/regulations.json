@@ -1725,7 +1725,7 @@
     "title": "Kiều bào có thể tra cứu tạm hoãn xuất cảnh bằng số hộ chiếu",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "08/12/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -1734,13 +1734,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Cục Thuế dự kiến bổ sung chức năng tra cứu bằng số hộ chiếu, giúp kiều bào kiểm tra việc tạm hoãn xuất cảnh khi không nhớ số chứng minh nhân dân hoặc căn cước.",
     "highlights": [
@@ -1777,13 +1775,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Nhiều năm nghỉ việc chăm con, quá trình đóng BHXH bị gián đoạn, nay đã 55 tuổi, tôi mới tích lũy được 12 năm đóng bảo hiểm.",
     "highlights": [
@@ -1811,7 +1807,7 @@
     "title": "Cục Thuế lý giải chuyện ra đến sân bay mới biết bị tạm hoãn xuất cảnh",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/09/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -1820,13 +1816,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Không ít người dân ra đến sân bay mới biết mình bị tạm hoãn xuất cảnh, thậm chí trước đó đã tra cứu thông tin trên website của cơ quan thuế. Cục Thuế cho biết đã xác định được nguyên nhân và triển khai các giải pháp khắc phục.",
     "highlights": [
@@ -1854,7 +1848,7 @@
     "title": "Hiến kế phát triển TP.HCM: Tự động cập nhật giấy phép, cấp thẻ xanh cho doanh nghiệp tuân thủ",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/09/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -1863,13 +1857,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Trực tiếp đồng hành cùng nhiều doanh nghiệp nhỏ và siêu nhỏ trong suốt hàng chục năm qua, tôi nhận thấy nếu cải cách chế độ đăng ký kinh doanh và quản lý thuế theo hướng thực chất sẽ tạo nền tảng vững chắc và đòn bẩy bứt phá cho TP.HCM.",
     "highlights": [
@@ -1897,7 +1889,7 @@
     "title": "Quản lý thuế từ xa để đường về quê hương thông suốt",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/09/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -1906,13 +1898,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Với người Việt xa xứ, mỗi chuyến trở về đều được chuẩn bị chu đáo với kỳ vọng trọn vẹn và thông suốt, bởi hầu như không ai cố tình để phát sinh những khoản nợ thuế ngoài ý muốn.",
     "highlights": [
@@ -1940,7 +1930,7 @@
     "title": "Kiều bào về ăn Tết, mở luồng xanh hỗ trợ gỡ tạm hoãn xuất cảnh",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/08/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -1949,13 +1939,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Trước lo lắng của kiều bào về nguy cơ bị tạm hoãn xuất cảnh do vướng nghĩa vụ thuế khi về nước đón Tết, Cục Thuế cam kết ưu tiên bố trí đầu mối thường trực hỗ trợ bà con tháo gỡ vướng mắc, kể cả trong những ngày Tết.",
     "highlights": [
@@ -1978,49 +1966,6 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-a0b4f1cdc9",
-    "code": "TIN-12082026-453",
-    "title": "Không còn chỗ cho suy nghĩ ‘bán online thì cơ quan thuế không biết’",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "12/08/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
-    "affectedTypes": [
-      "kcn-ha-tang",
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Đó là khẳng định của ông Đồng Minh Hồng, Trưởng Ban Chính sách, Hội Tư vấn và Đại lý Thuế TP.HCM (HTCAA) tại Tọa đàm “Kinh doanh thương mại điện tử - Nhận diện rủi ro và giải pháp tuân thủ về thuế”, do Tạp chí Kinh tế - Tài chính phối hợp với Thuế TP.HCM và HTCAA tổ chức hôm nay, 8-12.",
-    "highlights": [
-      "Đó là khẳng định của ông Đồng Minh Hồng, Trưởng Ban Chính sách, Hội Tư vấn và Đại lý Thuế TP.HCM (HTCAA) tại Tọa đàm “Kinh doanh thương mại điện tử - Nhận diện rủi ro và giải pháp tuân thủ về thuế”, do Tạp chí Kinh tế - Tài chính phối hợp với Thuế TP.HCM và HTCAA tổ chức hôm nay, 8-12."
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-a0b4f1cdc9-1",
-        "text": "Rà soát nội dung mới: Không còn chỗ cho suy nghĩ ‘bán online thì cơ quan thuế không biết’"
-      }
-    ],
-    "keywords": [
-      "tin-12082026-453",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://tuoitre.vn/khong-con-cho-cho-suy-nghi-ban-online-thi-co-quan-thue-khong-biet-100261208191309708.htm",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-73e1b95ba9",
     "code": "TIN-12082026-026",
     "title": "Tiểu thương TP.HCM được ‘cầm tay chỉ việc’ chuyển đổi số miễn phí",
@@ -2035,13 +1980,11 @@
       "kcn-ha-tang",
       "thuong-mai",
       "san-xuat",
-      "xnk",
-      "tmdt-hkd"
+      "xnk"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Trước quy định minh bạch doanh thu và xuất hóa đơn điện tử từ máy tính tiền, không ít tiểu thương lớn tuổi loay hoay vì quen ghi chép tay.",
     "highlights": [
@@ -2078,13 +2021,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Quy định mức đóng bảo hiểm xã hội bắt buộc vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp",
     "highlights": [
@@ -2121,13 +2062,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Thay thế Phụ lục II ban hành kèm theo Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng được sửa đổi, bổ sung bởi Nghị định số 359/2025/NĐ-CP và Nghị định số 144/2026/NĐ-CP",
     "highlights": [
@@ -2150,49 +2089,6 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-bb01947f49",
-    "code": "TIN-07122026-036",
-    "title": "Thương mại điện tử Việt Nam dự kiến vượt 37 tỷ USD năm nay",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "07/12/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Quy mô thị trường thương mại điện tử dự kiến tăng gần 21% năm nay, vượt 37 tỷ USD, theo Bộ Công Thương.",
-    "highlights": [
-      "Quy mô thị trường thương mại điện tử dự kiến tăng gần 21% năm nay, vượt 37 tỷ USD, theo Bộ Công Thương."
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-bb01947f49-1",
-        "text": "Rà soát nội dung mới: Thương mại điện tử Việt Nam dự kiến vượt 37 tỷ USD năm nay"
-      }
-    ],
-    "keywords": [
-      "tin-07122026-036",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://vnexpress.net/thuong-mai-dien-tu-viet-nam-du-kien-vuot-37-ty-usd-nam-nay-5153422.html",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-e49cfdcc28",
     "code": "TIN-07122026-471",
     "title": "VCCI: Doanh nghiệp làm đúng hướng dẫn vẫn bị truy thu thuế, chịu phạt",
@@ -2207,13 +2103,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Cùng một quy định nhưng mỗi địa phương hiểu một kiểu khiến nhiều doanh nghiệp dù làm đúng hướng dẫn thuế vẫn bị truy thu, xử phạt, theo ông Đậu Anh Tuấn.",
     "highlights": [
@@ -2236,55 +2130,12 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-534fa6e081",
-    "code": "TIN-12082026-378",
-    "title": "Hàng Việt bán sang Mỹ, châu Âu: Phải xây dựng mạng lưới phân phối chuyên nghiệp thay vì gửi từng bưu kiện",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "12/08/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Tại Diễn đàn cấp cao Thương mại điện tử xuyên biên giới và kết nối hệ sinh thái toàn cầu (GCBES 2026) diễn ra sáng 8-12 ở Đà Nẵng, nhiều chuyên gia đã chỉ ra những thay đổi trong cách thức hàng Việt qua Mỹ, châu Âu và các nước.",
-    "highlights": [
-      "Tại Diễn đàn cấp cao Thương mại điện tử xuyên biên giới và kết nối hệ sinh thái toàn cầu (GCBES 2026) diễn ra sáng 8-12 ở Đà Nẵng, nhiều chuyên gia đã chỉ ra những thay đổi trong cách thức hàng Việt qua Mỹ, châu Âu và các nước."
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-534fa6e081-1",
-        "text": "Rà soát nội dung mới: Hàng Việt bán sang Mỹ, châu Âu: Phải xây dựng mạng lưới phân phối chuyên nghiệp thay vì gửi từng bưu kiện"
-      }
-    ],
-    "keywords": [
-      "tin-12082026-378",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://tuoitre.vn/hang-viet-ban-sang-my-chau-au-phai-xay-dung-mang-luoi-phan-phoi-chuyen-nghiep-thay-vi-gui-tung-buu-kien-100261208105613055.htm",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-2ff06fd246",
     "code": "TIN-12072026-743",
     "title": "Bị tạm hoãn xuất cảnh, kiều bào liên hệ ngay cán bộ thuế ghi trong thông báo",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/07/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2293,13 +2144,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Nếu bị tạm hoãn xuất cảnh, bà con có thể liên hệ trực tiếp với cán bộ thuế có thông tin trong thông báo để được hỗ trợ.",
     "highlights": [
@@ -2327,7 +2176,7 @@
     "title": "Đừng để doanh nghiệp phải chờ hưởng ưu đãi thuế",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/07/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2336,13 +2185,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Chỉ còn chưa đầy một tháng nữa là bước sang năm 2027, VCCI kiến nghị sớm có hướng dẫn về tiêu chí hưởng ưu đãi thuế, tránh để doanh nghiệp lúng túng khi chính sách mới có hiệu lực từ đầu năm.",
     "highlights": [
@@ -2365,55 +2212,12 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-d892334d33",
-    "code": "TIN-12062026-385",
-    "title": "Thịt bò giả được bỏ sỉ cho doanh nghiệp, tuồn vào quán ăn ở TP.HCM",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "12/06/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Hơn 18 tấn thịt bò giả làm từ thịt heo nái, huyết heo và hóa chất được sản xuất rồi bán cho nhiều đầu mối tại TP.HCM. Từ các công ty, hộ kinh doanh, số thịt này tiếp tục được đưa đến những quán ăn và khách hàng như thế nào?",
-    "highlights": [
-      "Hơn 18 tấn thịt bò giả làm từ thịt heo nái, huyết heo và hóa chất được sản xuất rồi bán cho nhiều đầu mối tại TP.HCM. Từ các công ty, hộ kinh doanh, số thịt này tiếp tục được đưa đến những quán ăn và khách hàng như thế nào?"
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-d892334d33-1",
-        "text": "Rà soát nội dung mới: Thịt bò giả được bỏ sỉ cho doanh nghiệp, tuồn vào quán ăn ở TP.HCM"
-      }
-    ],
-    "keywords": [
-      "tin-12062026-385",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://tuoitre.vn/thit-bo-gia-duoc-bo-si-cho-doanh-nghiep-tuon-vao-quan-an-o-tphcm-100261205132548614.htm",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-569404332d",
     "code": "TIN-01122026-315",
     "title": "Hợp nhất Nghị định Quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "01/12/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2422,13 +2226,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Hợp nhất Nghị định Quy định chi tiết một số điều của Luật Phòng, chống rửa tiền",
     "highlights": [
@@ -2451,55 +2253,12 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-1f11462a44",
-    "code": "TIN-20112026-455",
-    "title": "Quy định về quản lý hải quan đối với hàng hóa xuất khẩu, nhập khẩu qua nền tảng thương mại điện tử",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "20/11/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ Công báo Chính phủ — Văn bản mới ban hành",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Quy định về quản lý hải quan đối với hàng hóa xuất khẩu, nhập khẩu qua nền tảng thương mại điện tử",
-    "highlights": [
-      "Quy định về quản lý hải quan đối với hàng hóa xuất khẩu, nhập khẩu qua nền tảng thương mại điện tử"
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-1f11462a44-1",
-        "text": "Rà soát nội dung mới: Quy định về quản lý hải quan đối với hàng hóa xuất khẩu, nhập khẩu qua nền tảng thương mại điện tử"
-      }
-    ],
-    "keywords": [
-      "tin-20112026-455",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-417-2026-nd-cp-471980.htm",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-aaf2db0cec",
     "code": "38/2025/TT-NHNN",
     "title": "Về việc tiếp tục có hiệu lực của Thông tư số 38/2025/TT-NHNN ban hành Quy chế kiểm soát nội bộ, kiểm toán nội bộ Ngân hàng Nhà nước Việt Nam",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/11/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Cao",
@@ -2508,13 +2267,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Về việc tiếp tục có hiệu lực của Thông tư số 38/2025/TT-NHNN ban hành Quy chế kiểm soát nội bộ, kiểm toán nội bộ Ngân hàng Nhà nước Việt Nam",
     "highlights": [
@@ -2542,7 +2299,7 @@
     "title": "Cục Thuế: Sẽ ưu tiên hỗ trợ kiều bào xử lý vướng mắc về thuế",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "04/12/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2551,13 +2308,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Cục Thuế cho biết sẽ ưu tiên bố trí nhân lực hỗ trợ người Việt Nam định cư ở nước ngoài nộp thuế, xử lý vướng mắc về mã số thuế để tránh gián đoạn chuyến bay.",
     "highlights": [
@@ -2580,55 +2335,12 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-a2b8c25c42",
-    "code": "TIN-04122026-524",
-    "title": "Các nền tảng số bị giục mở quyền chọn đơn vị giao hàng cho người dùng",
-    "issuer": "Cổng TTĐT Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "04/12/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ VnExpress — Kinh doanh & Thuế",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Cục Thương mại điện tử yêu cầu nền tảng số từ 1/1/2027 thực hiện nghiêm việc mở quyền chọn đơn vị giao hàng cho người dùng.",
-    "highlights": [
-      "Cục Thương mại điện tử yêu cầu nền tảng số từ 1/1/2027 thực hiện nghiêm việc mở quyền chọn đơn vị giao hàng cho người dùng."
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-a2b8c25c42-1",
-        "text": "Rà soát nội dung mới: Các nền tảng số bị giục mở quyền chọn đơn vị giao hàng cho người dùng"
-      }
-    ],
-    "keywords": [
-      "tin-04122026-524",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://vnexpress.net/cac-nen-tang-so-bi-giuc-mo-quyen-chon-don-vi-giao-hang-cho-nguoi-dung-5152112.html",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-dfcdade75f",
     "code": "TIN-12062026-831",
     "title": "Đất bỏ hoang áp mức thuế 0,2%: Đề xuất tính thuế từ thời điểm UBND xác định diện tích thực tế bỏ hoang",
     "issuer": "Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/06/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2637,13 +2349,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Từ ngày 1-7-2027, đất bỏ hoang áp dụng mức thuế suất 0,2% và không áp dụng hạn mức. Bộ Tài chính đề xuất tính thuế trên diện tích thực tế bỏ hoang kể từ thời điểm UBND cấp có thẩm quyền xác định là đất bỏ hoang.",
     "highlights": [
@@ -2666,55 +2376,12 @@
     "isAutoSynced": true
   },
   {
-    "id": "doc-d2967def93",
-    "code": "TIN-12062026-097",
-    "title": "Đề xuất chỉ miễn thuế nhập khẩu cho đơn hàng trị giá tối đa 100.000 đồng",
-    "issuer": "Bộ Tài chính",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "12/06/2026",
-    "effectiveDate": "Đang cập nhật",
-    "impactLevel": "Trung bình",
-    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "tmdt-hkd",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133",
-      "hkd"
-    ],
-    "summary": "Trước lo ngại hàng ngoại giá rẻ được hưởng ưu đãi thuế, gây bất lợi cho người kinh doanh trong nước, Bộ Tài chính đề xuất giảm trị giá hàng mua qua sàn thương mại điện tử được miễn thuế nhập khẩu từ 1 triệu đồng xuống 100.000 đồng.",
-    "highlights": [
-      "Trước lo ngại hàng ngoại giá rẻ được hưởng ưu đãi thuế, gây bất lợi cho người kinh doanh trong nước, Bộ Tài chính đề xuất giảm trị giá hàng mua qua sàn thương mại điện tử được miễn thuế nhập khẩu từ 1 triệu đồng xuống 100.000 đồng."
-    ],
-    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
-    "diffs": [],
-    "checklist": [
-      {
-        "id": "doc-d2967def93-1",
-        "text": "Rà soát nội dung mới: Đề xuất chỉ miễn thuế nhập khẩu cho đơn hàng trị giá tối đa 100.000 đồng"
-      }
-    ],
-    "keywords": [
-      "tin-12062026-097",
-      "tmdt-nha-thau",
-      "cap nhat tu dong"
-    ],
-    "sourceUrl": "https://tuoitre.vn/de-xuat-chi-mien-thue-nhap-khau-cho-don-hang-tri-gia-toi-da-100000-dong-100261206174354028.htm",
-    "isAutoSynced": true
-  },
-  {
     "id": "doc-2287406be9",
     "code": "TIN-12052026-340",
     "title": "Hủy bỏ tạm hoãn xuất cảnh với cụ bà 82 tuổi ở Khánh Hòa",
     "issuer": "Cổng TTĐT Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "12/05/2026",
     "effectiveDate": "Đang cập nhật",
     "impactLevel": "Trung bình",
@@ -2723,13 +2390,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Thuế cơ sở 2 Khánh Hòa đã hoàn tất thủ tục liên quan, ban hành thông báo hủy bỏ tạm hoãn xuất cảnh đối với cụ Nguyễn Thị Thanh Vân (82 tuổi, trú phường Nam Nha Trang).",
     "highlights": [
@@ -2766,13 +2431,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "PNJ chuyển sang thu mua kim cương theo giá thị trường thay vì tỉ lệ cố định trên hóa đơn. Sự thay đổi này khiến người mua cần quan tâm hơn đến cách định giá và điều kiện bán lại kim cương.",
     "highlights": [
@@ -2800,7 +2463,7 @@
     "title": "Luật Đất đai 2024 và Nghị định 103/2024/NĐ-CP về tiền sử dụng đất, tiền thuê đất KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "30/07/2024",
     "effectiveDate": "01/08/2024",
     "impactLevel": "Rất cao",
@@ -2848,7 +2511,7 @@
     "title": "Nghị định 35/2022/NĐ-CP quy định về quản lý Khu công nghiệp và Khu kinh tế",
     "issuer": "Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "28/05/2022",
     "effectiveDate": "15/07/2022",
     "impactLevel": "Rất cao",
@@ -2895,7 +2558,7 @@
     "title": "Luật Đầu tư 2020 và Nghị định 29/2021/NĐ-CP về giám sát, đánh giá đầu tư dự án KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "26/03/2021",
     "effectiveDate": "26/03/2021",
     "impactLevel": "Rất cao",
@@ -2942,7 +2605,7 @@
     "title": "Luật Bảo vệ Môi trường 2020 và Nghị định 08/2022 (sửa bởi NĐ 05/2025) đối với KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "17/11/2020",
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
@@ -2992,7 +2655,7 @@
     "title": "Luật Thuế Sử dụng đất phi nông nghiệp & Thông tư 153/2011/TT-BTC (đất sản xuất kinh doanh KCN)",
     "issuer": "Quốc hội / Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "17/06/2010",
     "effectiveDate": "01/01/2012",
     "impactLevel": "Cao",
@@ -3201,51 +2864,6 @@
     ]
   },
   {
-    "id": "tt88",
-    "code": "88/2021/TT-BTC",
-    "title": "Thông tư 88/2021/TT-BTC hướng dẫn Chế độ kế toán cho hộ kinh doanh, cá nhân kinh doanh",
-    "issuer": "Bộ Tài chính",
-    "category": "ke-toan",
-    "categoryLabel": "Chế độ kế toán",
-    "issueDate": "11/10/2021",
-    "effectiveDate": "01/01/2022",
-    "impactLevel": "Cao",
-    "replaces": "Quy định cũ về sổ sách hộ kinh doanh",
-    "affectedTypes": [
-      "tmdt-hkd"
-    ],
-    "affectedRegimes": [
-      "hkd"
-    ],
-    "summary": "Quy định hệ thống 7 mẫu sổ kế toán đơn giản (S1-HKD đến S7-HKD) dành riêng cho hộ kinh doanh, cá nhân kinh doanh nộp thuế theo phương pháp kê khai.",
-    "highlights": [
-      "Quy định 7 mẫu sổ kế toán: S1-HKD (Doanh thu), S2-HKD (Vật liệu/Hàng hóa), S3-HKD (Chi phí), S4-HKD (Nghĩa vụ thuế), S5-HKD (Tiền lương), S6-HKD (Quỹ tiền mặt), S7-HKD (Tiền gửi ngân hàng).",
-      "Hộ kinh doanh nộp thuế kê khai không bắt buộc lập Báo cáo tài chính như doanh nghiệp nhưng phải lưu trữ đầy đủ chứng từ, hóa đơn và sổ sách theo quy định."
-    ],
-    "accountingTip": "Kết hợp theo dõi sổ S1-HKD cùng quy định HĐĐT máy tính tiền (doanh thu >= 1 tỷ/năm) theo TT 32/2025/TT-BTC và khấu trừ thuế qua sàn theo NĐ 117/2025/NĐ-CP.",
-    "diffs": [
-      {
-        "topic": "Hệ thống sổ kế toán hộ kinh doanh",
-        "citation": "TT 88/2021/TT-BTC",
-        "oldRule": "Hộ kinh doanh chủ yếu nộp thuế khoán, thiếu chuẩn mực thống nhất về bộ sổ kế toán.",
-        "newRule": "Chuẩn hóa 7 mẫu sổ S1-HKD đến S7-HKD phục vụ hộ kinh doanh nộp thuế theo phương pháp kê khai."
-      }
-    ],
-    "checklist": [
-      {
-        "id": "tt88-1",
-        "text": "Thiết lập đủ 7 mẫu sổ S1-HKD đến S7-HKD nếu HKD nộp thuế theo phương pháp kê khai"
-      }
-    ],
-    "keywords": [
-      "tt88",
-      "88/2021",
-      "hộ kinh doanh",
-      "s1-hkd",
-      "sổ kế toán"
-    ]
-  },
-  {
     "id": "tt32",
     "code": "32/2025/TT-BTC",
     "title": "Thông tư 32/2025/TT-BTC hướng dẫn về hóa đơn, chứng từ",
@@ -3260,13 +2878,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Thay thế Thông tư 78/2021/TT-BTC, hướng dẫn Nghị định 70/2025/NĐ-CP. Bổ sung ký hiệu mẫu số hóa đơn 7, 8, 9, mở rộng ủy nhiệm lập HĐĐT cho sàn TMĐT và bắt buộc HĐĐT máy tính tiền với HKD doanh thu từ 1 tỷ/năm.",
     "highlights": [
@@ -3325,13 +2941,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Sửa đổi, bổ sung 40/61 điều của Nghị định 123/2020/NĐ-CP về đối tượng áp dụng HĐĐT, thời điểm lập hóa đơn hoạt động đặc thù, trường thông tin bắt buộc và xử lý hóa đơn sai sót.",
     "highlights": [
@@ -3543,7 +3157,7 @@
     "title": "Luật số 56/2024/QH15 sửa đổi 9 Luật (Quản lý thuế, Kế toán, Kiểm toán, Thuế TNCN...)",
     "issuer": "Quốc hội",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "29/11/2024",
     "effectiveDate": "01/01/2025",
     "impactLevel": "Rất cao",
@@ -3552,13 +3166,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Sửa đổi đồng loạt 9 đạo luật tài chính cốt lõi: bỏ một số nội dung bắt buộc trên chứng từ kế toán, quy định trách nhiệm sàn TMĐT khai nộp thuế thay, sửa cách tính thời gian tiền chậm nộp và hồ sơ khai bổ sung.",
     "highlights": [
@@ -3597,7 +3209,7 @@
     "title": "Thông tư 86/2024/TT-BTC quy định về đăng ký thuế",
     "issuer": "Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "23/12/2024",
     "effectiveDate": "06/02/2025",
     "impactLevel": "Cao",
@@ -3606,13 +3218,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Thay thế Thông tư 105/2020/TT-BTC. Chuyển sang sử dụng số định danh cá nhân (12 số trên CCCD) thay cho mã số thuế cá nhân từ ngày 01/07/2025.",
     "highlights": [
@@ -3651,7 +3261,7 @@
     "title": "Thông tư 80/2021/TT-BTC hướng dẫn Luật Quản lý thuế và Nghị định 126/2020",
     "issuer": "Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "29/09/2021",
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
@@ -3711,13 +3321,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Khung mức phạt tiền đối với hành vi chậm nộp tờ khai thuế (lên tới 25 triệu đồng), khai sai dẫn đến thiếu thuế (phạt 20%), trốn thuế (1–3 lần số thuế) và xuất hóa đơn sai thời điểm.",
     "highlights": [
@@ -3751,63 +3359,12 @@
     ]
   },
   {
-    "id": "nd117",
-    "code": "117/2025/NĐ-CP",
-    "title": "Nghị định 117/2025/NĐ-CP quản lý thuế đối với kinh doanh trên nền tảng thương mại điện tử",
-    "issuer": "Chính phủ",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "09/06/2025",
-    "effectiveDate": "01/07/2025",
-    "impactLevel": "Rất cao",
-    "replaces": "Quy định mới triển khai Luật 56/2024/QH15",
-    "affectedTypes": [
-      "tmdt-hkd",
-      "thuong-mai"
-    ],
-    "affectedRegimes": [
-      "hkd",
-      "tt133",
-      "tt99"
-    ],
-    "summary": "Quy định tổ chức quản lý sàn thương mại điện tử (trong và ngoài nước) có chức năng thanh toán thực hiện khấu trừ và nộp thuế GTGT, thuế TNCN thay cho hộ, cá nhân kinh doanh trên sàn từ 01/07/2025.",
-    "highlights": [
-      "Điều 4: Tổ chức quản lý nền tảng TMĐT có chức năng thanh toán khấu trừ, nộp thay thuế GTGT cho từng giao dịch phát sinh doanh thu trong nước của hộ/cá nhân.",
-      "Khấu trừ, nộp thay thuế TNCN đối với cá nhân cư trú cho cả giao dịch phát sinh trong và ngoài nước trên nền tảng TMĐT.",
-      "Quy định rõ hồ sơ, thủ tục khai thuế, nộp thuế và hoàn thuế đối với hộ, cá nhân kinh doanh trên sàn TMĐT."
-    ],
-    "accountingTip": "Hộ/cá nhân bán hàng trên Shopee, Lazada, TikTok Shop cần đối chiếu bảng kê số thuế sàn đã khấu trừ nộp thay hàng tháng để tránh kê khai trùng nghĩa vụ thuế.",
-    "diffs": [
-      {
-        "topic": "Chủ thể kê khai, nộp thuế bán hàng trên sàn TMĐT",
-        "citation": "Điều 4 NĐ 117/2025/NĐ-CP",
-        "oldRule": "Hộ, cá nhân kinh doanh trên sàn tự kê khai, nộp thuế hoặc sàn chỉ cung cấp thông tin định kỳ.",
-        "newRule": "Từ 01/07/2025, sàn TMĐT có chức năng thanh toán trực tiếp khấu trừ và nộp thuế GTGT, TNCN thay cho hộ, cá nhân theo từng giao dịch."
-      }
-    ],
-    "checklist": [
-      {
-        "id": "nd117-1",
-        "text": "Đối chiếu chứng từ khấu trừ thuế từ sàn TMĐT hàng tháng để hạch toán và tránh nộp trùng"
-      }
-    ],
-    "keywords": [
-      "nd117",
-      "117/2025",
-      "thương mại điện tử",
-      "sàn tmđt",
-      "khấu trừ thay",
-      "shopee",
-      "tiktok"
-    ]
-  },
-  {
     "id": "tt103",
     "code": "103/2014/TT-BTC",
     "title": "Thông tư 103/2014/TT-BTC hướng dẫn nghĩa vụ thuế áp dụng đối với tổ chức, cá nhân nước ngoài (Thuế nhà thầu)",
     "issuer": "Bộ Tài chính",
     "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
+    "categoryLabel": "Thuế Nhà thầu nước ngoài",
     "issueDate": "06/08/2014",
     "effectiveDate": "01/10/2014",
     "impactLevel": "Cao",
@@ -3922,13 +3479,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Hiệu lực từ 01/07/2025 với nhiều thay đổi trực tiếp đến kế toán tiền lương: mở rộng đối tượng đóng BHXH bắt buộc (gồm người quản lý DN không hưởng lương, chủ hộ KD), nới thời hạn đóng thêm 1 tháng, bỏ nghĩa vụ niêm yết định kỳ và rút ngắn cấp sổ BHXH còn 5 ngày làm việc.",
     "highlights": [
@@ -3989,13 +3544,11 @@
       "thuong-mai",
       "san-xuat",
       "xnk",
-      "tmdt-hkd",
       "kcn-ha-tang"
     ],
     "affectedRegimes": [
       "tt99",
-      "tt133",
-      "hkd"
+      "tt133"
     ],
     "summary": "Miễn thuế TNDN trong 3 năm đầu cho doanh nghiệp nhỏ và vừa kể từ ngày cấp giấy chứng nhận ĐKDN lần đầu; chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh từ ngày 01/01/2026.",
     "highlights": [
@@ -4342,7 +3895,7 @@
     "title": "Nghị định 126/2020/NĐ-CP (sửa bởi NĐ 91/2022) hướng dẫn Luật Quản lý thuế 38/2019",
     "issuer": "Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "19/10/2020",
     "effectiveDate": "05/12/2020",
     "impactLevel": "Rất cao",
@@ -4442,54 +3995,6 @@
       "phuc loi",
       "trang phuc",
       "b4"
-    ]
-  },
-  {
-    "id": "tt40",
-    "code": "40/2021/TT-BTC",
-    "title": "Thông tư 40/2021/TT-BTC hướng dẫn thuế GTGT, TNCN và quản lý thuế đối với Hộ kinh doanh",
-    "issuer": "Bộ Tài chính",
-    "category": "tmdt-nha-thau",
-    "categoryLabel": "TMĐT & Nhà thầu",
-    "issueDate": "01/06/2021",
-    "effectiveDate": "01/08/2021",
-    "impactLevel": "Cao",
-    "replaces": "Thông tư 92/2015/TT-BTC (phần thuế hộ kinh doanh)",
-    "affectedTypes": [
-      "tmdt-hkd"
-    ],
-    "affectedRegimes": [
-      "hkd"
-    ],
-    "summary": "Ban hành Phụ lục I biểu tỷ lệ % tính thuế GTGT và TNCN theo từng nhóm ngành nghề (phân phối hàng hóa 1% + 0,5%; dịch vụ 5% + 2%; sản xuất/vận tải/ăn uống 3% + 1,5%) và mẫu tờ khai 01/CNKD.",
-    "highlights": [
-      "Phụ lục I: Quy định rõ 4 nhóm ngành nghề tính thuế trực tiếp trên doanh thu cho hộ kinh doanh và cá nhân kinh doanh.",
-      "Ban hành mẫu tờ khai 01/CNKD và phụ lục bảng kê hoạt động kinh doanh 01-2/BK-HĐKD cho hộ nộp thuế theo phương pháp kê khai.",
-      "Cần đọc kết hợp với Luật 48/2024 (nâng ngưỡng miễn thuế lên 200 triệu/năm từ 2026), NQ 198/2025 (bỏ thuế khoán) và NĐ 117/2025 (sàn TMĐT khấu trừ thay)."
-    ],
-    "accountingTip": "Phân tách rõ doanh thu theo từng nhóm ngành nghề (bán hàng 1,5% khác với dịch vụ 7%) để tránh bị cơ quan thuế ấn định theo tỷ lệ cao nhất.",
-    "diffs": [
-      {
-        "topic": "Ngưỡng miễn thuế & Phương pháp tính thuế HKD",
-        "citation": "TT 40/2021, Luật 48/2024 & NQ 198/2025",
-        "oldRule": "Ngưỡng doanh thu không phải nộp thuế là 100 triệu đồng/năm; phổ biến hình thức thuế khoán.",
-        "newRule": "Từ 01/01/2026 nâng ngưỡng lên 200 triệu đồng/năm và bãi bỏ hoàn toàn thuế khoán."
-      }
-    ],
-    "checklist": [
-      {
-        "id": "tt40-1",
-        "text": "Đối chiếu đúng tỷ lệ % GTGT + TNCN theo Phụ lục I TT 40/2021 cho từng ngành nghề của Hộ kinh doanh"
-      }
-    ],
-    "keywords": [
-      "40/2021",
-      "ho kinh doanh",
-      "01/cnkd",
-      "ty le thue",
-      "1.5%",
-      "4.5%",
-      "7%"
     ]
   },
   {
@@ -4650,7 +4155,7 @@
     "title": "Luật Doanh nghiệp 2020 (quy định về vốn điều lệ, giao dịch liên quan & phân phối lợi nhuận)",
     "issuer": "Quốc hội",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế",
+    "categoryLabel": "Quản lý thuế & Đất đai",
     "issueDate": "17/06/2020",
     "effectiveDate": "01/01/2021",
     "impactLevel": "Cao",

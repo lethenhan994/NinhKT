@@ -11,15 +11,15 @@ CATEGORY_LABELS = {
     "thue-gtgt": "Thuế GTGT",
     "thue-tndn": "Thuế TNDN",
     "thue-tncn": "Thuế TNCN",
-    "quan-ly-thue": "Quản lý thuế",
+    "quan-ly-thue": "Quản lý thuế & Đất đai",
     "xu-phat": "Xử phạt thuế & HĐ",
-    "tmdt-nha-thau": "TMĐT & Nhà thầu",
+    "tmdt-nha-thau": "Thuế Nhà thầu nước ngoài",
     "lao-dong-bhxh": "Lao động & BHXH",
 }
 
 DEFAULT_PROFILE = {
     "id": "co-gilimex-bn",
-    "companyName": "Công ty TNHH KCN Gilimex Bắc Ninh",
+    "companyName": "Công ty TNHH Khu công nghiệp Gilimex Bắc Ninh",
     "businessType": "kcn-ha-tang",
     "revenueTier": "tren-50ty",
     "regime": "tt99",
@@ -160,7 +160,9 @@ class AppStorage:
                 else:
                     # Tự động bổ sung các văn bản mới từ regulations.json (VD từ GitHub Actions) mà không ghi đè dữ liệu đang có
                     existing_rows = conn.execute("SELECT payload FROM regulations ORDER BY position ASC").fetchall()
-                    existing = [json.loads(r["payload"]) for r in existing_rows]
+                    deprecated_ids = {"tt88", "nd117", "tt40"}
+                    existing = [json.loads(r["payload"]) for r in existing_rows if json.loads(r["payload"]).get("id") not in deprecated_ids]
+                    removed_deprecated = len(existing) != len(existing_rows)
                     existing_ids = {r["id"] for r in existing}
                     existing_codes = {str(r.get("code", "")).strip().lower() for r in existing}
                     existing_urls = {
@@ -183,7 +185,7 @@ class AppStorage:
                         existing_codes.add(norm["code"].strip().lower())
                         if url_low:
                             existing_urls.add(url_low)
-                    if additions:
+                    if additions or removed_deprecated:
                         self._replace_all_regulations_conn(conn, additions + existing)
 
     def _replace_all_regulations_conn(self, conn: sqlite3.Connection, regs: list[dict[str, Any]]) -> None:
@@ -261,11 +263,23 @@ class AppStorage:
     def load_companies(self) -> list[dict[str, Any]]:
         companies = self.load_state("companies", None)
         if isinstance(companies, list) and companies:
-            # Đảm bảo Công ty TNHH KCN Gilimex Bắc Ninh luôn có mặt ở đầu danh sách
-            if not any(c.get("id") == DEFAULT_PROFILE["id"] for c in companies):
-                companies = [dict(DEFAULT_PROFILE)] + companies
-                self.save_state("companies", companies)
-            return companies
+            changed = False
+            # Loại bỏ hồ sơ HKD/TMĐT cũ nếu còn trong SQLite và chuẩn hóa tên đầy đủ cho Gilimex Bắc Ninh
+            cleaned = []
+            for c in companies:
+                if c.get("businessType") == "tmdt-hkd" or c.get("regime") == "hkd":
+                    changed = True
+                    continue
+                if c.get("id") == DEFAULT_PROFILE["id"] and c.get("companyName") != DEFAULT_PROFILE["companyName"]:
+                    c = {**c, "companyName": DEFAULT_PROFILE["companyName"]}
+                    changed = True
+                cleaned.append(c)
+            if not any(c.get("id") == DEFAULT_PROFILE["id"] for c in cleaned):
+                cleaned = [dict(DEFAULT_PROFILE)] + cleaned
+                changed = True
+            if changed:
+                self.save_state("companies", cleaned)
+            return cleaned
         self.save_state("companies", DEFAULT_COMPANIES)
         return [dict(c) for c in DEFAULT_COMPANIES]
 

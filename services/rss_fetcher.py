@@ -37,8 +37,9 @@ ACCOUNTING_FILTER_KEYWORDS = [
     "gtgt",
     "tndn",
     "tncn",
-    "hộ kinh doanh",
-    "thương mại điện tử",
+    "khu công nghiệp",
+    "tiền thuê đất",
+    "đất đai",
     "lương tối thiểu",
     "giao dịch liên kết",
 ]

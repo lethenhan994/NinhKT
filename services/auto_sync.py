@@ -19,25 +19,27 @@ CATEGORY_RULES: list[tuple[str, list[str]]] = [
     ("thue-gtgt", ["gtgt", "gia tri gia tang", "vat", "hoan thue gtgt", "khau tru thue"]),
     ("thue-tndn", ["tndn", "thu nhap doanh nghiep", "giao dich lien ket", "lai vay", "ebitda"]),
     ("thue-tncn", ["tncn", "thu nhap ca nhan", "giam tru gia canh", "nguoi phu thuoc"]),
-    ("tmdt-nha-thau", ["thuong mai dien tu", "san tmdt", "nha thau", "nen tang so", "ho kinh doanh"]),
+    ("tmdt-nha-thau", ["nha thau", "thue nha thau", "fct", "01/ntnn"]),
     ("lao-dong-bhxh", ["bhxh", "bao hiem xa hoi", "luong toi thieu", "tien luong", "lao dong", "bhyt"]),
     ("xu-phat", ["xu phat", "vi pham hanh chinh", "cham nop", "tron thue"]),
-    ("quan-ly-thue", ["quan ly thue", "dang ky thue", "ma so thue", "to khai", "cuc thue", "bo tai chinh"]),
+    ("quan-ly-thue", ["quan ly thue", "dang ky thue", "ma so thue", "to khai", "cuc thue", "bo tai chinh", "khu cong nghiep", "tien thue dat", "dat dai", "moi truong"]),
 ]
 
 
-# Loại trừ tin vụ án hình sự / giải trí / không phải văn bản chính sách
+# Loại trừ tin vụ án hình sự / giải trí / TMĐT nhỏ lẻ không thuộc mảng KCN
 NOISE_KEYWORDS = [
     "khoi to", "truy to", "bat giam", "bi can", "bi cao", "an tu",
     "ngay cua pho", "hoa hau", "ca si", "shark", "bong da",
+    "shopee", "tiktok shop", "lazada", "ho kinh doanh", "thuong mai dien tu",
 ]
 
 STRICT_POLICY_KEYWORDS = [
     "thue", "ke toan", "hoa don", "bhxh", "bao hiem xa hoi",
-    "gtgt", "tndn", "tncn", "ho kinh doanh", "luong toi thieu",
+    "gtgt", "tndn", "tncn", "luong toi thieu",
     "giao dich lien ket", "bo tai chinh", "cuc thue", "tien luong",
-    "hai quan", "xuat nhap khau", "kiem soat noi bo", "thuong mai dien tu",
-    "bao cao tai chinh", "phi, le phi", "le phi", "ngan sach", "rua tien",
+    "hai quan", "xuat nhap khau", "kiem soat noi bo",
+    "bao cao tai chinh", "phi, le phi", "le phi", "ngan sach",
+    "khu cong nghiep", "tien thue dat", "dat dai", "moi truong",
 ]
 
 

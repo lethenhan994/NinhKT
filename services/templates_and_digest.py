@@ -47,11 +47,11 @@ DOCUMENT_LINEAGES: list[dict[str, Any]] = [
         ],
     },
     {
-        "domain": "Quản lý thuế & Thương mại điện tử",
+        "domain": "Quản lý thuế & Đăng ký thuế",
         "chain": [
             {"level": "Luật sửa đổi", "code": "56/2024/QH15", "note": "Sửa đổi Luật Quản lý thuế 38/2019 và 8 luật tài chính"},
-            {"level": "Thông tư đăng ký thuế", "code": "86/2024/TT-BTC", "note": "Dùng số định danh cá nhân 12 số thay MST từ 01/07/2025"},
-            {"level": "Nghị định TMĐT", "code": "117/2025/NĐ-CP", "note": "Sàn TMĐT có chức năng thanh toán khấu trừ nộp thuế thay từ 01/07/2025"},
+            {"level": "Hướng dẫn QLT", "code": "80/2021/TT-BTC", "note": "Hệ thống mẫu biểu tờ khai thuế, phân bổ thuế khác tỉnh & hoàn thuế"},
+            {"level": "Đăng ký thuế", "code": "86/2024/TT-BTC", "note": "Dùng số định danh cá nhân 12 số thay MST cá nhân từ 01/07/2025"},
         ],
     },
     {

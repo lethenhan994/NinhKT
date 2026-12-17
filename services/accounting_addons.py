@@ -63,12 +63,12 @@ COMPLIANCE_QUESTIONS: list[dict[str, Any]] = [
         "action": "Rà soát quan hệ liên kết và lập tờ khai phụ lục GDLK kèm kiểm tra trần 30% EBITDA.",
     },
     {
-        "id": "q_tmdt",
-        "question": "Đơn vị / Hộ kinh doanh có bán hàng trên sàn TMĐT (Shopee, TikTok, Lazada) nhưng chưa đối chiếu chứng từ thuế sàn đã khấu trừ nộp thay?",
-        "weight": 9,
-        "law": "Điều 4 NĐ 117/2025/NĐ-CP",
-        "risk": "Kê khai thiếu doanh thu hoặc nộp trùng nghĩa vụ thuế GTGT, TNCN đã bị sàn khấu trừ.",
-        "action": "Đối chiếu bảng kê khấu trừ thuế của sàn TMĐT hàng tháng theo NĐ 117/2025.",
+        "id": "q_kcn_3387",
+        "question": "Doanh nghiệp KCN có khoản tiền cho thuê lại đất nhận trước nhiều năm nhưng chưa tách sổ chi tiết phân bổ TK 3387 (TT 99/2025) & đối chiếu hồ sơ khấu trừ GPMB / tiền thuê đất (NĐ 103/2024)?",
+        "weight": 10,
+        "law": "TT 99/2025/TT-BTC & NĐ 103/2024/NĐ-CP",
+        "risk": "Sai lệch doanh thu, lợi nhuận hợp nhất (GIL), phát sinh chênh lệch thuế TNDN hoãn lại (TK 243) hoặc chậm khấu trừ tiền bồi thường GPMB vào tiền thuê đất.",
+        "action": "Thiết lập sổ chi tiết phân bổ TK 3387 theo từng lô đất thuê lại & đối chiếu hồ sơ khấu trừ GPMB (NĐ 103/2024).",
     },
     {
         "id": "q_pit10",

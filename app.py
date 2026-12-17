@@ -634,7 +634,6 @@ BUSINESS_TYPE_LABELS = {
     "thuong-mai": "Thương mại & Dịch vụ",
     "san-xuat": "Sản xuất & Chế biến",
     "xnk": "Xuất nhập khẩu",
-    "tmdt-hkd": "TMĐT / Hộ kinh doanh",
 }
 
 REVENUE_LABELS = {
@@ -652,7 +651,6 @@ REVENUE_DEFAULTS_BILLION = {
 REGIME_LABELS = {
     "tt99": "Thông tư 99/2025/TT-BTC",
     "tt133": "Thông tư 133/2016/TT-BTC",
-    "hkd": "Hộ kinh doanh (TT 88)",
 }
 
 
@@ -1729,7 +1727,7 @@ elif nav_page == "Công cụ & Quét hóa đơn":
         "Kiểm tra tự động bảng kê hóa đơn mua vào theo NĐ 181/2025 và ước tính nhanh TNDN, GTGT, Nhà thầu, TNCN, EBITDA và Tiền chậm nộp.",
     )
 
-    t_audit, t_land, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_hkd, t_vatrate = st.tabs(
+    t_audit, t_land, t_cit, t_vat, t_fct, t_pit, t_ebitda, t_pen, t_vatrate = st.tabs(
         [
             "Quét hóa đơn",
             "Thuế đất & Thuê đất KCN",
@@ -1739,7 +1737,6 @@ elif nav_page == "Công cụ & Quét hóa đơn":
             "TNCN & BHXH",
             "EBITDA",
             "Chậm nộp",
-            "HKD & Sàn TMĐT",
             "Thuế suất & Hoàn GTGT",
         ]
     )
@@ -1997,32 +1994,6 @@ elif nav_page == "Công cụ & Quét hóa đơn":
                   <div class="gil-term-big">{pn['late_interest_million']:,.3f} triệu đồng</div>
                   <div class="gil-term-row"><span>Số ngày chậm nộp</span><strong>{int(d_late)} ngày</strong></div>
                   <div class="gil-term-foot"><strong>Khung phạt chậm nộp tờ khai:</strong> {esc(pn['penalty_range'])}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-    with t_hkd:
-        l_col, r_col = st.columns([1.1, 1.1], gap="large")
-        with l_col:
-            h_plat = st.number_input("Doanh thu bán qua sàn TMĐT/năm (triệu đồng)", min_value=0.0, value=750.0, step=50.0)
-            h_off = st.number_input("Doanh thu bán ngoài sàn / cửa hàng (triệu đồng)", min_value=0.0, value=350.0, step=50.0)
-            h_ind = st.selectbox("Nhóm ngành nghề kinh doanh", list(HKD_INDUSTRY_RATES.keys()))
-            h_wh = st.checkbox("Sàn TMĐT có chức năng thanh toán (đã khấu trừ nộp thuế thay theo NĐ 117/2025)", value=True)
-        with r_col:
-            hr = calc_hkd_ecommerce_tax(h_plat, h_off, h_ind, platform_withheld=h_wh)
-            pos_txt = "BẮT BUỘC dùng HĐĐT khởi tạo từ máy tính tiền (doanh thu ≥ 1 tỷ/năm — TT 32/2025)" if hr["need_pos_invoice"] else "Chưa chạm ngưỡng 1 tỷ đồng/năm bắt buộc HĐĐT máy tính tiền"
-            h_cls = "gil-term-err" if hr["need_pos_invoice"] else "gil-term-ok"
-            st.markdown(
-                f"""
-                <div class="{h_cls}">
-                  <div class="gil-term-kicker">NĐ 117/2025 &amp; TT 32/2025 · Số thuế HKD tự kê khai nộp thêm</div>
-                  <div class="gil-term-big">{hr['tax_self_payable']:,.2f} triệu đồng</div>
-                  <div class="gil-term-row"><span>Tổng doanh thu năm</span><strong>{hr['total_revenue']:,.1f} trđ</strong></div>
-                  <div class="gil-term-row"><span>Tỷ lệ thuế (GTGT + TNCN)</span><strong>{hr['vat_rate']:.1f}% + {hr['pit_rate']:.1f}%</strong></div>
-                  <div class="gil-term-row"><span>Thuế sàn đã khấu trừ nộp thay</span><strong>{hr['tax_withheld_by_platform']:,.2f} trđ</strong></div>
-                  <div class="gil-term-row"><span>HĐĐT máy tính tiền</span><strong>{'Bắt buộc' if hr['need_pos_invoice'] else 'Chưa bắt buộc'}</strong></div>
-                  <div class="gil-term-foot">{esc(hr['note'])}<br/><strong>Lưu ý HĐĐT:</strong> {esc(pos_txt)}.</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -2417,10 +2388,10 @@ elif nav_page == "Tra cứu nghiệp vụ":
     )
 
     quick_questions = [
+        "Tiền cho thuê lại đất KCN nhận trước nhiều năm hạch toán TK 3387 theo TT 99/2025 thế nào?",
         "Vay ngân hàng có còn bị coi là giao dịch liên kết theo NĐ 20/2025 không?",
         "Hóa đơn 6 triệu trả tiền mặt có được khấu trừ thuế GTGT không?",
         "Giám đốc không hưởng lương có phải đóng BHXH theo Luật 41/2024 không?",
-        "Sàn TMĐT khấu trừ nộp thuế thay cho hộ kinh doanh từ khi nào?",
     ]
     q_cols = st.columns(2)
     for i, qq in enumerate(quick_questions):
