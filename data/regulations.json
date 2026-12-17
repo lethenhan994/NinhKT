@@ -1,5 +1,220 @@
 [
   {
+    "id": "doc-7ca197d6b4",
+    "code": "27/2025/TT-NHNN",
+    "title": "Sửa đổi, bổ sung một số điều của Thông tư số 27/2025/TT-NHNN ngày 15 tháng 9 năm 2025 của Thống đốc Ngân hàng Nhà nước Việt Nam hướng dẫn thực hiện một số điều của Luật Phòng, chốn",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "30/11/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Cao",
+    "replaces": "Cập nhật từ Công báo Chính phủ — Văn bản mới ban hành",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Sửa đổi, bổ sung một số điều của Thông tư số 27/2025/TT-NHNN ngày 15 tháng 9 năm 2025 của Thống đốc Ngân hàng Nhà nước Việt Nam hướng dẫn thực hiện một số điều của Luật Phòng, chống rửa tiền",
+    "highlights": [
+      "Sửa đổi, bổ sung một số điều của Thông tư số 27/2025/TT-NHNN ngày 15 tháng 9 năm 2025 của Thống đốc Ngân hàng Nhà nước Việt Nam hướng dẫn thực hiện một số điều của Luật Phòng, chống rửa tiền"
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-7ca197d6b4-1",
+        "text": "Rà soát nội dung mới: Sửa đổi, bổ sung một số điều của Thông tư số 27/2025/TT-NHNN ngày 15 tháng 9 năm 2025 của Thống đốc Ngân hàng"
+      }
+    ],
+    "keywords": [
+      "27/2025/tt-nhnn",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-58-2026-tt-nhnn-472077.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-601ea1622d",
+    "code": "TIN-17122026-678",
+    "title": "Đánh bạc, lừa đảo bao nhiêu tiền thì bị xử lý hình sự theo luật mới?",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "xu-phat",
+    "categoryLabel": "Xử phạt thuế & HĐ",
+    "issueDate": "17/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Pháp luật",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Bộ luật Hình sự 2026 nâng mức tiền để xử lý hình sự đối với hành vi đánh bạc, lừa đảo, trốn thuế... nhưng người vi phạm dưới ngưỡng vẫn có thể bị truy cứu nếu thuộc trường hợp luật định.",
+    "highlights": [
+      "Bộ luật Hình sự 2026 nâng mức tiền để xử lý hình sự đối với hành vi đánh bạc, lừa đảo, trốn thuế... nhưng người vi phạm dưới ngưỡng vẫn có thể bị truy cứu nếu thuộc trường hợp luật định."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-601ea1622d-1",
+        "text": "Rà soát nội dung mới: Đánh bạc, lừa đảo bao nhiêu tiền thì bị xử lý hình sự theo luật mới?"
+      }
+    ],
+    "keywords": [
+      "tin-17122026-678",
+      "xu-phat",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/danh-bac-lua-dao-bao-nhieu-tien-thi-bi-xu-ly-hinh-su-theo-luat-moi-5156040.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-d1ec886cce",
+    "code": "TIN-17122026-980",
+    "title": "Hiểu đúng về quy định nhập cảnh mang quà vượt 10 triệu đồng phải nộp thuế",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "17/12/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ VnExpress — Pháp luật",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Tôi sắp về nước và mua quà tặng, mang đồ cá nhân nên đang băn khoăn trước thông tin hành lý của người nhập cảnh có định mức miễn thuế với tổng trị giá không quá 10 triệu đồng.",
+    "highlights": [
+      "Tôi sắp về nước và mua quà tặng, mang đồ cá nhân nên đang băn khoăn trước thông tin hành lý của người nhập cảnh có định mức miễn thuế với tổng trị giá không quá 10 triệu đồng."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-d1ec886cce-1",
+        "text": "Rà soát nội dung mới: Hiểu đúng về quy định nhập cảnh mang quà vượt 10 triệu đồng phải nộp thuế"
+      }
+    ],
+    "keywords": [
+      "tin-17122026-980",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://vnexpress.net/hieu-dung-ve-quy-dinh-nhap-canh-mang-qua-vuot-10-trieu-dong-phai-nop-thue-5156927.html",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-36d673eb9e",
+    "code": "TIN-12172026-143",
+    "title": "Hai quốc gia hút Intel và bài học cho Việt Nam trong cuộc đua bán dẫn",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/17/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Trong cuộc đua thu hút chuỗi cung ứng bán dẫn toàn cầu, ưu đãi thuế hay đất sạch mới chỉ là điều kiện cần. Câu chuyện của Malaysia và Costa Rica có nhiều dữ liệu đáng tham khảo cho Việt Nam.",
+    "highlights": [
+      "Trong cuộc đua thu hút chuỗi cung ứng bán dẫn toàn cầu, ưu đãi thuế hay đất sạch mới chỉ là điều kiện cần. Câu chuyện của Malaysia và Costa Rica có nhiều dữ liệu đáng tham khảo cho Việt Nam."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-36d673eb9e-1",
+        "text": "Rà soát nội dung mới: Hai quốc gia hút Intel và bài học cho Việt Nam trong cuộc đua bán dẫn"
+      }
+    ],
+    "keywords": [
+      "tin-12172026-143",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/hai-quoc-gia-hut-intel-va-bai-hoc-cho-viet-nam-trong-cuoc-dua-ban-dan-100261206084504208.htm",
+    "isAutoSynced": true
+  },
+  {
+    "id": "doc-61100a678d",
+    "code": "TIN-12162026-760",
+    "title": "Doanh nghiệp ngoài quốc doanh nộp thuế vượt 55% dự toán, giúp thu ngân sách Cà Mau bứt phá",
+    "issuer": "Cổng TTĐT Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "12/16/2026",
+    "effectiveDate": "Đang cập nhật",
+    "impactLevel": "Trung bình",
+    "replaces": "Cập nhật từ Tuổi Trẻ — Kinh doanh",
+    "affectedTypes": [
+      "kcn-ha-tang",
+      "thuong-mai",
+      "san-xuat",
+      "xnk",
+      "tmdt-hkd"
+    ],
+    "affectedRegimes": [
+      "tt99",
+      "tt133",
+      "hkd"
+    ],
+    "summary": "Doanh nghiệp ngoài quốc doanh Cà Mau nộp thuế vượt 55%, điều này đã giúp cho ngân sách Cà Mau bức phá.",
+    "highlights": [
+      "Doanh nghiệp ngoài quốc doanh Cà Mau nộp thuế vượt 55%, điều này đã giúp cho ngân sách Cà Mau bức phá."
+    ],
+    "accountingTip": "Kiểm tra toàn văn tại liên kết nguồn để đối chiếu điều khoản áp dụng cụ thể cho đơn vị.",
+    "diffs": [],
+    "checklist": [
+      {
+        "id": "doc-61100a678d-1",
+        "text": "Rà soát nội dung mới: Doanh nghiệp ngoài quốc doanh nộp thuế vượt 55% dự toán, giúp thu ngân sách Cà Mau bứt phá"
+      }
+    ],
+    "keywords": [
+      "tin-12162026-760",
+      "quan-ly-thue",
+      "cap nhat tu dong"
+    ],
+    "sourceUrl": "https://tuoitre.vn/doanh-nghiep-ngoai-quoc-doanh-nop-thue-vuot-55-du-toan-giup-thu-ngan-sach-ca-mau-but-pha-100261216160231151.htm",
+    "isAutoSynced": true
+  },
+  {
     "id": "doc-a1b37dc707",
     "code": "TIN-16122026-168",
     "title": "Brazil, Canada, Mexico bắt tay trước sức ép thuế quan Mỹ",
