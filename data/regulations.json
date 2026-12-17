@@ -5,17 +5,11 @@
     "title": "Luật Đất đai 2024 và Nghị định 103/2024/NĐ-CP về tiền sử dụng đất, tiền thuê đất KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "30/07/2024",
     "effectiveDate": "01/08/2024",
     "impactLevel": "Rất cao",
     "replaces": "Luật Đất đai 45/2013/QH13 & Nghị định 46/2014/NĐ-CP",
-    "affectedTypes": [
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99"
-    ],
     "summary": "Quy định hình thức thuê đất trả tiền hàng năm và trả tiền một lần cho cả thời gian thuê đối với chủ đầu tư hạ tầng KCN; nguyên tắc xác định giá đất, miễn tiền thuê đất trong thời gian XDCB cơ bản (tối đa 3 năm) và miễn giảm theo địa bàn/lĩnh vực ưu đãi.",
     "highlights": [
       "Điều 202 Luật Đất đai 2024: Chủ đầu tư KCN được cho thuê lại đất gắn với hạ tầng theo hình thức trả tiền 1 lần (nếu thuê Nhà nước trả tiền 1 lần) hoặc trả tiền hàng năm.",
@@ -28,7 +22,8 @@
         "topic": "Quyền cho thuê lại đất & Bảng giá đất KCN",
         "citation": "Điều 202 Luật Đất đai 31/2024 & NĐ 103/2024",
         "oldRule": "Khung giá đất 5 năm theo Luật Đất đai 2013 thường chênh lớn với giá thị trường và thủ tục miễn tiền thuê đất kéo dài.",
-        "newRule": "Bỏ khung giá đất, áp dụng Bảng giá đất sát thị trường từ 01/01/2026; chuẩn hóa quy trình khấu trừ tiền bồi thường GPMB vào tiền thuê đất phải nộp."
+        "newRule": "Bỏ khung giá đất, áp dụng Bảng giá đất sát thị trường từ 01/01/2026; chuẩn hóa quy trình khấu trừ tiền bồi thường GPMB vào tiền thuê đất phải nộp.",
+        "action": "Đối chiếu quyết định cho thuê đất, số tiền bồi thường GPMB được khấu trừ và thông báo nộp tiền thuê đất (31/05 & 31/10)"
       }
     ],
     "checklist": [
@@ -45,7 +40,8 @@
       "kcn",
       "gpmb",
       "khau tru gpmb"
-    ]
+    ],
+    "riskAndPenalty": "Theo dõi chặt ngày quyết định giao/cho thuê đất từng đợt giải phóng mặt bằng để nộp hồ sơ miễn tiền thuê đất XDCB kịp thời và hạch toán đúng chi phí thuê đất vào giá vốn hạ tầng KCN. Vi phạm quy định tại 31/2024/QH15 & NĐ 103/2024 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "nd35kcn",
@@ -53,17 +49,11 @@
     "title": "Nghị định 35/2022/NĐ-CP quy định về quản lý Khu công nghiệp và Khu kinh tế",
     "issuer": "Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "28/05/2022",
     "effectiveDate": "15/07/2022",
     "impactLevel": "Rất cao",
     "replaces": "Nghị định 82/2018/NĐ-CP",
-    "affectedTypes": [
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99"
-    ],
     "summary": "Khung pháp lý trực tiếp điều chỉnh hoạt động của Chủ đầu tư hạ tầng KCN (như KCN Gilimex Bắc Ninh): nghĩa vụ đầu tư đồng bộ hạ tầng kỹ thuật, trạm xử lý nước thải tập trung, quỹ đất cho thuê lại, tỷ lệ lấp đầy và chế độ báo cáo gửi Ban Quản lý các KCN tỉnh.",
     "highlights": [
       "Quy định điều kiện đầu tư xây dựng hạ tầng KCN, quỹ đất dành cho doanh nghiệp nhỏ và vừa / công nghiệp hỗ trợ theo quy hoạch được duyệt.",
@@ -76,7 +66,8 @@
         "topic": "Quản lý vận hành & Báo cáo Chủ đầu tư KCN",
         "citation": "Nghị định 35/2022/NĐ-CP",
         "oldRule": "NĐ 82/2018 chưa phân tách rõ các mô hình KCN sinh thái, KCN hỗ trợ, KCN chuyên ngành.",
-        "newRule": "Mở rộng mô hình KCN đa ngành/sinh thái/công nghệ cao và chuẩn hóa nghĩa vụ báo cáo tiến độ hạ tầng, tỷ lệ lấp đầy."
+        "newRule": "Mở rộng mô hình KCN đa ngành/sinh thái/công nghệ cao và chuẩn hóa nghĩa vụ báo cáo tiến độ hạ tầng, tỷ lệ lấp đầy.",
+        "action": "Gửi báo cáo tiến độ hạ tầng, diện tích cho thuê lại & tỷ lệ lấp đầy KCN cho Ban Quản lý các KCN tỉnh Bắc Ninh (20/06 & 20/12)"
       }
     ],
     "checklist": [
@@ -92,7 +83,8 @@
       "ban quan ly kcn",
       "ty le lap day",
       "ha tang kcn"
-    ]
+    ],
+    "riskAndPenalty": "Luôn đối chiếu diện tích đất thương phẩm đã bàn giao cho nhà đầu tư thứ cấp giữa Phòng Kinh doanh KCN, Ban QLDA và Phòng Kế toán trước khi gửi báo cáo Ban Quản lý các KCN tỉnh Bắc Ninh. Vi phạm quy định tại 35/2022/NĐ-CP dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "dt61nd29",
@@ -100,17 +92,11 @@
     "title": "Luật Đầu tư 2020 và Nghị định 29/2021/NĐ-CP về giám sát, đánh giá đầu tư dự án KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "26/03/2021",
     "effectiveDate": "26/03/2021",
     "impactLevel": "Rất cao",
     "replaces": "Luật Đầu tư 67/2014 & NĐ 84/2015",
-    "affectedTypes": [
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99"
-    ],
     "summary": "Quy định nghĩa vụ lập và nộp Báo cáo tình hình thực hiện dự án đầu tư hàng quý/năm trên Hệ thống thông tin quốc gia về đầu tư (TT 03/2021/TT-BKHĐT) và Báo cáo giám sát, đánh giá đầu tư định kỳ 6 tháng (10/07) và cả năm (10/02 năm sau).",
     "highlights": [
       "Báo cáo tình hình thực hiện dự án đầu tư hàng quý (trước ngày 10 tháng đầu quý sau: 10/01, 10/04, 10/07, 10/10) gửi Ban Quản lý các KCN tỉnh.",
@@ -123,7 +109,8 @@
         "topic": "Báo cáo giám sát đánh giá đầu tư dự án hạ tầng",
         "citation": "Luật Đầu tư 61/2020 & NĐ 29/2021/NĐ-CP",
         "oldRule": "Báo cáo giấy dễ trễ hạn và không đồng bộ với dữ liệu Cổng thông tin quốc gia về đầu tư.",
-        "newRule": "Thực hiện báo cáo trực tuyến theo kỳ quý (ngày 10 đầu quý sau) và báo cáo GSĐGĐT định kỳ 6 tháng/năm."
+        "newRule": "Thực hiện báo cáo trực tuyến theo kỳ quý (ngày 10 đầu quý sau) và báo cáo GSĐGĐT định kỳ 6 tháng/năm.",
+        "action": "Nộp Báo cáo tình hình thực hiện dự án đầu tư hàng quý (ngày 10 đầu quý sau) & Báo cáo GSĐGĐT (10/02 & 10/07)"
       }
     ],
     "checklist": [
@@ -139,7 +126,8 @@
       "giam sat dau tu",
       "bao cao du an",
       "kcn"
-    ]
+    ],
+    "riskAndPenalty": "Số liệu vốn đầu tư thực hiện lũy kế trên báo cáo giám sát đầu tư phải khớp với số dư TK 2412 (XDCB dở dang) và giá trị hạ tầng đã hoàn thành trên sổ kế toán. Vi phạm quy định tại 61/2020/QH14 & NĐ 29/2021 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "bvmt2020",
@@ -147,19 +135,11 @@
     "title": "Luật Bảo vệ Môi trường 2020 và Nghị định 08/2022 (sửa bởi NĐ 05/2025) đối với KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "17/11/2020",
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
     "replaces": "Luật BVMT 55/2014/QH13",
-    "affectedTypes": [
-      "kcn-ha-tang",
-      "san-xuat"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định yêu cầu bắt buộc về hạ tầng bảo vệ môi trường KCN (hệ thống thu gom nước mưa tách biệt nước thải, trạm xử lý nước thải tập trung, hệ thống quan trắc tự động liên tục) và nộp Báo cáo công tác bảo vệ môi trường hàng năm trước ngày 15/01 năm sau.",
     "highlights": [
       "Chủ đầu tư hạ tầng KCN chỉ được tiếp nhận dự án thứ cấp khi đã hoàn thành hạ tầng bảo vệ môi trường và có Giấy phép môi trường theo quy định.",
@@ -172,7 +152,8 @@
         "topic": "Giấy phép môi trường & Báo cáo môi trường KCN",
         "citation": "Luật 72/2020 & NĐ 08/2022 (sửa bởi NĐ 05/2025)",
         "oldRule": "Tách rời nhiều loại giấy phép xả thải, xác nhận hoàn thành công trình BVMT riêng lẻ.",
-        "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; yêu cầu quan trắc tự động truyền số liệu về Sở NN&MT và báo cáo trước 15/01."
+        "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; yêu cầu quan trắc tự động truyền số liệu về Sở NN&MT và báo cáo trước 15/01.",
+        "action": "Nộp Báo cáo công tác Bảo vệ môi trường KCN năm trước hạn 15/01 & đối chiếu phí xử lý nước thải"
       }
     ],
     "checklist": [
@@ -189,7 +170,8 @@
       "xu ly nuoc thai",
       "giay phep moi truong",
       "kcn"
-    ]
+    ],
+    "riskAndPenalty": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và phí BVMT. Vi phạm quy định tại 72/2020/QH14 & NĐ 08/2022 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "sddpnn",
@@ -197,19 +179,11 @@
     "title": "Luật Thuế Sử dụng đất phi nông nghiệp & Thông tư 153/2011/TT-BTC (đất sản xuất kinh doanh KCN)",
     "issuer": "Quốc hội / Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "17/06/2010",
     "effectiveDate": "01/01/2012",
     "impactLevel": "Cao",
     "replaces": "Pháp lệnh Thuế nhà, đất",
-    "affectedTypes": [
-      "kcn-ha-tang",
-      "san-xuat"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định kê khai (Mẫu 02/TK-SDDPNN trong 30 ngày kể từ ngày phát sinh biến động đất) và nộp Thuế sử dụng đất phi nông nghiệp hàng năm (thuế suất 0,03% đối với đất SXKD, hạn nộp chậm nhất ngày 31/10 hàng năm).",
     "highlights": [
       "Đất sản xuất, kinh doanh phi nông nghiệp áp dụng mức thuế suất 0,03% trên giá tính thuế theo bảng giá đất ổn định chu kỳ 5 năm.",
@@ -222,7 +196,8 @@
         "topic": "Kê khai & Nộp thuế đất phi nông nghiệp KCN",
         "citation": "Luật 48/2010/QH12 & TT 153/2011/TT-BTC",
         "oldRule": "Dễ kê khai nhầm cả phần diện tích đất giao thông, cây xanh công cộng vào diện tích chịu thuế.",
-        "newRule": "Rà soát tách rõ diện tích đất sản xuất kinh doanh chịu thuế suất 0,03% và phần diện tích miễn thuế theo quy hoạch 1/500."
+        "newRule": "Rà soát tách rõ diện tích đất sản xuất kinh doanh chịu thuế suất 0,03% và phần diện tích miễn thuế theo quy hoạch 1/500.",
+        "action": "Đối chiếu thông báo và nộp Thuế sử dụng đất phi nông nghiệp hàng năm trước ngày 31/10"
       }
     ],
     "checklist": [
@@ -238,7 +213,8 @@
       "02/tk-sddpnn",
       "0.03%",
       "31/10"
-    ]
+    ],
+    "riskAndPenalty": "Kiểm tra thông báo thuế đất phi nông nghiệp hàng năm (hạn 31/10) và đối chiếu diện tích đất công cộng/hạ tầng dùng chung được miễn thuế so với diện tích đất thương phẩm. Vi phạm quy định tại 48/2010/QH12 & TT 153/2011 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "dtkcn99",
@@ -251,12 +227,6 @@
     "effectiveDate": "01/01/2026",
     "impactLevel": "Rất cao",
     "replaces": "Điểm ghi nhận doanh thu 1 lần cũ tại Thông tư 200/2014/TT-BTC",
-    "affectedTypes": [
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99"
-    ],
     "summary": "Thay đổi trọng yếu nhất đối với Chủ đầu tư hạ tầng KCN từ năm 2026: khoản tiền cho thuê lại đất KCN nhận trước cho nhiều năm (30–50 năm) phải hạch toán vào TK 3387 (Doanh thu chưa thực hiện) và phân bổ dần theo thời gian thuê, đồng thời tách biệt với cách tính thuế TNDN (phát sinh thuế TNDN hoãn lại theo VAS 17).",
     "highlights": [
       "Bắt buộc ghi nhận tiền thuê lại đất KCN nhận trước nhiều năm vào TK 3387 và phân bổ doanh thu, giá vốn tương ứng hàng năm theo thời hạn hợp đồng thuê lại đất.",
@@ -269,7 +239,8 @@
         "topic": "Ghi nhận doanh thu cho thuê lại đất KCN trả tiền 1 lần",
         "citation": "Thông tư 99/2025/TT-BTC (so với TT 200/2014)",
         "oldRule": "TT 200/2014 từng cho phép ghi nhận doanh thu 1 lần nếu đáp ứng đủ 4 điều kiện (thời gian thuê > 90% thời gian hữu ích, không hủy ngang, thu tiền ≥ 90%...).",
-        "newRule": "Từ 01/01/2026 theo TT 99/2025, doanh thu nhận trước cho thuê đất KCN nhiều năm phải ghi nhận vào Doanh thu chưa thực hiện (TK 3387) và phân bổ đều theo thời hạn thuê."
+        "newRule": "Từ 01/01/2026 theo TT 99/2025, doanh thu nhận trước cho thuê đất KCN nhiều năm phải ghi nhận vào Doanh thu chưa thực hiện (TK 3387) và phân bổ đều theo thời hạn thuê.",
+        "action": "Thiết lập sổ chi tiết phân bổ TK 3387 & chênh lệch tạm thời TK 243 theo từng hợp đồng thuê lại đất KCN từ 01/01/2026"
       }
     ],
     "checklist": [
@@ -286,7 +257,8 @@
       "tt99 kcn",
       "thue hoan lai",
       "243"
-    ]
+    ],
+    "riskAndPenalty": "Tiếp tục ghi nhận doanh thu cho thuê lại đất KCN một lần thay vì phân bổ theo TK 3387 và theo dõi thuế TNDN hoãn lại TK 243 theo TT 99/2025/TT-BTC sẽ gây sai lệch trọng yếu báo cáo tài chính, báo cáo hợp nhất và rủi ro điều chỉnh hồi tố khi kiểm toán."
   },
   {
     "id": "nq204gtgt",
@@ -299,16 +271,6 @@
     "effectiveDate": "01/07/2025",
     "impactLevel": "Rất cao",
     "replaces": "Nghị định 180/2024/NĐ-CP (hết hạn 30/06/2025)",
-    "affectedTypes": [
-      "kcn-ha-tang",
-      "thuong-mai",
-      "san-xuat",
-      "xnk"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Tiếp tục giảm 2% thuế suất thuế GTGT (từ 10% xuống 8%) từ ngày 01/07/2025 đến hết ngày 31/12/2026 đối với các nhóm hàng hóa, dịch vụ đang áp dụng mức thuế suất 10%, trừ một số nhóm ngành loại trừ tại Phụ lục I, II (trong đó có hoạt động kinh doanh bất động sản).",
     "highlights": [
       "Áp dụng kéo dài 18 tháng liên tục từ 01/07/2025 đến hết ngày 31/12/2026.",
@@ -322,7 +284,8 @@
         "topic": "Thời hạn & phạm vi giảm thuế GTGT 2% (10% → 8%)",
         "citation": "Nghị quyết 204/2025/QH15 & Điều 1 NĐ 174/2025/NĐ-CP",
         "oldRule": "NĐ 180/2024/NĐ-CP chỉ áp dụng giảm thuế GTGT 2% đến hết ngày 30/06/2025.",
-        "newRule": "Gia hạn giảm 2% thuế GTGT (còn 8%) từ 01/07/2025 đến hết 31/12/2026; mở rộng thêm một số nhóm hàng hóa công nghệ/logistics nhưng vẫn giữ loại trừ đối với kinh doanh bất động sản (10%)."
+        "newRule": "Gia hạn giảm 2% thuế GTGT (còn 8%) từ 01/07/2025 đến hết 31/12/2026; mở rộng thêm một số nhóm hàng hóa công nghệ/logistics nhưng vẫn giữ loại trừ đối với kinh doanh bất động sản (10%).",
+        "action": "Đối chiếu mã ngành hàng hóa/dịch vụ đầu ra & đầu vào theo Phụ lục I, II NĐ 174/2025 (tách rõ BĐS 10% và dịch vụ/xây lắp 8%)"
       }
     ],
     "checklist": [
@@ -344,7 +307,8 @@
       "kcn"
     ],
     "sourceUrl": "https://vanban.chinhphu.vn/he-thong-van-ban?keyword=174%2F2025%2FN%C4%90-CP",
-    "isAutoSynced": false
+    "isAutoSynced": false,
+    "riskAndPenalty": "Áp dụng nhầm thuế suất 8% cho nhóm hàng hóa, dịch vụ thuộc Phụ lục loại trừ (viễn thông, tài chính, ngân hàng, bất động sản, kim loại, hàng chịu thuế TTĐB...) sẽ bị truy thu phần chênh lệch 2% thuế GTGT, phạt 20% khai sai (Điều 16 NĐ 125/2020/NĐ-CP) và tiền chậm nộp 0,03%/ngày."
   },
   {
     "id": "tt99",
@@ -357,15 +321,6 @@
     "effectiveDate": "01/01/2026",
     "impactLevel": "Rất cao",
     "replaces": "Thông tư 200/2014/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99"
-    ],
     "summary": "Thay thế toàn bộ Thông tư 200/2014/TT-BTC, áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày 01/01/2026. Tăng tính tự chủ thiết kế hệ thống kế toán gắn với trách nhiệm ban hành Quy chế hạch toán và kiểm soát nội bộ.",
     "highlights": [
       "Khoản 2 Điều 3: Doanh nghiệp tự xây dựng Quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ nhằm phân định quyền, nghĩa vụ và trách nhiệm của các bộ phận.",
@@ -380,13 +335,15 @@
         "topic": "Quy chế quản trị & kiểm soát nội bộ",
         "citation": "Khoản 2 Điều 3 TT 99/2025/TT-BTC",
         "oldRule": "Thông tư 200/2014/TT-BTC chưa quy định bắt buộc doanh nghiệp tự xây dựng quy chế quản trị nội bộ và kiểm soát nội bộ.",
-        "newRule": "Yêu cầu doanh nghiệp tự xây dựng quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ để phân định trách nhiệm giao dịch kinh tế."
+        "newRule": "Yêu cầu doanh nghiệp tự xây dựng quy chế quản trị nội bộ và tổ chức kiểm soát nội bộ để phân định trách nhiệm giao dịch kinh tế.",
+        "action": "Soạn thảo và trình ban lãnh đạo ký ban hành Quy chế quản trị nội bộ, Kiểm soát nội bộ và Quy chế hạch toán kế toán trước khi áp dụng cho năm tài chính 2026."
       },
       {
         "topic": "Hệ thống tài khoản & BCTC",
         "citation": "Phụ lục TT 99/2025/TT-BTC",
         "oldRule": "Chưa có TK 215 cho Tài sản sinh học và chưa có các mã số 124, 125, 126 trên Bảng cân đối kế toán.",
-        "newRule": "Bổ sung TK 215 (Tài sản sinh học), TK 82112; bổ sung mã số 124, 125, 126 và sửa đổi chỉ tiêu 134 trên Báo cáo tình hình tài chính."
+        "newRule": "Bổ sung TK 215 (Tài sản sinh học), TK 82112; bổ sung mã số 124, 125, 126 và sửa đổi chỉ tiêu 134 trên Báo cáo tình hình tài chính.",
+        "action": "Rà soát lại danh mục tài khoản trên phần mềm kế toán (bổ sung TK 215, 82112 nếu phát sinh) và cập nhật công thức lập Báo cáo tình hình tài chính theo các mã số mới 124, 125, 126, 134."
       }
     ],
     "checklist": [
@@ -411,7 +368,8 @@
       "215",
       "tài sản sinh học",
       "quy chế hạch toán"
-    ]
+    ],
+    "riskAndPenalty": "Hạch toán sai hệ thống tài khoản, không ban hành Quy chế hạch toán khi tùy biến tài khoản/chứng từ hoặc lập sai mẫu BCTC từ năm tài chính 2026 có thể bị xử phạt vi phạm hành chính về kế toán từ 5 đến 30 triệu đồng (Điều 8, Điều 10, Điều 11 Nghị định 41/2018/NĐ-CP) và ảnh hưởng ý kiến kiểm toán."
   },
   {
     "id": "tt133",
@@ -424,15 +382,6 @@
     "effectiveDate": "01/01/2017",
     "impactLevel": "Cao",
     "replaces": "Quyết định 48/2006/QĐ-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt133"
-    ],
     "summary": "Khung chế độ kế toán rút gọn áp dụng cho doanh nghiệp nhỏ và vừa (bao gồm cả doanh nghiệp siêu nhỏ), tách bạch kế toán và thuế, cho phép linh hoạt lựa chọn biểu mẫu chứng từ và sổ kế toán.",
     "highlights": [
       "Áp dụng hệ thống tài khoản tinh gọn (không phân tách TK 621/622/627 mà tập hợp qua TK 154; chi phí quản lý và bán hàng dùng TK 642).",
@@ -445,7 +394,8 @@
         "topic": "Tập hợp chi phí sản xuất",
         "citation": "TT 133/2016/TT-BTC",
         "oldRule": "Chế độ DN lớn tách riêng TK 621, 622, 627 trước khi kết chuyển sang TK 154.",
-        "newRule": "Hạch toán thẳng chi phí sản xuất kinh doanh dở dang vào TK 154 (chi tiết theo yếu tố chi phí)."
+        "newRule": "Hạch toán thẳng chi phí sản xuất kinh doanh dở dang vào TK 154 (chi tiết theo yếu tố chi phí).",
+        "action": "Đối chiếu điều kiện quy mô SME để xác nhận tiếp tục áp dụng TT 133 hay chuyển đổi sang TT 99/2025"
       }
     ],
     "checklist": [
@@ -461,7 +411,8 @@
       "sme",
       "154",
       "642"
-    ]
+    ],
+    "riskAndPenalty": "Kiểm tra điều kiện quy mô SME hàng năm; nếu muốn chuyển sang Thông tư 99/2025/TT-BTC phải thực hiện từ đầu năm tài chính và thông báo cơ quan thuế. Vi phạm quy định tại 133/2016/TT-BTC dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "tt32",
@@ -474,16 +425,6 @@
     "effectiveDate": "01/06/2025",
     "impactLevel": "Rất cao",
     "replaces": "Thông tư 78/2021/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Thay thế Thông tư 78/2021/TT-BTC, hướng dẫn Nghị định 70/2025/NĐ-CP. Bổ sung ký hiệu mẫu số hóa đơn 7, 8, 9, mở rộng ủy nhiệm lập HĐĐT cho sàn TMĐT và bắt buộc HĐĐT máy tính tiền với HKD doanh thu từ 1 tỷ/năm.",
     "highlights": [
       "Khoản 1 Điều 5: Bổ sung ký hiệu mẫu số hóa đơn 7 (HĐ thương mại điện tử), 8 (HĐ GTGT tích hợp biên lai) và 9 (HĐ bán hàng tích hợp biên lai).",
@@ -497,13 +438,15 @@
         "topic": "Ký hiệu mẫu số hóa đơn điện tử",
         "citation": "Khoản 1 Điều 5 TT 32/2025/TT-BTC",
         "oldRule": "Thông tư 78/2021/TT-BTC chỉ có ký hiệu mẫu số từ 1 đến 6.",
-        "newRule": "Bổ sung mẫu số 7 (TMĐT), 8 (HĐ GTGT tích hợp biên lai) và 9 (HĐ bán hàng tích hợp biên lai)."
+        "newRule": "Bổ sung mẫu số 7 (TMĐT), 8 (HĐ GTGT tích hợp biên lai) và 9 (HĐ bán hàng tích hợp biên lai).",
+        "action": "Kiểm tra ký hiệu mẫu số hóa đơn điện tử trên phần mềm phát hành hóa đơn và cập nhật Mẫu 01/ĐKTĐ-HĐĐT nếu phát sinh nhóm mẫu 7, 8, 9."
       },
       {
         "topic": "HĐĐT máy tính tiền cho hộ kinh doanh",
         "citation": "TT 32/2025/TT-BTC & NĐ 70/2025/NĐ-CP",
         "oldRule": "Chưa ấn định ngưỡng doanh thu bắt buộc thống nhất 1 tỷ đồng/năm cho HKD bán lẻ.",
-        "newRule": "HKD bán trực tiếp đến người tiêu dùng có doanh thu từ 1 tỷ đồng/năm trở lên bắt buộc dùng HĐĐT khởi tạo từ máy tính tiền."
+        "newRule": "HKD bán trực tiếp đến người tiêu dùng có doanh thu từ 1 tỷ đồng/năm trở lên bắt buộc dùng HĐĐT khởi tạo từ máy tính tiền.",
+        "action": "Rà soát doanh thu bán lẻ trực tiếp đến người tiêu dùng; nếu thuộc diện bắt buộc thì đăng ký và kết nối HĐĐT khởi tạo từ máy tính tiền đúng hạn."
       }
     ],
     "checklist": [
@@ -524,7 +467,8 @@
       "máy tính tiền",
       "mẫu số 7",
       "1 tỷ"
-    ]
+    ],
+    "riskAndPenalty": "Sử dụng sai ký hiệu mẫu số hóa đơn điện tử (mẫu 7, 8, 9) hoặc không chuyển đổi sang hóa đơn điện tử khởi tạo từ máy tính tiền khi thuộc diện bắt buộc bị xử phạt vi phạm quy định về lập và sử dụng hóa đơn theo Điều 24 Nghị định 125/2020/NĐ-CP."
   },
   {
     "id": "nd70",
@@ -537,16 +481,6 @@
     "effectiveDate": "01/06/2025",
     "impactLevel": "Rất cao",
     "replaces": "Sửa đổi 40/61 điều của NĐ 123/2020/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Sửa đổi, bổ sung 40/61 điều của Nghị định 123/2020/NĐ-CP về đối tượng áp dụng HĐĐT, thời điểm lập hóa đơn hoạt động đặc thù, trường thông tin bắt buộc và xử lý hóa đơn sai sót.",
     "highlights": [
       "Điều 2 & Khoản 1 Điều 8: Bổ sung nhà cung cấp nước ngoài kinh doanh TMĐT/nền tảng số đăng ký tự nguyện dùng HĐ GTGT điện tử.",
@@ -559,7 +493,8 @@
         "topic": "Thời điểm lập hóa đơn dịch vụ đặc thù",
         "citation": "Khoản 4 Điều 9 NĐ 70/2025/NĐ-CP",
         "oldRule": "Một số dịch vụ cần đối soát số liệu lớn, cho vay, đổi ngoại tệ, taxi phát sinh vướng mắc thời điểm xuất hóa đơn.",
-        "newRule": "Quy định chi tiết thời điểm lập hóa đơn cho từng nhóm hoạt động đặc thù tại điểm a, e, l Khoản 4 Điều 9."
+        "newRule": "Quy định chi tiết thời điểm lập hóa đơn cho từng nhóm hoạt động đặc thù tại điểm a, e, l Khoản 4 Điều 9.",
+        "action": "Cập nhật quy trình xuất hóa đơn cho dịch vụ đặc thù theo Khoản 4 Điều 9 và mẫu biên bản thỏa thuận/thông báo xử lý hóa đơn sai sót theo Điều 19 NĐ 70/2025/NĐ-CP."
       }
     ],
     "checklist": [
@@ -574,7 +509,8 @@
       "123/2020",
       "sai sót",
       "thời điểm lập hóa đơn"
-    ]
+    ],
+    "riskAndPenalty": "Lập hóa đơn sai thời điểm bị phạt từ 4 đến 8 triệu đồng (Điều 24 NĐ 125/2020/NĐ-CP); không lập hóa đơn khi bán hàng hóa, cung cấp dịch vụ bị phạt từ 10 đến 20 triệu đồng; xử lý sai quy trình hóa đơn điều chỉnh/thay thế theo Điều 19 sửa đổi gây rủi ro loại chi phí và truy thu thuế."
   },
   {
     "id": "gtgt2025",
@@ -587,16 +523,6 @@
     "effectiveDate": "01/07/2025",
     "impactLevel": "Rất cao",
     "replaces": "Luật Thuế GTGT cũ & văn bản hướng dẫn trước 01/07/2025",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Thay đổi lớn về khấu trừ thuế GTGT đầu vào: mọi hóa đơn mua hàng hóa, dịch vụ từ 5 triệu đồng trở lên (đã gồm GTGT) phải có chứng từ thanh toán không dùng tiền mặt.",
     "highlights": [
       "Điều 26 Nghị định 181/2025/NĐ-CP: Hóa đơn từ 5 triệu đồng trở lên (đã gồm thuế GTGT) phải thanh toán không dùng tiền mặt mới được khấu trừ thuế.",
@@ -610,13 +536,15 @@
         "topic": "Ngưỡng thanh toán không dùng tiền mặt",
         "citation": "Điều 26 Nghị định 181/2025/NĐ-CP",
         "oldRule": "Hóa đơn từ 20 triệu đồng trở lên mới bắt buộc thanh toán không dùng tiền mặt.",
-        "newRule": "Hạ xuống từ 5 triệu đồng trở lên (đã bao gồm thuế GTGT) bắt buộc thanh toán không dùng tiền mặt."
+        "newRule": "Hạ xuống từ 5 triệu đồng trở lên (đã bao gồm thuế GTGT) bắt buộc thanh toán không dùng tiền mặt.",
+        "action": "Ban hành thông báo nội bộ yêu cầu thanh toán chuyển khoản từ tài khoản công ty cho mọi hóa đơn mua vào từ 5.000.000 đ trở lên (đã gồm GTGT) hoặc mua nhiều lần cùng ngày cùng NCC đạt từ 5.000.000 đ."
       },
       {
         "topic": "Hoàn thuế GTGT nhóm thuế suất 5%",
         "citation": "Điều 15 Luật 48/2024 & Phụ lục III TT 69/2025",
         "oldRule": "Doanh nghiệp kinh doanh hàng chịu thuế 5% thường bị đọng thuế đầu vào 10% khó hoàn.",
-        "newRule": "Bổ sung cơ chế hoàn thuế GTGT đối với hoạt động sản xuất/cung cấp HHDV chịu thuế suất 5%."
+        "newRule": "Bổ sung cơ chế hoàn thuế GTGT đối với hoạt động sản xuất/cung cấp HHDV chịu thuế suất 5%.",
+        "action": "Tập hợp đầy đủ hồ sơ thuế GTGT đầu vào chưa khấu trừ hết đủ 12 tháng liên tục (hoặc 4 quý) từ 300 triệu đồng trở lên đối với HHDV chịu thuế suất 5% để lập hồ sơ hoàn thuế."
       }
     ],
     "checklist": [
@@ -638,7 +566,8 @@
       "181/2025",
       "69/2025",
       "48/2024"
-    ]
+    ],
+    "riskAndPenalty": "Hóa đơn mua vào từ 5.000.000 đ trở lên (đã gồm GTGT) thanh toán bằng tiền mặt hoặc nộp tiền mặt trực tiếp vào tài khoản bên bán sẽ KHÔNG được khấu trừ thuế GTGT đầu vào và không được tính chi phí được trừ khi tính thuế TNDN (Điều 26 NĐ 181/2025/NĐ-CP); kê khai khấu trừ sai bị truy thu, phạt 20% số thuế khai sai (Điều 16 NĐ 125/2020/NĐ-CP) và tiền chậm nộp 0,03%/ngày."
   },
   {
     "id": "tndn2025",
@@ -651,16 +580,6 @@
     "effectiveDate": "01/10/2025",
     "impactLevel": "Rất cao",
     "replaces": "Luật Thuế TNDN cũ",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Thiết lập bậc thuế suất TNDN ưu đãi 15% và 17% cho doanh nghiệp nhỏ và vừa; cho phép tính thuế GTGT chưa khấu trừ hết (không được hoàn) vào chi phí được trừ; bổ sung ưu đãi chuyển đổi số & giảm phát thải.",
     "highlights": [
       "Bậc thuế suất SME mới: 15% (doanh thu năm <= 3 tỷ đồng), 17% (doanh thu > 3 đến 50 tỷ đồng), 20% (doanh nghiệp thông thường).",
@@ -674,7 +593,8 @@
         "topic": "Thuế suất TNDN theo quy mô doanh thu",
         "citation": "Luật Thuế TNDN 67/2025/QH15",
         "oldRule": "Áp dụng phổ thông mức 20% cho hầu hết doanh nghiệp không thuộc diện ưu đãi ngành/địa bàn.",
-        "newRule": "Áp dụng 15% (doanh thu <= 3 tỷ), 17% (doanh thu > 3–50 tỷ) và 20% cho doanh nghiệp thông thường."
+        "newRule": "Áp dụng 15% (doanh thu <= 3 tỷ), 17% (doanh thu > 3–50 tỷ) và 20% cho doanh nghiệp thông thường.",
+        "action": "Kiểm tra tổng doanh thu năm trước liền kề và quan hệ liên kết để xác định đúng bậc thuế suất TNDN (15% / 17% / 20%) khi tạm tính quý và quyết toán năm."
       }
     ],
     "checklist": [
@@ -696,29 +616,20 @@
       "3 tỷ",
       "50 tỷ",
       "chuyển đổi số"
-    ]
+    ],
+    "riskAndPenalty": "Áp dụng sai bậc thuế suất ưu đãi 15% hoặc 17% khi doanh thu vượt ngưỡng hoặc thuộc diện doanh nghiệp có quan hệ liên kết không đủ điều kiện sẽ bị ấn định thuế suất 20%, truy thu thuế, phạt 20% số thuế khai thiếu (Điều 16 NĐ 125/2020/NĐ-CP) và tính tiền chậm nộp 0,03%/ngày."
   },
   {
     "id": "nd20",
     "code": "20/2025/NĐ-CP",
     "title": "Nghị định 20/2025/NĐ-CP sửa đổi Nghị định 132/2020 về giao dịch liên kết",
     "issuer": "Chính phủ",
-    "category": "thue-tndn",
-    "categoryLabel": "Thuế TNDN",
+    "category": "giao-dich-lien-ket",
+    "categoryLabel": "Giao dịch liên kết",
     "issueDate": "10/02/2025",
     "effectiveDate": "27/03/2025",
     "impactLevel": "Cao",
     "replaces": "Sửa đổi, bổ sung NĐ 132/2020/NĐ-CP (áp dụng từ kỳ TNDN 2024)",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Tháo gỡ vướng mắc lớn về quan hệ liên kết khi vay ngân hàng thương mại: loại trừ trường hợp tổ chức tín dụng cho vay/bảo lãnh không tham gia điều hành, kiểm soát hay góp vốn; cập nhật quy định với chi nhánh hạch toán độc lập.",
     "highlights": [
       "Sửa điểm d Khoản 2 Điều 5 NĐ 132: Loại trừ quan hệ liên kết khi bên cho vay/bảo lãnh là tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn vào doanh nghiệp đi vay.",
@@ -732,7 +643,8 @@
         "topic": "Vay ngân hàng có tạo thành quan hệ liên kết?",
         "citation": "Điểm d Khoản 2 Điều 5 NĐ 132 (sửa bởi NĐ 20/2025)",
         "oldRule": "Vay hoặc bảo lãnh từ ngân hàng >= 25% vốn góp và > 50% tổng nợ trung dài hạn dễ bị xác định là giao dịch liên kết, bị khống chế lãi vay 30% EBITDA.",
-        "newRule": "Loại trừ quan hệ liên kết nếu bên cho vay/bảo lãnh là tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn vào bên vay."
+        "newRule": "Loại trừ quan hệ liên kết nếu bên cho vay/bảo lãnh là tổ chức tín dụng không tham gia điều hành, kiểm soát, góp vốn vào bên vay.",
+        "action": "Rà soát lại toàn bộ khoản vay ngân hàng thương mại để loại trừ khỏi quan hệ liên kết khi lập Phụ lục GDLK; kiểm tra phần chi phí lãi vay chưa được trừ chuyển tiếp từ các kỳ trước."
       }
     ],
     "checklist": [
@@ -749,7 +661,8 @@
       "lãi vay",
       "ebitda",
       "vay ngân hàng"
-    ]
+    ],
+    "riskAndPenalty": "Không kê khai hoặc kê khai thiếu Phụ lục Giao dịch liên kết (mẫu kèm NĐ 132/2020 và NĐ 20/2025) khi có giao dịch liên kết có thể bị ấn định thuế và phạt từ 8 đến 15 triệu đồng (Điều 13, Điều 16 NĐ 125/2020/NĐ-CP). Lưu ý chỉ được miễn khống chế 30% EBITDA nếu không phát sinh quan hệ liên kết khác ngoài khoản vay ngân hàng thương mại thông thường."
   },
   {
     "id": "luat56",
@@ -757,21 +670,11 @@
     "title": "Luật số 56/2024/QH15 sửa đổi 9 Luật (Quản lý thuế, Kế toán, Kiểm toán, Thuế TNCN...)",
     "issuer": "Quốc hội",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "29/11/2024",
     "effectiveDate": "01/01/2025",
     "impactLevel": "Rất cao",
     "replaces": "Sửa đổi Luật QLT 38/2019, Luật Kế toán 88/2015 và 7 luật khác",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Sửa đổi đồng loạt 9 đạo luật tài chính cốt lõi: bỏ một số nội dung bắt buộc trên chứng từ kế toán, quy định trách nhiệm sàn TMĐT khai nộp thuế thay, sửa cách tính thời gian tiền chậm nộp và hồ sơ khai bổ sung.",
     "highlights": [
       "Khoản 9 Điều 2: Bãi bỏ nội dung bắt buộc 'tên, địa chỉ của cơ quan, tổ chức, cá nhân nhận chứng từ kế toán' trên chứng từ kế toán.",
@@ -785,7 +688,8 @@
         "topic": "Nội dung bắt buộc trên chứng từ kế toán",
         "citation": "Khoản 9 Điều 2 Luật 56/2024/QH15",
         "oldRule": "Chứng từ kế toán bắt buộc phải ghi tên, địa chỉ của bên nhận chứng từ.",
-        "newRule": "Bãi bỏ yêu cầu bắt buộc ghi tên, địa chỉ của cơ quan, tổ chức, cá nhân nhận chứng từ kế toán."
+        "newRule": "Bãi bỏ yêu cầu bắt buộc ghi tên, địa chỉ của cơ quan, tổ chức, cá nhân nhận chứng từ kế toán.",
+        "action": "Rà soát lại quy trình khai bổ sung tờ khai thuế và theo dõi hạn nộp để tránh tiền chậm nộp"
       }
     ],
     "checklist": [
@@ -801,7 +705,8 @@
       "chứng từ kế toán",
       "tiền chậm nộp",
       "khai bổ sung"
-    ]
+    ],
+    "riskAndPenalty": "Khai bổ sung hồ sơ khai thuế không đúng nguyên tắc hoặc chậm nộp tiền thuế sau thời điểm công bố quyết định thanh tra, kiểm tra sẽ bị xử phạt 20% số thuế khai thiếu (Điều 16 NĐ 125/2020/NĐ-CP) và tiền chậm nộp 0,03%/ngày (Điều 59 Luật QLT 38/2019/QH14 sửa bởi Luật 56/2024/QH15)."
   },
   {
     "id": "tt86",
@@ -809,21 +714,11 @@
     "title": "Thông tư 86/2024/TT-BTC quy định về đăng ký thuế",
     "issuer": "Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "23/12/2024",
     "effectiveDate": "06/02/2025",
     "impactLevel": "Cao",
     "replaces": "Thông tư 105/2020/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Thay thế Thông tư 105/2020/TT-BTC. Chuyển sang sử dụng số định danh cá nhân (12 số trên CCCD) thay cho mã số thuế cá nhân từ ngày 01/07/2025.",
     "highlights": [
       "Từ 01/07/2025, cá nhân cư trú có thu nhập chịu thuế, người phụ thuộc và đại diện hộ kinh doanh dùng số định danh cá nhân (12 số) thay mã số thuế.",
@@ -836,7 +731,8 @@
         "topic": "Mã số thuế cá nhân & Người phụ thuộc",
         "citation": "TT 86/2024/TT-BTC",
         "oldRule": "Sử dụng mã số thuế riêng 10 số do cơ quan thuế cấp.",
-        "newRule": "Từ 01/07/2025 dùng số định danh cá nhân 12 số thay thế hoàn toàn mã số thuế cá nhân."
+        "newRule": "Từ 01/07/2025 dùng số định danh cá nhân 12 số thay thế hoàn toàn mã số thuế cá nhân.",
+        "action": "Chuẩn hóa số định danh cá nhân (CCCD 12 số) cho 100% nhân viên và người phụ thuộc"
       }
     ],
     "checklist": [
@@ -853,7 +749,8 @@
       "cccd",
       "mã số thuế",
       "đăng ký thuế"
-    ]
+    ],
+    "riskAndPenalty": "Không cập nhật số định danh cá nhân (CCCD 12 số) thay mã số thuế cá nhân cho người lao động và người phụ thuộc từ 01/07/2025 sẽ gây lỗi khi nộp tờ khai quyết toán thuế TNCN 05/QTT-TNCN và rủi ro bị loại giảm trừ người phụ thuộc."
   },
   {
     "id": "tt80",
@@ -861,21 +758,11 @@
     "title": "Thông tư 80/2021/TT-BTC hướng dẫn Luật Quản lý thuế và Nghị định 126/2020",
     "issuer": "Bộ Tài chính",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "29/09/2021",
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
     "replaces": "Thông tư 156/2013/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Văn bản xương sống về toàn bộ hệ thống mẫu biểu tờ khai thuế (GTGT, TNDN, TNCN, quyết toán), phân bổ nghĩa vụ thuế cho đơn vị phụ thuộc khác tỉnh và thủ tục hoàn thuế, gia hạn nộp thuế.",
     "highlights": [
       "Ban hành hệ thống phụ lục mẫu biểu tờ khai thuế đang tích hợp trực tiếp trên phần mềm HTKK.",
@@ -888,7 +775,8 @@
         "topic": "Phân bổ thuế khác tỉnh",
         "citation": "TT 80/2021/TT-BTC",
         "oldRule": "Khai riêng từng địa phương dễ gây chồng chéo hồ sơ.",
-        "newRule": "Khai tập trung tại trụ sở chính kèm bảng phân bổ phụ lục gửi các tỉnh nơi có đơn vị phụ thuộc/dự án."
+        "newRule": "Khai tập trung tại trụ sở chính kèm bảng phân bổ phụ lục gửi các tỉnh nơi có đơn vị phụ thuộc/dự án.",
+        "action": "Kiểm tra nghĩa vụ lập phụ lục phân bổ thuế nếu công ty có chi nhánh/nhà máy khác tỉnh"
       }
     ],
     "checklist": [
@@ -904,7 +792,8 @@
       "tờ khai",
       "phân bổ thuế",
       "hoàn thuế"
-    ]
+    ],
+    "riskAndPenalty": "Nộp sai địa bàn phân bổ thuế, chậm nộp hồ sơ khai thuế hoặc lập sai hồ sơ hoàn thuế/miễn giảm thuế có thể bị từ chối hồ sơ, chậm hoàn thuế hoặc xử phạt vi phạm thủ tục thuế theo Nghị định 125/2020/NĐ-CP."
   },
   {
     "id": "nd125",
@@ -912,21 +801,11 @@
     "title": "Nghị định 125/2020/NĐ-CP quy định xử phạt vi phạm hành chính về thuế, hóa đơn",
     "issuer": "Chính phủ",
     "category": "xu-phat",
-    "categoryLabel": "Xử phạt thuế & HĐ",
+    "categoryLabel": "Xử phạt VPHC",
     "issueDate": "19/10/2020",
     "effectiveDate": "05/12/2020",
     "impactLevel": "Rất cao",
     "replaces": "Nghị định 129/2013/NĐ-CP & Nghị định 109/2013/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Khung mức phạt tiền đối với hành vi chậm nộp tờ khai thuế (lên tới 25 triệu đồng), khai sai dẫn đến thiếu thuế (phạt 20%), trốn thuế (1–3 lần số thuế) và xuất hóa đơn sai thời điểm.",
     "highlights": [
       "Phạt chậm nộp hồ sơ khai thuế theo từng khung số ngày quá hạn (từ cảnh cáo đến 25 triệu đồng đối với tổ chức).",
@@ -939,7 +818,8 @@
         "topic": "Mức phạt chậm nộp hồ sơ khai thuế",
         "citation": "Điều 13 NĐ 125/2020/NĐ-CP",
         "oldRule": "Khung phạt cũ thấp hơn và ít bậc chi tiết.",
-        "newRule": "Tăng mạnh khung phạt đối với tổ chức chậm nộp quá 90 ngày có phát sinh thuế (15–25 triệu đồng)."
+        "newRule": "Tăng mạnh khung phạt đối với tổ chức chậm nộp quá 90 ngày có phát sinh thuế (15–25 triệu đồng).",
+        "action": "Thiết lập lịch kiểm soát hạn nộp tờ khai trước tối thiểu 3 ngày làm việc và đối chiếu thời điểm xuất hóa đơn với ngày bàn giao/nghiệm thu."
       }
     ],
     "checklist": [
@@ -956,7 +836,8 @@
       "sai thời điểm",
       "trốn thuế",
       "phạt 20%"
-    ]
+    ],
+    "riskAndPenalty": "Chậm nộp tờ khai thuế bị phạt theo khung lũy tiến từ cảnh cáo đến 25 triệu đồng đối với tổ chức (Điều 13 NĐ 125/2020/NĐ-CP); khai sai dẫn đến thiếu thuế phạt 20% số thuế thiếu (Điều 16); hành vi trốn thuế phạt từ 1 đến 3 lần số thuế trốn (Điều 17) cộng tiền chậm nộp 0,03%/ngày (Điều 59 Luật QLT 38/2019/QH14)."
   },
   {
     "id": "tt103",
@@ -964,21 +845,11 @@
     "title": "Thông tư 103/2014/TT-BTC hướng dẫn nghĩa vụ thuế áp dụng đối với tổ chức, cá nhân nước ngoài (Thuế nhà thầu)",
     "issuer": "Bộ Tài chính",
     "category": "tmdt-nha-thau",
-    "categoryLabel": "Thuế Nhà thầu nước ngoài",
+    "categoryLabel": "TMĐT & Nhà thầu",
     "issueDate": "06/08/2014",
     "effectiveDate": "01/10/2014",
     "impactLevel": "Cao",
     "replaces": "Thông tư 60/2012/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định cách tính, khấu trừ và kê khai thuế GTGT & TNDN nhà thầu nước ngoài (FCT) khi doanh nghiệp Việt Nam mua phần mềm, dịch vụ quảng cáo, bản quyền, máy móc kèm dịch vụ từ nhà cung cấp nước ngoài.",
     "highlights": [
       "Xác định rõ đối tượng chịu thuế nhà thầu (hàng hóa giao tại VN, dịch vụ tiêu dùng tại VN, bản quyền, lãi vay nước ngoài...).",
@@ -991,7 +862,8 @@
         "topic": "Tính thuế nhà thầu theo hợp đồng Net/Gross",
         "citation": "TT 103/2014/TT-BTC",
         "oldRule": "Dễ sai sót khi không quy đổi doanh thu Gross nếu hợp đồng quy định giá Net chưa gồm thuế.",
-        "newRule": "Chuẩn hóa công thức quy đổi doanh thu tính thuế TNDN trước, sau đó quy đổi doanh thu tính thuế GTGT."
+        "newRule": "Chuẩn hóa công thức quy đổi doanh thu tính thuế TNDN trước, sau đó quy đổi doanh thu tính thuế GTGT.",
+        "action": "Kiểm tra điều khoản thuế (Net/Gross) trên mọi hợp đồng mua dịch vụ, phần mềm từ nhà cung cấp nước ngoài"
       }
     ],
     "checklist": [
@@ -1009,29 +881,20 @@
       "net",
       "gross",
       "01/ntnn"
-    ]
+    ],
+    "riskAndPenalty": "Không khấu trừ, kê khai và nộp thay thuế Nhà thầu nước ngoài (GTGT và TNDN) khi thanh toán dịch vụ cho nhà cung cấp nước ngoài (quảng cáo, phần mềm SaaS, bản quyền, lãi vay...) sẽ bị truy thu toàn bộ số thuế nhà thầu, phạt 20% khai sai (Điều 16 NĐ 125/2020/NĐ-CP) và tiền chậm nộp 0,03%/ngày."
   },
   {
     "id": "tt111",
     "code": "111/2013/TT-BTC",
     "title": "Thông tư 111/2013/TT-BTC hướng dẫn thực hiện Luật Thuế thu nhập cá nhân",
     "issuer": "Bộ Tài chính",
-    "category": "thue-tncn",
-    "categoryLabel": "Thuế TNCN",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "15/08/2013",
     "effectiveDate": "01/10/2013",
     "impactLevel": "Cao",
     "replaces": "Thông tư 84/2008/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Văn bản nền tảng về xác định thu nhập chịu thuế từ tiền lương, tiền công, các khoản phụ cấp miễn thuế (ăn ca, điện thoại, trang phục), điều kiện giảm trừ người phụ thuộc và khấu trừ 10% với lao động vãng lai.",
     "highlights": [
       "Quy định danh mục các khoản phụ cấp, trợ cấp không tính vào thu nhập chịu thuế TNCN (ăn giữa ca, điện thoại, công tác phí, trang phục theo định mức).",
@@ -1044,7 +907,8 @@
         "topic": "Khấu trừ 10% lao động thời vụ",
         "citation": "Điều 25 TT 111/2013/TT-BTC",
         "oldRule": "Áp dụng khấu trừ cho nhiều mức ngưỡng cũ.",
-        "newRule": "Thống nhất ngưỡng từ 2.000.000 đồng/lần trở lên khấu trừ 10% nếu không có HĐLĐ >= 3 tháng."
+        "newRule": "Thống nhất ngưỡng từ 2.000.000 đồng/lần trở lên khấu trừ 10% nếu không có HĐLĐ >= 3 tháng.",
+        "action": "Rà soát hồ sơ chứng minh người phụ thuộc và cam kết 08/CK-TNCN của lao động thời vụ"
       }
     ],
     "checklist": [
@@ -1062,29 +926,20 @@
       "10%",
       "người phụ thuộc",
       "2 triệu"
-    ]
+    ],
+    "riskAndPenalty": "Không khấu trừ thuế TNCN đúng biểu lũy tiến hoặc mức 10% đối với thu nhập vãng lai từ 2.000.000 đ/lần trở lên, hoặc tính sai giảm trừ gia cảnh dẫn đến thiếu thuế sẽ bị truy thu, phạt 20% số thuế thiếu (Điều 16 NĐ 125/2020/NĐ-CP) và tiền chậm nộp 0,03%/ngày."
   },
   {
     "id": "bhxh2024",
     "code": "41/2024/QH15",
     "title": "Luật Bảo hiểm xã hội 2024 (Luật số 41/2024/QH15)",
     "issuer": "Quốc hội",
-    "category": "lao-dong-bhxh",
-    "categoryLabel": "Lao động & BHXH",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "29/06/2024",
     "effectiveDate": "01/07/2025",
     "impactLevel": "Rất cao",
     "replaces": "Luật Bảo hiểm xã hội 58/2014/QH13",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Hiệu lực từ 01/07/2025 với nhiều thay đổi trực tiếp đến kế toán tiền lương: mở rộng đối tượng đóng BHXH bắt buộc (gồm người quản lý DN không hưởng lương, chủ hộ KD), nới thời hạn đóng thêm 1 tháng, bỏ nghĩa vụ niêm yết định kỳ và rút ngắn cấp sổ BHXH còn 5 ngày làm việc.",
     "highlights": [
       "Khoản 1 Điều 2: Bổ sung nhiều đối tượng đóng BHXH bắt buộc (người quản lý doanh nghiệp không hưởng tiền lương, chủ hộ kinh doanh có ĐKKD, người làm việc không trọn thời gian đạt ngưỡng lương...).",
@@ -1099,13 +954,15 @@
         "topic": "Đối tượng đóng BHXH bắt buộc",
         "citation": "Khoản 1 Điều 2 Luật BHXH 41/2024/QH15",
         "oldRule": "Chưa bắt buộc đóng BHXH với người quản lý doanh nghiệp không hưởng lương, chủ hộ kinh doanh hoặc lao động bán thời gian.",
-        "newRule": "Mở rộng bắt buộc tham gia BHXH với người quản lý doanh nghiệp không hưởng lương, chủ hộ kinh doanh và lao động không trọn thời gian đủ điều kiện."
+        "newRule": "Mở rộng bắt buộc tham gia BHXH với người quản lý doanh nghiệp không hưởng lương, chủ hộ kinh doanh và lao động không trọn thời gian đủ điều kiện.",
+        "action": "Rà soát Giám đốc/người quản lý không hưởng lương và lao động part-time thuộc diện đóng BHXH bắt buộc"
       },
       {
         "topic": "Thời hạn đóng & Cấp sổ BHXH lần đầu",
         "citation": "Điều 28 & Điều 33 Luật BHXH 41/2024/QH15",
         "oldRule": "Thời gian cấp sổ BHXH lần đầu là 20 ngày; doanh nghiệp phải niêm yết công khai thông tin đóng BHXH định kỳ.",
-        "newRule": "Rút ngắn cấp sổ BHXH còn 5 ngày làm việc; nới hạn đóng thêm 1 tháng; bỏ nghĩa vụ niêm yết định kỳ."
+        "newRule": "Rút ngắn cấp sổ BHXH còn 5 ngày làm việc; nới hạn đóng thêm 1 tháng; bỏ nghĩa vụ niêm yết định kỳ.",
+        "action": "Cập nhật quy định đóng BHXH khi NLĐ nghỉ ốm >= 14 ngày trong tháng đầu làm việc"
       }
     ],
     "checklist": [
@@ -1127,7 +984,8 @@
       "5 ngày",
       "14 ngày",
       "mức tham chiếu"
-    ]
+    ],
+    "riskAndPenalty": "Chậm đóng hoặc trốn đóng BHXH bắt buộc (bao gồm các đối tượng mở rộng từ 01/07/2025 như người quản lý doanh nghiệp không hưởng lương, lao động làm việc không trọn thời gian đủ điều kiện) bị buộc đóng đủ số tiền và nộp thêm 0,03%/ngày tính trên số tiền chậm đóng, trốn đóng; trường hợp trốn đóng kéo dài có thể bị xử phạt vi phạm hành chính hoặc truy cứu trách nhiệm hình sự (Điều 40, Điều 41 Luật BHXH 41/2024/QH15)."
   },
   {
     "id": "nq198",
@@ -1140,16 +998,6 @@
     "effectiveDate": "17/05/2025",
     "impactLevel": "Rất cao",
     "replaces": "Chính sách mới đột phá cho doanh nghiệp SME & Hộ kinh doanh",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Miễn thuế TNDN trong 3 năm đầu cho doanh nghiệp nhỏ và vừa kể từ ngày cấp giấy chứng nhận ĐKDN lần đầu; chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh từ ngày 01/01/2026.",
     "highlights": [
       "Miễn thuế TNDN 3 năm cho doanh nghiệp nhỏ và vừa kể từ ngày được cấp giấy chứng nhận đăng ký doanh nghiệp lần đầu.",
@@ -1163,7 +1011,8 @@
         "topic": "Lệ phí môn bài & Thuế khoán hộ kinh doanh",
         "citation": "Điều 10 Nghị quyết 198/2025/QH15",
         "oldRule": "Doanh nghiệp và hộ kinh doanh phải nộp lệ phí môn bài hàng năm (hạn 30/01); phần lớn hộ kinh doanh nộp thuế khoán.",
-        "newRule": "Từ 01/01/2026 chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh."
+        "newRule": "Từ 01/01/2026 chấm dứt thu, nộp lệ phí môn bài và bãi bỏ phương pháp thuế khoán đối với hộ, cá nhân kinh doanh.",
+        "action": "Rà soát điều kiện miễn thuế TNDN 3 năm đầu đối với doanh nghiệp SME mới thành lập"
       }
     ],
     "checklist": [
@@ -1183,7 +1032,8 @@
       "mien thue 3 nam",
       "kinh te tu nhan",
       "sme"
-    ]
+    ],
+    "riskAndPenalty": "Từ 01/01/2026 chấm dứt thu, nộp lệ phí môn bài đối với doanh nghiệp; rà soát các chính sách hỗ trợ doanh nghiệp và miễn thuế TNDN theo Nghị quyết 198/2025/QH15. Vi phạm quy định tại 198/2025/QH15 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "luat88",
@@ -1196,16 +1046,6 @@
     "effectiveDate": "01/01/2017",
     "impactLevel": "Rất cao",
     "replaces": "Luật Kế toán 03/2003/QH11 (được sửa đổi một phần bởi Luật 56/2024/QH15)",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Đạo luật nền tảng quy định nguyên tắc kế toán, chứng từ, sổ kế toán, báo cáo tài chính, thời hạn lưu trữ tài liệu kế toán (5 năm, 10 năm, vĩnh viễn) và tiêu chuẩn bổ nhiệm Kế toán trưởng.",
     "highlights": [
       "Điều 41 Luật 88/2015 & NĐ 174/2016: Quy định 3 mốc lưu trữ tài liệu kế toán tối thiểu 5 năm (chứng từ quản lý điều hành), 10 năm (chứng từ, sổ sách, BCTC) và lưu trữ vĩnh viễn.",
@@ -1218,7 +1058,8 @@
         "topic": "Lưu trữ tài liệu kế toán & Bổ nhiệm Kế toán trưởng",
         "citation": "Luật 88/2015 & NĐ 174/2016/NĐ-CP",
         "oldRule": "Chưa tách bạch đầy đủ điều kiện lưu trữ chứng từ điện tử và ngoại lệ cho doanh nghiệp siêu nhỏ.",
-        "newRule": "Cho phép lưu trữ chứng từ điện tử đảm bảo an toàn, toàn vẹn; doanh nghiệp siêu nhỏ được bố trí phụ trách kế toán không bắt buộc Kế toán trưởng."
+        "newRule": "Cho phép lưu trữ chứng từ điện tử đảm bảo an toàn, toàn vẹn; doanh nghiệp siêu nhỏ được bố trí phụ trách kế toán không bắt buộc Kế toán trưởng.",
+        "action": "Kiểm tra quyết định bổ nhiệm Kế toán trưởng / Phụ trách kế toán và quy trình lưu trữ chứng từ 10 năm"
       }
     ],
     "checklist": [
@@ -1233,7 +1074,8 @@
       "luat ke toan",
       "luu tru 10 nam",
       "ke toan truong"
-    ]
+    ],
+    "riskAndPenalty": "Phân loại hồ sơ lưu trữ theo đúng mốc 5 năm / 10 năm (kể cả chứng từ điện tử XML/PDF) và rà soát quyết định bổ nhiệm Kế toán trưởng hợp lệ. Vi phạm quy định tại 88/2015/QH13 & NĐ 174/2016 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "nd41",
@@ -1241,21 +1083,11 @@
     "title": "Nghị định 41/2018/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực kế toán, kiểm toán độc lập",
     "issuer": "Chính phủ",
     "category": "xu-phat",
-    "categoryLabel": "Xử phạt thuế & HĐ",
+    "categoryLabel": "Xử phạt VPHC",
     "issueDate": "12/03/2018",
     "effectiveDate": "01/05/2018",
     "impactLevel": "Cao",
     "replaces": "Nghị định 105/2013/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định mức phạt tiền riêng cho các sai phạm về chứng từ kế toán, sổ kế toán, nộp chậm hoặc không nộp Báo cáo tài chính, không kiểm toán BCTC bắt buộc và không bổ nhiệm Kế toán trưởng.",
     "highlights": [
       "Điều 12: Phạt nộp chậm BCTC từ 5–10 triệu (dưới 3 tháng), 10–20 triệu (từ 3 tháng trở lên) và 40–50 triệu nếu không nộp BCTC (mức phạt đối với tổ chức gấp đôi cá nhân).",
@@ -1268,7 +1100,8 @@
         "topic": "Xử phạt vi phạm nộp chậm Báo cáo tài chính",
         "citation": "Điều 12 NĐ 41/2018/NĐ-CP",
         "oldRule": "Mức phạt theo NĐ 105/2013 thấp hơn đáng kể.",
-        "newRule": "Tăng khung phạt tổ chức lên 10–50 triệu đồng khi chậm nộp, nộp sai mẫu hoặc không công khai/kiểm toán BCTC bắt buộc."
+        "newRule": "Tăng khung phạt tổ chức lên 10–50 triệu đồng khi chậm nộp, nộp sai mẫu hoặc không công khai/kiểm toán BCTC bắt buộc.",
+        "action": "Đối chiếu hạn nộp BCTC 31/03 và nghĩa vụ kiểm toán bắt buộc để tránh xử phạt theo NĐ 41/2018"
       }
     ],
     "checklist": [
@@ -1282,7 +1115,8 @@
       "xu phat ke toan",
       "cham nop bctc",
       "kiem toan bat buoc"
-    ]
+    ],
+    "riskAndPenalty": "Lưu ý phân biệt: nộp chậm BCTC bị phạt theo NĐ 41/2018 (lĩnh vực kế toán), còn nộp chậm tờ khai quyết toán thuế bị phạt theo NĐ 125/2020 (lĩnh vực thuế). Vi phạm quy định tại 41/2018/NĐ-CP dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "tt45",
@@ -1295,16 +1129,6 @@
     "effectiveDate": "10/06/2013",
     "impactLevel": "Cao",
     "replaces": "Thông tư 203/2009/TT-BTC (sửa đổi bởi TT 147/2016 & TT 28/2017)",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định tiêu chuẩn nhận biết Tài sản cố định (nguyên giá từ 30 triệu đồng trở lên và thời gian sử dụng trên 1 năm), cách xác định nguyên giá, phương pháp khấu hao và Phụ lục I khung thời gian trích khấu hao.",
     "highlights": [
       "Tiêu chuẩn TSCĐ: nguyên giá từ 30.000.000 đồng trở lên, thời gian sử dụng trên 1 năm và chắc chắn thu được lợi ích kinh tế.",
@@ -1317,7 +1141,8 @@
         "topic": "Ngưỡng nguyên giá ghi nhận Tài sản cố định",
         "citation": "Điều 3 TT 45/2013/TT-BTC",
         "oldRule": "Thông tư 203/2009 quy định ngưỡng nguyên giá TSCĐ là 10 triệu đồng.",
-        "newRule": "Nâng ngưỡng nguyên giá ghi nhận TSCĐ lên từ 30 triệu đồng trở lên; tài sản dưới 30 triệu phân bổ CCDC (tối đa 3 năm)."
+        "newRule": "Nâng ngưỡng nguyên giá ghi nhận TSCĐ lên từ 30 triệu đồng trở lên; tài sản dưới 30 triệu phân bổ CCDC (tối đa 3 năm).",
+        "action": "Đối chiếu bảng khấu hao TSCĐ hàng năm với khung thời gian tại Phụ lục I TT 45/2013/TT-BTC"
       }
     ],
     "checklist": [
@@ -1333,7 +1158,8 @@
       "tai san co dinh",
       "30 trieu",
       "ccdc"
-    ]
+    ],
+    "riskAndPenalty": "Chi phí khấu hao vượt khung tối thiểu của Phụ lục I TT 45/2013 sẽ bị loại khi tính thuế TNDN; cần đăng ký phương pháp khấu hao với cơ quan thuế trước khi thực hiện. Vi phạm quy định tại 45/2013/TT-BTC dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "tt48",
@@ -1346,16 +1172,6 @@
     "effectiveDate": "10/10/2019",
     "impactLevel": "Cao",
     "replaces": "Thông tư 228/2009/TT-BTC",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Hướng dẫn điều kiện, mức trích lập và hồ sơ chứng từ cho 4 loại dự phòng được tính vào chi phí được trừ TNDN: giảm giá hàng tồn kho, tổn thất đầu tư, nợ phải thu khó đòi và bảo hành sản phẩm/công trình.",
     "highlights": [
       "Mức trích lập dự phòng nợ phải thu khó đòi theo tuổi nợ quá hạn: 30% (6 tháng đến <1 năm), 50% (1 đến <2 năm), 70% (2 đến <3 năm), 100% (từ 3 năm trở lên).",
@@ -1368,7 +1184,8 @@
         "topic": "Trích lập dự phòng tổn thất đầu tư & nợ khó đòi",
         "citation": "TT 48/2019/TT-BTC & TT 24/2022/TT-BTC",
         "oldRule": "TT 228/2009 có nhiều điểm chưa đồng nhất với thị trường trái phiếu và công nợ hiện đại.",
-        "newRule": "Chuẩn hóa công thức trích lập dự phòng đầu tư tài chính (loại trừ trái phiếu Chính phủ theo TT 24/2022) và hồ sơ chứng minh nợ quá hạn."
+        "newRule": "Chuẩn hóa công thức trích lập dự phòng đầu tư tài chính (loại trừ trái phiếu Chính phủ theo TT 24/2022) và hồ sơ chứng minh nợ quá hạn.",
+        "action": "Lập bảng tuổi nợ quá hạn & biên bản đối chiếu công nợ trước 31/12 nếu trích lập dự phòng nợ khó đòi"
       }
     ],
     "checklist": [
@@ -1384,7 +1201,8 @@
       "no kho doi",
       "giam gia hang ton kho",
       "bao hanh"
-    ]
+    ],
+    "riskAndPenalty": "Trích lập dự phòng đúng hồ sơ theo TT 48/2019 giúp doanh nghiệp ghi nhận chi phí hợp lệ khi tính thuế TNDN; chú ý hoàn nhập nếu số phải trích năm nay nhỏ hơn số đã trích năm trước. Vi phạm quy định tại 48/2019/TT-BTC & TT 24/2022 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "vas26",
@@ -1397,16 +1215,6 @@
     "effectiveDate": "01/01/2002",
     "impactLevel": "Cao",
     "replaces": "Khung chuẩn mực kế toán nền tảng tại Việt Nam",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Bộ chuẩn mực cốt lõi quy định nguyên tắc ghi nhận doanh thu, hàng tồn kho, tài sản cố định, thuế TNDN hoãn lại, hợp đồng xây dựng và trình bày Báo cáo tài chính (trọng tâm: VAS 01, 02, 03, 04, 14, 17, 21).",
     "highlights": [
       "VAS 01 (Chuẩn mực chung): 7 nguyên tắc kế toán cơ bản (cơ sở dồn tích, hoạt động liên tục, giá gốc, phù hợp, nhất quán, thận trọng, trọng yếu).",
@@ -1420,7 +1228,8 @@
         "topic": "Áp dụng VAS cùng Thông tư 99/2025",
         "citation": "Hệ thống 26 Chuẩn mực VAS",
         "oldRule": "Doanh nghiệp thường hạch toán thuần túy theo mẫu biểu TT 200 mà ít đối chiếu chuẩn mực.",
-        "newRule": "TT 99/2025 tăng quyền tự chủ thiết kế tài khoản nhưng yêu cầu tuân thủ chặt chẽ nguyên tắc của các chuẩn mực VAS."
+        "newRule": "TT 99/2025 tăng quyền tự chủ thiết kế tài khoản nhưng yêu cầu tuân thủ chặt chẽ nguyên tắc của các chuẩn mực VAS.",
+        "action": "Đối chiếu điều kiện ghi nhận doanh thu cuối năm theo VAS 14 (bàn giao rủi ro & lợi ích)"
       }
     ],
     "checklist": [
@@ -1437,7 +1246,8 @@
       "vas 17",
       "doanh thu",
       "hang ton kho"
-    ]
+    ],
+    "riskAndPenalty": "Khi có khác biệt giữa thời điểm ghi nhận doanh thu kế toán (VAS 14) và thời điểm xuất hóa đơn/tính thuế (NĐ 70/2025), phải theo dõi chênh lệch tạm thời theo VAS 17. Vi phạm quy định tại 26 Chuẩn mực VAS dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "luat67kt",
@@ -1450,16 +1260,6 @@
     "effectiveDate": "01/01/2012",
     "impactLevel": "Trung bình",
     "replaces": "Nghị định 105/2004/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Xác định các doanh nghiệp, tổ chức bắt buộc phải kiểm toán Báo cáo tài chính hàng năm (doanh nghiệp có vốn đầu tư nước ngoài FDI, tổ chức tín dụng, doanh nghiệp bảo hiểm, công ty đại chúng, doanh nghiệp nhà nước...).",
     "highlights": [
       "Điều 15 NĐ 17/2012: 100% doanh nghiệp có vốn đầu tư nước ngoài (FDI) bắt buộc kiểm toán BCTC hàng năm không phân biệt quy mô.",
@@ -1472,7 +1272,8 @@
         "topic": "Nghĩa vụ kiểm toán BCTC hàng năm",
         "citation": "Điều 15 NĐ 17/2012/NĐ-CP",
         "oldRule": "Nhiều doanh nghiệp FDI nhỏ bỏ sót nghĩa vụ kiểm toán BCTC dẫn đến bị phạt theo NĐ 41/2018.",
-        "newRule": "Khẳng định mọi doanh nghiệp FDI đều bắt buộc đính kèm Báo cáo kiểm toán độc lập khi nộp BCTC năm."
+        "newRule": "Khẳng định mọi doanh nghiệp FDI đều bắt buộc đính kèm Báo cáo kiểm toán độc lập khi nộp BCTC năm.",
+        "action": "Xác nhận doanh nghiệp có thuộc diện bắt buộc kiểm toán BCTC hàng năm (FDI, đại chúng...) hay không"
       }
     ],
     "checklist": [
@@ -1487,7 +1288,8 @@
       "kiem toan doc lap",
       "fdi",
       "kiem toan bctc"
-    ]
+    ],
+    "riskAndPenalty": "Nếu công ty thuộc diện bắt buộc kiểm toán, phải ký hợp đồng kiểm toán chậm nhất 30 ngày trước khi kết thúc năm tài chính để kịp đính kèm Báo cáo kiểm toán khi nộp BCTC ngày 31/03. Vi phạm quy định tại 67/2011/QH12 & NĐ 17/2012 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "nd126",
@@ -1495,21 +1297,11 @@
     "title": "Nghị định 126/2020/NĐ-CP (sửa bởi NĐ 91/2022) hướng dẫn Luật Quản lý thuế 38/2019",
     "issuer": "Chính phủ",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "19/10/2020",
     "effectiveDate": "05/12/2020",
     "impactLevel": "Rất cao",
     "replaces": "Nghị định 83/2013/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định tiêu chí khai thuế GTGT/TNCN theo tháng (> 50 tỷ) hay theo quý (≤ 50 tỷ), nguyên tắc tạm nộp thuế TNDN 4 quý tối thiểu 80% số quyết toán năm (NĐ 91/2022) và trường hợp không phải nộp tờ khai TNCN.",
     "highlights": [
       "Điều 9 NĐ 126/2020: Doanh nghiệp có tổng doanh thu năm trước từ 50 tỷ đồng trở xuống được chọn khai thuế GTGT theo quý; trên 50 tỷ bắt buộc khai theo tháng.",
@@ -1522,7 +1314,8 @@
         "topic": "Tỷ lệ tạm nộp thuế TNDN trong năm",
         "citation": "Nghị định 91/2022/NĐ-CP (sửa NĐ 126/2020)",
         "oldRule": "NĐ 126/2020 ban đầu yêu cầu tạm nộp 3 quý đầu năm đạt tối thiểu 75% số quyết toán năm.",
-        "newRule": "NĐ 91/2022 sửa thành tổng tạm nộp 4 quý (chậm nhất 30/01 năm sau) đạt tối thiểu 80% số quyết toán năm."
+        "newRule": "NĐ 91/2022 sửa thành tổng tạm nộp 4 quý (chậm nhất 30/01 năm sau) đạt tối thiểu 80% số quyết toán năm.",
+        "action": "Kiểm tra tổng doanh thu năm trước (mốc 50 tỷ) để xác định kỳ khai GTGT theo tháng hay quý"
       }
     ],
     "checklist": [
@@ -1543,7 +1336,8 @@
       "khai thang",
       "50 ty",
       "to khai tncn"
-    ]
+    ],
+    "riskAndPenalty": "Tổng số thuế TNDN tạm nộp 4 quý thấp hơn 80% số thuế TNDN phải nộp theo quyết toán năm sẽ bị tính tiền chậm nộp 0,03%/ngày trên phần chênh lệch thiếu kể từ ngày tiếp sau ngày cuối cùng của thời hạn tạm nộp thuế TNDN quý IV (30/01 năm sau) theo Nghị định 91/2022/NĐ-CP."
   },
   {
     "id": "tt96",
@@ -1556,16 +1350,6 @@
     "effectiveDate": "06/08/2015",
     "impactLevel": "Rất cao",
     "replaces": "Khung hướng dẫn chi phí được trừ / không được trừ (đối chiếu cùng Luật 67/2025)",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định chi tiết 3 điều kiện để khoản chi được trừ khi tính thuế TNDN và danh mục các khoản chi bị khống chế / không được trừ (chi trang phục bằng tiền ≤ 5 triệu/người/năm, chi phúc lợi ≤ 1 tháng lương bình quân, tiền phạt hành chính...).",
     "highlights": [
       "Điều 4 TT 96/2015: Khoản chi được trừ phải thực tế phát sinh liên quan SXKD, có đủ hóa đơn chứng từ hợp pháp và có chứng từ thanh toán không dùng tiền mặt theo ngưỡng quy định.",
@@ -1578,7 +1362,8 @@
         "topic": "Mở rộng chi phí được trừ so với khung TT 96/2015",
         "citation": "TT 96/2015 & Luật Thuế TNDN 67/2025",
         "oldRule": "Thuế GTGT đầu vào chưa khấu trừ hết nhưng không được hoàn và nhiều khoản chi R&D/giảm phát thải chưa có quy định rõ.",
-        "newRule": "Luật 67/2025 bổ sung chi phí được trừ cho thuế GTGT không được hoàn, R&D, chuyển đổi số và giảm phát thải."
+        "newRule": "Luật 67/2025 bổ sung chi phí được trừ cho thuế GTGT không được hoàn, R&D, chuyển đổi số và giảm phát thải.",
+        "action": "Rà soát mức trần chi phúc lợi (≤ 1 tháng lương BQ), chi trang phục tiền mặt (≤ 5tr) và loại các khoản phạt hành chính ở chỉ tiêu B4"
       }
     ],
     "checklist": [
@@ -1595,29 +1380,20 @@
       "phuc loi",
       "trang phuc",
       "b4"
-    ]
+    ],
+    "riskAndPenalty": "Luôn kết hợp đọc TT 96/2015 cùng Luật Thuế TNDN 67/2025 (bổ sung chi phí chuyển đổi số, R&D, thuế GTGT không được hoàn) và ngưỡng thanh toán 5 triệu tại NĐ 181/2025. Vi phạm quy định tại 78/2014 & TT 96/2015/TT-BTC dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "nq954",
     "code": "954/2020/UBTVQH14 & TT 92/2015",
     "title": "Nghị quyết 954/2020/UBTVQH14 về mức giảm trừ gia cảnh & Thông tư 92/2015/TT-BTC sửa đổi thuế TNCN",
     "issuer": "Ủy ban Thường vụ QH / BTC",
-    "category": "thue-tncn",
-    "categoryLabel": "Thuế TNCN",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "02/06/2020",
     "effectiveDate": "01/07/2020",
     "impactLevel": "Cao",
     "replaces": "Điều chỉnh mức giảm trừ gia cảnh tại Luật Thuế TNCN",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định mức giảm trừ gia cảnh bản thân người nộp thuế (11 triệu đồng/tháng) và mỗi người phụ thuộc (4,4 triệu đồng/tháng), đồng thời hướng dẫn bổ sung một số khoản thu nhập không tính vào thu nhập chịu thuế TNCN (TT 92/2015).",
     "highlights": [
       "Mức giảm trừ bản thân: 11 triệu đồng/tháng (132 triệu đồng/năm); mỗi người phụ thuộc: 4,4 triệu đồng/tháng.",
@@ -1630,7 +1406,8 @@
         "topic": "Mức giảm trừ gia cảnh thuế TNCN",
         "citation": "Nghị quyết 954/2020/UBTVQH14",
         "oldRule": "Bản thân 9 triệu đồng/tháng, người phụ thuộc 3,6 triệu đồng/tháng.",
-        "newRule": "Nâng lên 11 triệu đồng/tháng cho bản thân và 4,4 triệu đồng/tháng cho mỗi người phụ thuộc."
+        "newRule": "Nâng lên 11 triệu đồng/tháng cho bản thân và 4,4 triệu đồng/tháng cho mỗi người phụ thuộc.",
+        "action": "Kiểm tra giấy ủy quyền quyết toán TNCN và mã số/CCCD người phụ thuộc trước kỳ quyết toán 31/03"
       }
     ],
     "checklist": [
@@ -1646,29 +1423,20 @@
       "11 trieu",
       "4.4 trieu",
       "tncn"
-    ]
+    ],
+    "riskAndPenalty": "Cập nhật hồ sơ đăng ký người phụ thuộc kèm CCCD 12 số (TT 86/2024) và theo dõi sát các nghị quyết điều chỉnh mức giảm trừ gia cảnh mới nếu được Quốc hội thông qua. Vi phạm quy định tại 954/2020/UBTVQH14 & TT 92/2015 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "bll45",
     "code": "45/2019/QH14 & NĐ 145/2020",
     "title": "Bộ luật Lao động 2019 và Nghị định 145/2020/NĐ-CP hướng dẫn quản lý lao động & tiền lương",
     "issuer": "Quốc hội / Chính phủ",
-    "category": "lao-dong-bhxh",
-    "categoryLabel": "Lao động & BHXH",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "20/11/2019",
     "effectiveDate": "01/01/2021",
     "impactLevel": "Cao",
     "replaces": "Bộ luật Lao động 10/2012/QH13",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Khung pháp lý cốt lõi về hợp đồng lao động (chỉ còn 2 loại xác định và không xác định thời hạn), giới hạn làm thêm giờ, tiền lương làm thêm (150%, 200%, 300%) và nghĩa vụ nộp Báo cáo tình hình sử dụng lao động 6 tháng (05/06) và cả năm (05/12).",
     "highlights": [
       "Điều 4 NĐ 145/2020: Bắt buộc nộp Báo cáo tình hình sử dụng lao động (Mẫu 01/PLI) định kỳ 6 tháng (trước 05/06) và cả năm (trước 05/12) qua Cổng Dịch vụ công Quốc gia.",
@@ -1681,7 +1449,8 @@
         "topic": "Báo cáo sử dụng lao động & Hợp đồng lao động",
         "citation": "Bộ luật 45/2019 & Điều 4 NĐ 145/2020",
         "oldRule": "Có thêm loại hợp đồng thời vụ dưới 12 tháng; báo cáo lao động nộp thủ công nhiều đầu mối.",
-        "newRule": "Bỏ hợp đồng thời vụ (chỉ còn 2 loại HĐLĐ); nộp Mẫu 01/PLI trực tuyến qua Cổng DVC Quốc gia trước 05/06 và 05/12."
+        "newRule": "Bỏ hợp đồng thời vụ (chỉ còn 2 loại HĐLĐ); nộp Mẫu 01/PLI trực tuyến qua Cổng DVC Quốc gia trước 05/06 và 05/12.",
+        "action": "Nộp Báo cáo tình hình sử dụng lao động Mẫu 01/PLI trước 05/06 và 05/12 hàng năm"
       }
     ],
     "checklist": [
@@ -1697,29 +1466,20 @@
       "01/pli",
       "lam them gio",
       "hop dong lao dong"
-    ]
+    ],
+    "riskAndPenalty": "Phối hợp chặt giữa HCNS và Kế toán tiền lương để tách riêng phần tiền lương làm thêm giờ cao hơn mức bình thường (được miễn thuế TNCN) và nộp đúng hạn Mẫu 01/PLI ngày 05/06 & 05/12. Vi phạm quy định tại 45/2019/QH14 & NĐ 145/2020 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "nd74",
     "code": "74/2024/NĐ-CP",
     "title": "Nghị định 74/2024/NĐ-CP quy định mức lương tối thiểu đối với người lao động",
     "issuer": "Chính phủ",
-    "category": "lao-dong-bhxh",
-    "categoryLabel": "Lao động & BHXH",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "30/06/2024",
     "effectiveDate": "01/07/2024",
     "impactLevel": "Cao",
     "replaces": "Nghị định 38/2022/NĐ-CP",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Điều chỉnh tăng bình quân 6% mức lương tối thiểu tháng và tối thiểu giờ theo 4 vùng (Vùng I: 4.960.000đ, Vùng II: 4.410.000đ, Vùng III: 3.860.000đ, Vùng IV: 3.450.000đ), trực tiếp làm sàn đóng BHXH và trần đóng BHTN.",
     "highlights": [
       "Mức lương tối thiểu tháng: Vùng I = 4.960.000đ; Vùng II = 4.410.000đ; Vùng III = 3.860.000đ; Vùng IV = 3.450.000đ.",
@@ -1732,7 +1492,8 @@
         "topic": "Mức lương tối thiểu vùng",
         "citation": "Điều 3 NĐ 74/2024/NĐ-CP",
         "oldRule": "NĐ 38/2022 quy định Vùng I: 4,68tr; Vùng II: 4,16tr; Vùng III: 3,64tr; Vùng IV: 3,25tr.",
-        "newRule": "Tăng lên Vùng I: 4,96tr; Vùng II: 4,41tr; Vùng III: 3,86tr; Vùng IV: 3,45tr (hiệu lực từ 01/07/2024)."
+        "newRule": "Tăng lên Vùng I: 4,96tr; Vùng II: 4,41tr; Vùng III: 3,86tr; Vùng IV: 3,45tr (hiệu lực từ 01/07/2024).",
+        "action": "Đối chiếu mức lương đóng BHXH tối thiểu của nhân sự không thấp hơn lương tối thiểu vùng theo NĐ 74/2024"
       }
     ],
     "checklist": [
@@ -1747,7 +1508,8 @@
       "4.960.000",
       "san bhxh",
       "tran bhtn"
-    ]
+    ],
+    "riskAndPenalty": "Kiểm tra thang bảng lương và mức lương đóng BHXH của toàn bộ nhân viên để đảm bảo không thấp hơn lương tối thiểu vùng tại địa bàn đơn vị hoạt động. Vi phạm quy định tại 74/2024/NĐ-CP dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "ldn59",
@@ -1755,21 +1517,11 @@
     "title": "Luật Doanh nghiệp 2020 (quy định về vốn điều lệ, giao dịch liên quan & phân phối lợi nhuận)",
     "issuer": "Quốc hội",
     "category": "quan-ly-thue",
-    "categoryLabel": "Quản lý thuế & Đất đai",
+    "categoryLabel": "Quản lý thuế",
     "issueDate": "17/06/2020",
     "effectiveDate": "01/01/2021",
     "impactLevel": "Cao",
     "replaces": "Luật Doanh nghiệp 68/2014/QH13",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định các mốc pháp lý gắn chặt với kế toán vốn chủ sở hữu: thời hạn góp đủ vốn điều lệ trong 90 ngày, xử lý khi góp thiếu vốn, phê duyệt hợp đồng với người có liên quan và điều kiện chia lợi nhuận/cổ tức.",
     "highlights": [
       "Thành viên/cổ đông phải góp đủ vốn điều lệ trong thời hạn 90 ngày kể từ ngày cấp Giấy chứng nhận ĐKDN; nếu góp thiếu phải đăng ký điều chỉnh giảm vốn trong 30 ngày.",
@@ -1782,7 +1534,8 @@
         "topic": "Góp vốn điều lệ & Ảnh hưởng chi phí lãi vay",
         "citation": "Luật Doanh nghiệp 59/2020 & TT 96/2015",
         "oldRule": "Nhiều doanh nghiệp để vốn điều lệ ảo lớn nhưng góp thiếu hoặc góp bằng tiền mặt không có chứng từ ngân hàng.",
-        "newRule": "Siết chặt hạn góp vốn 90 ngày; tổ chức góp vốn bắt buộc không dùng tiền mặt (NĐ 222/2013) và lãi vay phần vốn góp thiếu bị loại khỏi chi phí TNDN."
+        "newRule": "Siết chặt hạn góp vốn 90 ngày; tổ chức góp vốn bắt buộc không dùng tiền mặt (NĐ 222/2013) và lãi vay phần vốn góp thiếu bị loại khỏi chi phí TNDN.",
+        "action": "Kiểm tra tiến độ góp đủ vốn điều lệ (90 ngày) và biên bản phê duyệt trước khi chia cổ tức/lợi nhuận"
       }
     ],
     "checklist": [
@@ -1798,29 +1551,20 @@
       "90 ngay",
       "chia co tuc",
       "lai vay von thieu"
-    ]
+    ],
+    "riskAndPenalty": "Kiểm tra số dư TK 411 so với Giấy chứng nhận ĐKDN; tránh để tình trạng tồn quỹ tiền mặt ảo lớn nhưng vẫn vay ngân hàng dẫn đến bị loại chi phí lãi vay. Vi phạm quy định tại 59/2020/QH15 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "cd2024",
     "code": "50/2024/QH15 & NĐ 191/2013",
     "title": "Luật Công đoàn 2024 và quy định đóng Kinh phí Công đoàn 2%",
     "issuer": "Quốc hội / Chính phủ",
-    "category": "lao-dong-bhxh",
-    "categoryLabel": "Lao động & BHXH",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "27/11/2024",
     "effectiveDate": "01/07/2025",
     "impactLevel": "Trung bình",
     "replaces": "Luật Công đoàn 12/2012/QH13",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Tiếp tục duy trì nghĩa vụ đóng Kinh phí Công đoàn bằng 2% quỹ tiền lương làm căn cứ đóng BHXH bắt buộc đối với mọi doanh nghiệp (kể cả doanh nghiệp chưa thành lập công đoàn cơ sở), đồng thời bổ sung các trường hợp được miễn, giảm, tạm dừng đóng khi gặp khó khăn.",
     "highlights": [
       "Mức đóng 2% quỹ tiền lương làm căn cứ đóng BHXH bắt buộc do doanh nghiệp chi trả (được tính vào chi phí được trừ TNDN).",
@@ -1833,7 +1577,8 @@
         "topic": "Miễn, giảm, tạm dừng đóng Kinh phí Công đoàn 2%",
         "citation": "Luật Công đoàn 50/2024/QH15",
         "oldRule": "Luật 2012 chưa quy định cơ chế miễn, giảm hoặc tạm dừng đóng KPCĐ 2% khi doanh nghiệp gặp khó khăn.",
-        "newRule": "Từ 01/07/2025 cho phép xem xét miễn, giảm hoặc tạm dừng đóng KPCĐ khi doanh nghiệp gặp khó khăn theo quy định."
+        "newRule": "Từ 01/07/2025 cho phép xem xét miễn, giảm hoặc tạm dừng đóng KPCĐ khi doanh nghiệp gặp khó khăn theo quy định.",
+        "action": "Đối chiếu nghĩa vụ trích và nộp Kinh phí Công đoàn 2% hàng tháng trên quỹ lương đóng BHXH"
       }
     ],
     "checklist": [
@@ -1849,29 +1594,20 @@
       "kinh phi cong doan",
       "2%",
       "3382"
-    ]
+    ],
+    "riskAndPenalty": "Hạch toán Kinh phí Công đoàn 2% vào TK 3382 cùng kỳ trích BHXH hàng tháng và nộp đúng hạn cho Liên đoàn Lao động quận/huyện. Vi phạm quy định tại 50/2024/QH15 & NĐ 191/2013 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
   {
     "id": "tt07",
     "code": "07/2016 & TT 28/2015/TT-BLĐTBXH",
     "title": "Thông tư 07/2016 (Báo cáo ATVSLĐ) và Thông tư 28/2015 (Báo cáo Bảo hiểm thất nghiệp)",
     "issuer": "Bộ LĐTBXH (nay là Bộ Nội vụ)",
-    "category": "lao-dong-bhxh",
-    "categoryLabel": "Lao động & BHXH",
+    "category": "tncn-bhxh",
+    "categoryLabel": "TNCN & BHXH",
     "issueDate": "15/05/2016",
     "effectiveDate": "01/07/2016",
     "impactLevel": "Trung bình",
     "replaces": "Quy định báo cáo định kỳ đầu năm về lao động & an toàn vệ sinh lao động",
-    "affectedTypes": [
-      "thuong-mai",
-      "san-xuat",
-      "xnk",
-      "kcn-ha-tang"
-    ],
-    "affectedRegimes": [
-      "tt99",
-      "tt133"
-    ],
     "summary": "Quy định 2 báo cáo định kỳ đầu năm mà bộ phận HCNS/An toàn lao động thường bỏ sót: Báo cáo công tác An toàn, vệ sinh lao động (trước 10/01 hàng năm) và Báo cáo tình hình tham gia Bảo hiểm thất nghiệp (trước 15/01 hàng năm).",
     "highlights": [
       "Thông tư 07/2016/TT-BLĐTBXH: Doanh nghiệp nộp Báo cáo công tác ATVSLĐ (Phụ lục II) trước ngày 10/01 năm sau.",
@@ -1884,7 +1620,8 @@
         "topic": "Báo cáo định kỳ lao động đầu năm",
         "citation": "TT 07/2016 & TT 28/2015/TT-BLĐTBXH",
         "oldRule": "Thường bị bỏ sót do không nằm trong hệ thống tờ khai thuế điện tử eTax.",
-        "newRule": "Được tích hợp sẵn vào Lịch báo cáo cả năm (12 tháng) trên Kế toán Gil và gắn trực tiếp cho bộ phận HCNS / HSE."
+        "newRule": "Được tích hợp sẵn vào Lịch báo cáo cả năm (12 tháng) trên Kế toán Gil và gắn trực tiếp cho bộ phận HCNS / HSE.",
+        "action": "Phối hợp HCNS nộp Báo cáo ATVSLĐ (trước 10/01) và Báo cáo BHTN (trước 15/01) hàng năm"
       }
     ],
     "checklist": [
@@ -1900,6 +1637,7 @@
       "an toan lao dong",
       "bhtn",
       "bao cao dau nam"
-    ]
+    ],
+    "riskAndPenalty": "Phân công rõ cho bộ phận HCNS / HSE lập và nộp 2 báo cáo đầu năm này trước ngày 10/01 và 15/01 để tránh chồng chéo với lịch quyết toán của phòng Kế toán. Vi phạm quy định tại 07/2016 & TT 28/2015/TT-BLĐTBXH dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   }
 ]

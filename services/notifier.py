@@ -59,11 +59,11 @@ def build_visit_message(
         src = src[:87] + "..."
 
     return (
-        "🔔 [Kế toán Gil] Có lượt truy cập mới\n"
-        f"• Thời gian: {ts} (GMT+7)\n"
-        f"• Thiết bị: {device_str}\n"
-        f"• Nguồn: {src}\n"
-        f"• Lượt phiên: #{visit_number}"
+        "[Kế toán Gil] Có lượt truy cập mới\n"
+        f"- Thời gian: {ts} (GMT+7)\n"
+        f"- Thiết bị: {device_str}\n"
+        f"- Nguồn: {src}\n"
+        f"- Lượt phiên: #{visit_number}"
     )
 
 
