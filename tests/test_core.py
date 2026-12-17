@@ -32,8 +32,10 @@ from services.search_rag import (
     resolve_gemini_api_key,
 )
 from services.tax_calendar import (
+    REPORT_CATEGORIES,
     adjust_deadline_working_day,
     classify_deadline_severity,
+    get_kcn_periodic_report_catalog,
     get_next_key_milestones,
     get_upcoming_deadlines,
 )
@@ -125,6 +127,67 @@ class TestKeToanGilV3(unittest.TestCase):
         upcoming = get_upcoming_deadlines(ref_date=date(2026, 5, 10), horizon_days=120)
         self.assertGreaterEqual(len(upcoming), 6)
         self.assertTrue(any(u["type"] == "annual_settlement" for u in upcoming))
+
+    def test_kcn_gilimex_periodic_reports_calendar_and_catalog(self):
+        full_year = get_upcoming_deadlines(ref_date=date(2026, 1, 1), horizon_days=365)
+        found_cats = {ev["category"] for ev in full_year}
+        self.assertEqual(found_cats, set(REPORT_CATEGORIES.keys()))
+
+        # Kiểm tra lọc theo từng nhóm
+        for cat_key in REPORT_CATEGORIES:
+            filtered = get_upcoming_deadlines(ref_date=date(2026, 1, 1), horizon_days=365, category=cat_key)
+            self.assertTrue(filtered, f"Expected events for category {cat_key}")
+            self.assertTrue(all(ev["category"] == cat_key for ev in filtered))
+
+        # Kiểm tra các mốc pháp định đặc thù KCN Gilimex Bắc Ninh trong năm 2026
+        by_type: dict[str, list[dict]] = {}
+        for ev in full_year:
+            by_type.setdefault(ev["type"], []).append(ev)
+
+        # Báo cáo BVMT Chủ đầu tư KCN: hạn gốc 20/01/2026
+        self.assertEqual(by_type["env_annual_kcn"][0]["nominal_date"], date(2026, 1, 20))
+        # Báo cáo tài nguyên nước: 30/01/2026
+        self.assertEqual(by_type["water_resource_y"][0]["nominal_date"], date(2026, 1, 30))
+        # Báo cáo BĐS năm: 15/01/2026; Báo cáo giám sát đầu tư năm: 10/02/2026; 6 tháng: 10/07/2026
+        self.assertEqual(by_type["re_market_y"][0]["nominal_date"], date(2026, 1, 15))
+        self.assertEqual(by_type["kcn_supervision_y"][0]["nominal_date"], date(2026, 2, 10))
+        self.assertEqual(by_type["kcn_supervision_6m"][0]["nominal_date"], date(2026, 7, 10))
+        # Tiền thuê đất kỳ 1 (31/05/2026 -> CN -> dời sang 01/06/2026) & kỳ 2 (31/10/2026 -> T7 -> 02/11/2026)
+        self.assertEqual(by_type["land_rent_p1"][0]["nominal_date"], date(2026, 5, 31))
+        self.assertEqual(by_type["land_rent_p1"][0]["effective_date"], date(2026, 6, 1))
+        self.assertEqual(by_type["land_rent_p2"][0]["nominal_date"], date(2026, 10, 31))
+        self.assertEqual(by_type["land_rent_p2"][0]["effective_date"], date(2026, 11, 2))
+        # Thuế SDĐPNN: 31/10/2026
+        self.assertEqual(by_type["land_non_agri_tax"][0]["nominal_date"], date(2026, 10, 31))
+        # Báo cáo sử dụng lao động 6 tháng (05/06 & 05/12) và PCCC 6 tháng (15/06 & 15/12)
+        self.assertEqual({e["nominal_date"] for e in by_type["labor_usage_6m"]}, {date(2026, 6, 5), date(2026, 12, 5)})
+        self.assertEqual({e["nominal_date"] for e in by_type["pccc_6m"]}, {date(2026, 6, 15), date(2026, 12, 15)})
+        # Hợp nhất BCTC bán niên Tập đoàn GIL: 14/08/2026
+        self.assertEqual(by_type["group_consol_6m"][0]["nominal_date"], date(2026, 8, 14))
+
+        # Kiểm tra danh mục tổng hợp báo cáo định kỳ KCN
+        catalog = get_kcn_periodic_report_catalog()
+        self.assertGreaterEqual(len(catalog), 15)
+        for item in catalog:
+            for k in ("category_label", "name", "frequency", "deadline", "recipient", "legal_basis", "note"):
+                self.assertTrue(item.get(k), f"Missing {k} in catalog item {item}")
+                self.assertIsNone(EMOJI_PATTERN.search(str(item[k])))
+
+        # Kiểm tra category không hợp lệ trả về tất cả (safe fallback)
+        fallback_events = get_upcoming_deadlines(ref_date=date(2026, 1, 1), horizon_days=30, category="invalid_cat")
+        self.assertTrue(fallback_events)
+
+        # Kiểm tra 3 văn bản mới & RAG cho câu hỏi báo cáo định kỳ KCN
+        regs = load_regulations()
+        reg_ids = {r["id"] for r in regs}
+        for rid in ("nd94bds", "nd54nuoc", "tt96cbtt"):
+            self.assertIn(rid, reg_ids)
+        accs = load_accounts_mapping()
+        res_kcn = answer_question(SAMPLE_QUESTIONS[-1], regs, accs, api_key="")
+        self.assertEqual(res_kcn["mode"], "local")
+        self.assertTrue(
+            any(r["id"] in {"dt61nd29", "nd35kcn", "bvmt2020", "nd94bds", "tt96cbtt"} for r in res_kcn["cited_regs"])
+        )
 
     def test_tool1_accounts_mapping_search(self):
         accounts = load_accounts_mapping()

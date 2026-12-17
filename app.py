@@ -32,7 +32,13 @@ from services.search_rag import (
     normalize_question_key,
     resolve_gemini_api_key,
 )
-from services.tax_calendar import WEEKDAY_VN, get_next_key_milestones, get_upcoming_deadlines
+from services.tax_calendar import (
+    REPORT_CATEGORIES,
+    WEEKDAY_VN,
+    get_kcn_periodic_report_catalog,
+    get_next_key_milestones,
+    get_upcoming_deadlines,
+)
 
 st.set_page_config(
     page_title="Kế toán Gil",
@@ -560,7 +566,7 @@ def _render_header() -> None:
         <div class="gil-monogram">GIL</div>
         <div>
             <p class="gil-title">Kế toán Gil</p>
-            <p class="gil-subtitle">Sổ tay nghiệp vụ kế toán và pháp chế thuế doanh nghiệp</p>
+            <p class="gil-subtitle">Sổ tay nghiệp vụ kế toán, thuế và báo cáo định kỳ · Công ty TNHH KCN Gilimex Bắc Ninh</p>
         </div>
     </div>
     <div class="gil-date-box">{html.escape(date_str)} · Asia/Ho_Chi_Minh</div>
@@ -609,7 +615,10 @@ def _jump_to_regulation(reg_id: str) -> None:
 def _render_tab1_calendar_and_highlights(regs: list[dict[str, Any]]) -> None:
     today = get_vn_today()
 
-    st.markdown('<div class="section-heading">1. Lịch hạn nộp thuế và BHXH đếm ngược tự động</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-heading">1. Lịch hạn thuế, BHXH và báo cáo định kỳ KCN Gilimex Bắc Ninh</div>',
+        unsafe_allow_html=True,
+    )
 
     key_milestones = get_next_key_milestones(ref_date=today)
     cards_html: list[str] = []
@@ -636,33 +645,101 @@ def _render_tab1_calendar_and_highlights(regs: list[dict[str, Any]]) -> None:
         )
     st.markdown(f'<div class="kpi-grid">{"".join(cards_html)}</div>', unsafe_allow_html=True)
 
-    upcoming = get_upcoming_deadlines(ref_date=today, horizon_days=120)
-    rows: list[str] = []
-    for ev in upcoming:
-        sev = ev["severity"]
-        days_txt = "Hôm nay" if ev["days_left"] == 0 else f"Còn {ev['days_left']} ngày"
-        date_cell = f'<span class="mono" style="font-weight:600;">{ev["effective_date"].strftime("%d/%m/%Y")}</span>'
-        if ev.get("shift_note"):
-            date_cell += f'<div style="font-size:0.75rem;color:#475569;margin-top:0.15rem;">{html.escape(ev["shift_note"])}</div>'
-        rows.append(
-            f"<tr>"
-            f"<td><strong>{html.escape(ev['obligation'])}</strong>"
-            f"<div style='font-size:0.75rem;color:#475569;'>{html.escape(ev['legal_basis'])}</div></td>"
-            f"<td>{html.escape(ev['period'])}</td>"
-            f"<td>{date_cell}</td>"
-            f"<td class='mono' style='font-weight:600;color:{ev['severity_color']};'>{html.escape(days_txt)}</td>"
-            f"<td><span class='badge badge-{sev}'>{html.escape(ev['severity_label'])}</span></td>"
-            f"</tr>"
+    c_cat, c_horizon = st.columns([2.2, 1.2])
+    cat_options = ["all"] + list(REPORT_CATEGORIES.keys())
+    cat_labels = {"all": "Tất cả nhóm báo cáo định kỳ", **REPORT_CATEGORIES}
+    with c_cat:
+        selected_cat = st.selectbox(
+            "Lọc theo nhóm nghĩa vụ / báo cáo định kỳ",
+            options=cat_options,
+            format_func=lambda k: cat_labels[k],
+            key="cal_category_filter",
+        )
+    horizon_options = [120, 365]
+    horizon_labels = {120: "120 ngày tới", 365: "Cả năm (365 ngày tới)"}
+    with c_horizon:
+        selected_horizon = st.selectbox(
+            "Phạm vi theo dõi",
+            options=horizon_options,
+            format_func=lambda d: horizon_labels[d],
+            key="cal_horizon_filter",
         )
 
-    st.markdown(
-        '<div class="gil-table-wrap"><table class="gil-table">'
-        "<thead><tr>"
-        "<th>Nghĩa vụ</th><th>Kỳ</th><th>Ngày hạn</th><th>Còn lại</th><th>Mức cảnh báo</th>"
-        "</tr></thead>"
-        f"<tbody>{''.join(rows)}</tbody></table></div>",
-        unsafe_allow_html=True,
+    upcoming = get_upcoming_deadlines(
+        ref_date=today,
+        horizon_days=selected_horizon,
+        category=None if selected_cat == "all" else selected_cat,
     )
+    if upcoming:
+        rows: list[str] = []
+        for ev in upcoming:
+            sev = ev["severity"]
+            days_txt = "Hôm nay" if ev["days_left"] == 0 else f"Còn {ev['days_left']} ngày"
+            date_cell = f'<span class="mono" style="font-weight:600;">{ev["effective_date"].strftime("%d/%m/%Y")}</span>'
+            if ev.get("shift_note"):
+                date_cell += f'<div style="font-size:0.75rem;color:#475569;margin-top:0.15rem;">{html.escape(ev["shift_note"])}</div>'
+            cat_badge = f"<span class='badge badge-neutral'>{html.escape(ev.get('category_label', ''))}</span>"
+            recipient_txt = html.escape(ev.get("recipient", ""))
+            rows.append(
+                f"<tr>"
+                f"<td><strong>{html.escape(ev['obligation'])}</strong>"
+                f"<div style='font-size:0.75rem;color:#475569;margin-top:0.15rem;'>{html.escape(ev['legal_basis'])}</div></td>"
+                f"<td>{cat_badge}<div style='font-size:0.75rem;color:#475569;margin-top:0.2rem;'>{recipient_txt}</div></td>"
+                f"<td>{html.escape(ev['period'])}</td>"
+                f"<td>{date_cell}</td>"
+                f"<td class='mono' style='font-weight:600;color:{ev['severity_color']};'>{html.escape(days_txt)}</td>"
+                f"<td><span class='badge badge-{sev}'>{html.escape(ev['severity_label'])}</span></td>"
+                f"</tr>"
+            )
+
+        st.markdown(
+            '<div class="gil-table-wrap"><table class="gil-table">'
+            "<thead><tr>"
+            "<th>Nghĩa vụ / Báo cáo</th><th>Nhóm &amp; Nơi nhận</th><th>Kỳ</th><th>Ngày hạn</th><th>Còn lại</th><th>Cảnh báo</th>"
+            "</tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table></div>",
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="notice-bar">Không có mốc báo cáo nào thuộc nhóm đang chọn trong phạm vi ngày hiện tại. Chọn "Cả năm (365 ngày tới)" để xem đủ chu kỳ.</div>',
+            unsafe_allow_html=True,
+        )
+
+    catalog = get_kcn_periodic_report_catalog()
+    with st.expander(f"Danh mục tổng hợp {len(catalog)} báo cáo định kỳ trong năm của Công ty TNHH KCN Gilimex Bắc Ninh"):
+        st.markdown(
+            '<div class="notice-bar">'
+            'Áp dụng cho chủ đầu tư dự án xây dựng và kinh doanh kết cấu hạ tầng KCN Thuận Thành III – Phân khu C '
+            '(~196 ha, tổng vốn 1.986 tỷ đồng, trạm XLNT tập trung 4.400 m3/ngày đêm, thuộc hệ thống Tập đoàn Gilimex – GIL).'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+        cat_rows: list[str] = []
+        for item in catalog:
+            cat_rows.append(
+                f"<tr>"
+                f"<td><span class='badge badge-neutral'>{html.escape(item['category_label'])}</span></td>"
+                f"<td><strong>{html.escape(item['name'])}</strong>"
+                f"<div style='font-size:0.75rem;color:#475569;margin-top:0.15rem;'>{html.escape(item['legal_basis'])}</div></td>"
+                f"<td><strong>{html.escape(item['frequency'])}</strong>"
+                f"<div style='font-size:0.75rem;color:#475569;margin-top:0.15rem;'>{html.escape(item['deadline'])}</div></td>"
+                f"<td>{html.escape(item['recipient'])}</td>"
+                f"<td style='font-size:0.82rem;color:#475569;'>{html.escape(item['note'])}</td>"
+                f"</tr>"
+            )
+        st.markdown(
+            '<div class="gil-table-wrap"><table class="gil-table">'
+            "<thead><tr>"
+            "<th style='width:15%;'>Nhóm</th>"
+            "<th style='width:25%;'>Tên báo cáo &amp; Căn cứ</th>"
+            "<th style='width:20%;'>Tần suất &amp; Hạn nộp</th>"
+            "<th style='width:16%;'>Cơ quan nhận</th>"
+            "<th style='width:24%;'>Lưu ý đặc thù KCN Gilimex</th>"
+            "</tr></thead>"
+            f"<tbody>{''.join(cat_rows)}</tbody></table></div>",
+            unsafe_allow_html=True,
+        )
 
     st.markdown('<div class="section-heading">2. Điểm mới trọng yếu giai đoạn 2025 – 2026</div>', unsafe_allow_html=True)
     reg_by_id = {r["id"]: r for r in regs}

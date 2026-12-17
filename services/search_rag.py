@@ -10,6 +10,7 @@ SAMPLE_QUESTIONS: list[str] = [
     "Lưu ý chuyển đổi số dư tài khoản sang TT 99/2025",
     "Vay ngân hàng thương mại có bị khống chế lãi vay 30% EBITDA không?",
     "Thuế suất TNDN 15% và 17% theo Luật 67/2025 áp dụng cho doanh nghiệp nào?",
+    "Chủ đầu tư hạ tầng KCN Gilimex Bắc Ninh phải nộp những báo cáo định kỳ nào?",
 ]
 
 SYSTEM_INSTRUCTION = """Bạn là chuyên viên pháp chế kế toán - thuế doanh nghiệp Việt Nam.
@@ -100,6 +101,20 @@ def _score_regulation(q_norm: str, tokens: list[str], reg: dict[str, Any]) -> in
     if any(k in q_norm for k in ("ebitda", "lai vay", "lien ket", "20/2025")) and reg.get("id") == "nd20":
         score += 12
     if any(k in q_norm for k in ("15%", "17%", "67/2025", "thue suat tndn")) and reg.get("id") == "tndn2025":
+        score += 12
+    if any(k in q_norm for k in ("bao cao dinh ky", "kcn", "gilimex", "bql")) and reg.get("id") in (
+        "dt61nd29",
+        "nd35kcn",
+        "bvmt2020",
+        "nd94bds",
+        "tt96cbtt",
+    ):
+        score += 8
+    if any(k in q_norm for k in ("bat dong san", "94/2024", "so xay dung")) and reg.get("id") == "nd94bds":
+        score += 12
+    if any(k in q_norm for k in ("pccc", "pc04", "tai nguyen nuoc", "54/2024", "55/2024")) and reg.get("id") == "nd54nuoc":
+        score += 12
+    if any(k in q_norm for k in ("hop nhat", "niem yet", "96/2020", "ban nien", "soat xet")) and reg.get("id") == "tt96cbtt":
         score += 12
 
     return score

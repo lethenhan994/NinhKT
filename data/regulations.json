@@ -131,8 +131,8 @@
   },
   {
     "id": "bvmt2020",
-    "code": "72/2020/QH14 & NĐ 08/2022",
-    "title": "Luật Bảo vệ Môi trường 2020 và Nghị định 08/2022 (sửa bởi NĐ 05/2025) đối với KCN",
+    "code": "72/2020/QH14, NĐ 05/2025 & TT 07/2025",
+    "title": "Luật Bảo vệ Môi trường 2020, NĐ 08/2022 (sửa bởi NĐ 05/2025) & TT 07/2025 đối với KCN",
     "issuer": "Quốc hội / Chính phủ",
     "category": "quan-ly-thue",
     "categoryLabel": "Quản lý thuế",
@@ -140,26 +140,26 @@
     "effectiveDate": "01/01/2022",
     "impactLevel": "Cao",
     "replaces": "Luật BVMT 55/2014/QH13",
-    "summary": "Quy định yêu cầu bắt buộc về hạ tầng bảo vệ môi trường KCN (hệ thống thu gom nước mưa tách biệt nước thải, trạm xử lý nước thải tập trung, hệ thống quan trắc tự động liên tục) và nộp Báo cáo công tác bảo vệ môi trường hàng năm trước ngày 15/01 năm sau.",
+    "summary": "Quy định yêu cầu bắt buộc về hạ tầng bảo vệ môi trường KCN (hệ thống thu gom nước mưa tách biệt nước thải, trạm xử lý nước thải tập trung, quan trắc tự động liên tục) và thời hạn nộp Báo cáo công tác bảo vệ môi trường hằng năm: DN thứ cấp trong KCN nộp trước 15/01, Chủ đầu tư hạ tầng KCN tổng hợp và nộp theo Mẫu 06 trước ngày 20/01 năm sau.",
     "highlights": [
       "Chủ đầu tư hạ tầng KCN chỉ được tiếp nhận dự án thứ cấp khi đã hoàn thành hạ tầng bảo vệ môi trường và có Giấy phép môi trường theo quy định.",
-      "Lập và nộp Báo cáo công tác bảo vệ môi trường định kỳ hàng năm trước ngày 15/01 năm sau (TT 02/2022/TT-BTNMT).",
-      "Hạch toán riêng doanh thu, chi phí dịch vụ xử lý nước thải tập trung và phí bảo vệ môi trường thu từ nhà đầu tư thứ cấp."
+      "Chủ đầu tư hạ tầng KCN nộp Báo cáo công tác bảo vệ môi trường hằng năm (Mẫu 06) trước ngày 20/01 năm sau; các DN thứ cấp trong KCN nộp trước ngày 15/01 (NĐ 05/2025 & TT 07/2025/TT-BTNMT).",
+      "Hạch toán riêng doanh thu, chi phí dịch vụ xử lý nước thải tập trung (Trạm XLNT 4.400 m3/ngày đêm) và phí bảo vệ môi trường thu từ nhà đầu tư thứ cấp."
     ],
     "accountingTip": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và phí BVMT.",
     "diffs": [
       {
-        "topic": "Giấy phép môi trường & Báo cáo môi trường KCN",
-        "citation": "Luật 72/2020 & NĐ 08/2022 (sửa bởi NĐ 05/2025)",
-        "oldRule": "Tách rời nhiều loại giấy phép xả thải, xác nhận hoàn thành công trình BVMT riêng lẻ.",
-        "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; yêu cầu quan trắc tự động truyền số liệu về Sở NN&MT và báo cáo trước 15/01.",
-        "action": "Nộp Báo cáo công tác Bảo vệ môi trường KCN năm trước hạn 15/01 & đối chiếu phí xử lý nước thải"
+        "topic": "Giấy phép môi trường & Báo cáo BVMT định kỳ KCN",
+        "citation": "Luật 72/2020, NĐ 05/2025/NĐ-CP & TT 07/2025/TT-BTNMT",
+        "oldRule": "Tách rời nhiều loại giấy phép xả thải; dễ nhầm lẫn hạn nộp báo cáo BVMT giữa DN thứ cấp và Chủ đầu tư KCN.",
+        "newRule": "Tích hợp thành 01 Giấy phép môi trường thống nhất; DN thứ cấp trong KCN nộp báo cáo BVMT trước 15/01, Chủ đầu tư hạ tầng KCN tổng hợp và nộp Mẫu 06 chậm nhất trước 20/01 năm sau.",
+        "action": "Thu thập báo cáo của DN thứ cấp trước 15/01, tổng hợp số liệu Trạm XLNT tập trung và nộp Mẫu 06 trước 20/01."
       }
     ],
     "checklist": [
       {
         "id": "bvmt-1",
-        "text": "Nộp Báo cáo công tác Bảo vệ môi trường KCN năm trước hạn 15/01 & đối chiếu phí xử lý nước thải"
+        "text": "Thu thập báo cáo BVMT của DN thứ cấp trước 15/01 và nộp Báo cáo BVMT Chủ đầu tư KCN (Mẫu 06) trước 20/01 năm sau"
       }
     ],
     "keywords": [
@@ -169,7 +169,11 @@
       "moi truong",
       "xu ly nuoc thai",
       "giay phep moi truong",
-      "kcn"
+      "kcn",
+      "07/2025",
+      "20/01",
+      "bao cao moi truong",
+      "tram xu ly nuoc thai"
     ],
     "riskAndPenalty": "Tách riêng tài khoản/mã vụ việc theo dõi doanh thu và chi phí vận hành Trạm xử lý nước thải tập trung KCN để quyết toán đúng thuế suất GTGT và phí BVMT. Vi phạm quy định tại 72/2020/QH14 & NĐ 08/2022 dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
   },
@@ -1639,5 +1643,141 @@
       "bao cao dau nam"
     ],
     "riskAndPenalty": "Phân công rõ cho bộ phận HCNS / HSE lập và nộp 2 báo cáo đầu năm này trước ngày 10/01 và 15/01 để tránh chồng chéo với lịch quyết toán của phòng Kế toán. Vi phạm quy định tại 07/2016 & TT 28/2015/TT-BLĐTBXH dẫn đến sai lệch nghĩa vụ thuế hoặc chế độ kế toán có thể bị xử phạt vi phạm hành chính theo Nghị định 125/2020/NĐ-CP (lĩnh vực thuế, hóa đơn) hoặc Nghị định 41/2018/NĐ-CP (lĩnh vực kế toán) kèm tiền chậm nộp 0,03%/ngày nếu thiếu thuế."
+  },
+  {
+    "id": "nd94bds",
+    "code": "94/2024/NĐ-CP",
+    "title": "Nghị định 94/2024/NĐ-CP về hệ thống thông tin & báo cáo định kỳ thị trường bất động sản KCN",
+    "issuer": "Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "24/07/2024",
+    "effectiveDate": "01/08/2024",
+    "impactLevel": "Trung bình",
+    "replaces": "Nghị định 44/2022/NĐ-CP",
+    "summary": "Quy định chi tiết Luật Kinh doanh bất động sản 2023 về nghĩa vụ kê khai, báo cáo định kỳ hàng quý và hàng năm của chủ đầu tư dự án bất động sản (gồm đất công nghiệp gắn hạ tầng, nhà xưởng KCN cho thuê lại) gửi Sở Xây dựng địa phương.",
+    "highlights": [
+      "Chủ đầu tư dự án BĐS KCN phải nộp báo cáo tình hình giao dịch, sản phẩm đủ điều kiện đưa vào kinh doanh định kỳ hàng quý trước ngày 10 tháng đầu quý sau về Sở Xây dựng.",
+      "Báo cáo định kỳ hàng năm chốt số liệu đến 31/12 và gửi Sở Xây dựng chậm nhất trước ngày 15/01 năm sau (Khoản 6 Điều 17 NĐ 94/2024/NĐ-CP).",
+      "Số liệu diện tích cho thuê lại và giá trị hợp đồng phải khớp với báo cáo tình hình thực hiện dự án gửi BQL các KCN Bắc Ninh và doanh thu nhận trước (TK 3387)."
+    ],
+    "accountingTip": "Chốt bảng kê hợp đồng cho thuê lại đất có hạ tầng KCN ngay đầu tháng đầu quý sau để lập đồng bộ báo cáo Sở Xây dựng (NĐ 94/2024) và báo cáo BQL các KCN (TT 03/2021) cùng mốc ngày 10.",
+    "diffs": [
+      {
+        "topic": "Thời hạn báo cáo giao dịch bất động sản KCN định kỳ",
+        "citation": "Khoản 6 Điều 17 NĐ 94/2024/NĐ-CP",
+        "oldRule": "Thực hiện theo Nghị định 44/2022/NĐ-CP với biểu mẫu cũ chưa đồng bộ Luật Kinh doanh BĐS 2023.",
+        "newRule": "Báo cáo quý gửi UBND tỉnh/Sở Xây dựng trước ngày 10 tháng đầu quý sau (10/01, 10/04, 10/07, 10/10); báo cáo năm gửi trước ngày 15/01 năm sau.",
+        "action": "Lập lịch đối chiếu hợp đồng cho thuê lại đất KCN và nộp báo cáo trực tuyến/văn bản về Sở Xây dựng Bắc Ninh đúng hạn ngày 10 đầu quý và 15/01."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd94-1",
+        "text": "Nộp báo cáo tình hình giao dịch BĐS KCN quý trước ngày 10 đầu quý sau và năm trước 15/01 gửi Sở Xây dựng Bắc Ninh"
+      }
+    ],
+    "keywords": [
+      "94/2024",
+      "bat dong san",
+      "kinh doanh bat dong san",
+      "so xay dung",
+      "bao cao quy",
+      "bao cao dinh ky",
+      "kcn"
+    ],
+    "riskAndPenalty": "Không thực hiện hoặc chậm nộp báo cáo thông tin, dữ liệu về bất động sản đủ điều kiện kinh doanh và giao dịch cho thuê lại đất KCN có thể bị xử phạt vi phạm hành chính trong lĩnh vực kinh doanh bất động sản và ảnh hưởng xác nhận điều kiện kinh doanh dự án."
+  },
+  {
+    "id": "nd54nuoc",
+    "code": "54/2024/NĐ-CP & 55/2024/QH15",
+    "title": "Báo cáo tài nguyên nước (NĐ 54/2024) & Báo cáo PCCC, CNCH định kỳ 6 tháng (Luật 55/2024) tại KCN",
+    "issuer": "Quốc hội / Chính phủ",
+    "category": "quan-ly-thue",
+    "categoryLabel": "Quản lý thuế",
+    "issueDate": "16/05/2024",
+    "effectiveDate": "01/07/2024",
+    "impactLevel": "Trung bình",
+    "replaces": "NĐ 02/2023/NĐ-CP & Luật PCCC cũ",
+    "summary": "Quy định hai nghĩa vụ báo cáo chuyên ngành quan trọng đối với chủ đầu tư vận hành kết cấu hạ tầng KCN: Báo cáo tình hình khai thác tài nguyên nước hằng năm trước 30/01 (Khoản 1 Điều 29 NĐ 54/2024) và Báo cáo kết quả công tác PCCC & CNCH định kỳ 6 tháng theo Mẫu PC04 trước 15/06 và 15/12.",
+    "highlights": [
+      "Nếu KCN có giấy phép khai thác nước mặt/nước dưới đất, nộp báo cáo tình hình khai thác tài nguyên nước (Mẫu 60/61) hằng năm chậm nhất trước ngày 30/01 năm sau.",
+      "Cơ sở hạ tầng KCN thực hiện báo cáo kết quả công tác PCCC và CNCH định kỳ 6 tháng (Mẫu PC04) trước ngày 15/06 và 15/12 gửi Cảnh sát PCCC & CNCH / cơ quan quản lý trực tiếp.",
+      "Kế toán cần lưu hồ sơ bảo hiểm cháy nổ bắt buộc, hóa đơn bảo trì hệ thống PCCC và kiểm định phương tiện để vừa phục vụ báo cáo vừa đảm bảo chi phí được trừ thuế TNDN."
+    ],
+    "accountingTip": "Gắn lịch kiểm tra hóa đơn bảo hiểm cháy nổ bắt buộc và hợp đồng bảo trì trạm bơm/hệ thống PCCC KCN vào kỳ 15/06 và 15/12 để khớp sổ chi phí kế toán với hồ sơ tự kiểm tra PCCC.",
+    "diffs": [
+      {
+        "topic": "Báo cáo tài nguyên nước & Báo cáo PCCC định kỳ hạ tầng KCN",
+        "citation": "Khoản 1 Điều 29 NĐ 54/2024/NĐ-CP & Luật PCCC 55/2024/QH15",
+        "oldRule": "Doanh nghiệp thường chỉ theo dõi lịch thuế mà bỏ sót mốc báo cáo tài nguyên nước 30/01 và báo cáo PCCC 6 tháng.",
+        "newRule": "Chuẩn hóa mốc báo cáo khai thác tài nguyên nước trước 30/01 (Mẫu 60/61) và báo cáo công tác PCCC & CNCH 6 tháng trước 15/06 và 15/12 (Mẫu PC04).",
+        "action": "Phối hợp Ban Quản lý vận hành KCN rà soát giấy phép tài nguyên nước, hồ sơ bảo hiểm cháy nổ và nộp báo cáo đúng mốc 30/01, 15/06 và 15/12."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "nd54-1",
+        "text": "Rà soát và nộp Báo cáo tài nguyên nước trước 30/01 (nếu có giấy phép) và Báo cáo PCCC Mẫu PC04 trước 15/06, 15/12"
+      }
+    ],
+    "keywords": [
+      "54/2024",
+      "55/2024",
+      "tai nguyen nuoc",
+      "pccc",
+      "pc04",
+      "bao hiem chay no",
+      "bao cao dinh ky",
+      "kcn"
+    ],
+    "riskAndPenalty": "Không nộp hoặc chậm nộp báo cáo tài nguyên nước và báo cáo PCCC định kỳ bị xử phạt vi phạm hành chính theo quy định chuyên ngành; thiếu bảo hiểm cháy nổ bắt buộc còn tiềm ẩn rủi ro pháp lý lớn khi vận hành hạ tầng KCN."
+  },
+  {
+    "id": "tt96cbtt",
+    "code": "96/2020/TT-BTC",
+    "title": "Thông tư 96/2020/TT-BTC về thời hạn BCTC công ty niêm yết & lịch gửi BCTC hợp nhất Tập đoàn GIL",
+    "issuer": "Bộ Tài chính",
+    "category": "che-do-ke-toan",
+    "categoryLabel": "Chế độ kế toán",
+    "issueDate": "16/11/2020",
+    "effectiveDate": "01/01/2021",
+    "impactLevel": "Cao",
+    "replaces": "Thông tư 155/2015/TT-BTC",
+    "summary": "Hướng dẫn công bố thông tin trên thị trường chứng khoán đối với công ty niêm yết (CTCP SXKD XNK Bình Thạnh — mã GIL). Công ty TNHH KCN Gilimex Bắc Ninh với tư cách đơn vị thành viên phải khóa sổ, đối chiếu công nợ nội bộ và gửi BCTC quý, bán niên soát xét, năm sớm hơn hạn công bố của công ty mẹ để kịp hợp nhất.",
+    "highlights": [
+      "Công ty mẹ niêm yết công bố BCTC quý trong 20 ngày (hoặc tối đa 30 ngày nếu được gia hạn/có công ty con) sau ngày kết thúc quý; đơn vị thành viên cần hoàn tất gói số liệu hợp nhất quanh ngày 20/04, 20/07, 20/10.",
+      "BCTC bán niên (6 tháng đầu năm) bắt buộc soát xét bởi kiểm toán được chấp thuận; công ty mẹ có công ty con công bố chậm nhất 60 ngày kể từ 30/06 (29/08), nên đơn vị thành viên cần chốt soát xét quanh 14/08.",
+      "BCTC năm bắt buộc kiểm toán độc lập; công ty mẹ công bố chậm nhất 90 ngày kể từ kết thúc năm tài chính (31/03) và trong vòng 10 ngày kể từ ngày kiểm toán ký báo cáo."
+    ],
+    "accountingTip": "Chốt đối chiếu số dư công nợ nội bộ, lãi vay liên kết, vốn góp và doanh thu nhận trước cho thuê lại đất KCN (TK 3387) trước ngày 15 sau kỳ để không làm trễ tiến độ hợp nhất Tập đoàn GIL.",
+    "diffs": [
+      {
+        "topic": "Lịch khóa sổ và nộp BCTC hợp nhất về Tập đoàn niêm yết (GIL)",
+        "citation": "Điều 14 Thông tư 96/2020/TT-BTC",
+        "oldRule": "Kế toán công ty TNHH thông thường chỉ lập BCTC năm vào 31/03.",
+        "newRule": "Là công ty con thuộc hệ thống doanh nghiệp niêm yết (GIL), phải lập BCTC quý, BCTC bán niên có soát xét kiểm toán và BCTC năm có kiểm toán đúng tiến độ hợp nhất của công ty mẹ.",
+        "action": "Thiết lập lịch khóa sổ quý (trước 20/04, 20/07, 20/10), bán niên soát xét (trước 14/08) và năm kiểm toán (trước 31/03) gửi Ban Tài chính Kế toán Tập đoàn GIL."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "tt96-1",
+        "text": "Hoàn tất đối chiếu giao dịch nội bộ và gửi BCTC quý, bán niên soát xét, năm về Tập đoàn GIL đúng hạn hợp nhất"
+      }
+    ],
+    "keywords": [
+      "96/2020",
+      "cong bo thong tin",
+      "hop nhat",
+      "bctc quy",
+      "ban nien",
+      "soat xet",
+      "gil",
+      "gilimex",
+      "niem yet",
+      "bao cao dinh ky"
+    ],
+    "riskAndPenalty": "Nộp chậm BCTC hợp nhất làm công ty mẹ niêm yết (GIL) vi phạm thời hạn công bố thông tin theo Nghị định 156/2020/NĐ-CP (sửa bởi NĐ 128/2021) sẽ bị UBCKNN xử phạt hành chính và ảnh hưởng uy tín cổ phiếu trên HOSE."
   }
 ]
